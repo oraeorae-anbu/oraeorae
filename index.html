@@ -1804,9 +1804,9 @@
               <label class="chip"><input type="radio" name="time" value="12" data-key="orae.time">낮 12시</label>
               <label class="chip"><input type="radio" name="time" value="15" data-key="orae.time">오후 3시</label>
               <label class="chip"><input type="radio" name="time" value="19" data-key="orae.time">저녁 7시</label>
-              <label class="chip"><input type="radio" name="time" value="later" data-key="orae.time">상담 후 결정</label>
               <label class="chip"><input type="radio" name="time" value="etc" data-key="orae.time">직접 입력</label>
             </div>
+            <p class="err" id="timeErr" hidden>희망 시간대를 골라 주세요.</p>
             <input id="timeEtc" type="text" placeholder="예: 오후 3시 30분, 저녁 7시 전후" style="margin-top:10px" data-key="orae.timeEtc" hidden>
             <p class="err" id="timeEtcErr" hidden>희망하시는 시간을 적어 주세요.</p>
             <p class="chip-hint">정해진 시간대에 맞지 않으면 직접 적어 주세요. 상담하면서 조정할 수 있습니다.</p>
@@ -1947,7 +1947,6 @@
     "12": "낮 12~1시",
     "15": "오후 3~4시",
     "19": "저녁 7~8시",
-    later: "상담 후 결정",
     etc: "직접 입력"
   };
   var CONSENT_LABELS = [
@@ -2144,7 +2143,7 @@
       ["신청자", data.name + " · " + data.phone],
       ["어르신", data.titleRaw + " · " + data.elderPhone],
       ["요금제", PLAN_KO[data.plan] || "상담 후 결정"],
-      ["통화 시간", (TIME_LABEL[data.time] || "상담 후 결정") + (data.timeEtc ? " · " + data.timeEtc : "")]
+      ["통화 시간", (TIME_LABEL[data.time] || "직접 입력") + (data.timeEtc ? " · " + data.timeEtc : "")]
     ];
     if (data.relation) rows.splice(2, 0, ["관계", data.relation]);
     doneRows.innerHTML = "";
@@ -2267,8 +2266,16 @@
       first = first || document.querySelector('input[name="plan"]');
     }
 
+    var timePick = checkedValue("time");
+    if (!timePick) {
+      var timeErr = document.getElementById("timeErr");
+      if (timeErr) timeErr.hidden = false;
+      ok = false;
+      first = first || document.querySelector('input[name="time"]');
+    }
+
     var timeEtcInput = $("#timeEtc");
-    if (checkedValue("time") === "etc" && timeEtcInput && !timeEtcInput.value.trim()) {
+    if (timePick === "etc" && timeEtcInput && !timeEtcInput.value.trim()) {
       showErr("timeEtc", "timeEtcErr");
       ok = false;
       first = first || timeEtcInput;
@@ -2319,7 +2326,7 @@
     fd.append(ENTRY.title, d.titleValue);
     fd.append(ENTRY.elderPhone, d.elderPhone);
     fd.append(ENTRY.plan, PLAN_LABEL[d.plan] || PLAN_LABEL.later);
-    fd.append(ENTRY.time, TIME_LABEL[d.time] || TIME_LABEL.later);
+    fd.append(ENTRY.time, TIME_LABEL[d.time] || TIME_LABEL.etc);
     if (d.timeEtc) fd.append(ENTRY.timeEtc, d.timeEtc);
     if (d.notes) fd.append(ENTRY.notes, d.notes);
     CONSENT_LABELS.forEach(function (label) { fd.append(ENTRY.consent, label); });
@@ -2336,7 +2343,7 @@
       [ENTRY.title, d.titleValue],
       [ENTRY.elderPhone, d.elderPhone],
       [ENTRY.plan, PLAN_LABEL[d.plan] || PLAN_LABEL.later],
-      [ENTRY.time, TIME_LABEL[d.time] || TIME_LABEL.later]
+      [ENTRY.time, TIME_LABEL[d.time] || TIME_LABEL.etc]
     ]);
     if (d.timeEtc) pairs.push([ENTRY.timeEtc, d.timeEtc]);
     if (d.notes) pairs.push([ENTRY.notes, d.notes]);
@@ -2781,7 +2788,7 @@
         </ol>
 
         <h3>제3조 (서비스 제공 시간과 통화)</h3>
-        <p>안부전화는 보호자가 신청할 때 고른 시간대(오전 8시·10시·낮 12시·오후 3시·저녁 7시, 기타 직접 입력, 또는 상담 후 결정)에 걸립니다. 전화번호는 <b>발신 전용</b>으로, 이 번호로 거는 문의는 받지 않습니다.</p>
+        <p>안부전화는 보호자가 신청할 때 고른 시간대(오전 8시·10시·낮 12시·오후 3시·저녁 7시, 또는 직접 입력)에 걸립니다. 전화번호는 <b>발신 전용</b>으로, 이 번호로 거는 문의는 받지 않습니다.</p>
 
         <h3>제4조 (이용계약의 성립)</h3>
         <ol>
