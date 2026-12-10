@@ -1516,7 +1516,7 @@
           </div>
           <a class="hero-listen" href="#listen">
             <span class="hl-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19.4 12 8 5.2Z"/></svg></span>
-            실제 AI 안부 음성 53초 듣기
+            실제 AI 안부 음성 45초 듣기
           </a>
           <div class="trust">
             <span><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>가입비 0원</span>
@@ -1615,7 +1615,7 @@
         <div class="listen-head">
           <p class="eyebrow">통화 미리듣기</p>
           <h2>실제 통화는<br>이렇게 진행돼요.</h2>
-          <p class="listen-lede">도입 인사부터 식사·약·수면, 생활 속 불편까지. 실제 안부 통화 녹음에서 AI가 건넨 말만 그대로 모은 53초입니다. 통화 상대였던 분의 목소리는 담지 않았습니다.</p>
+          <p class="listen-lede">하루 인사부터 식사와 잠, 약, 생활 속 불편까지. 실제 안부 통화 녹음에서 AI가 건넨 말만 그대로 모은 45초입니다. 통화 상대였던 분의 목소리는 담지 않았습니다.</p>
           <div class="extra-note">
             <svg class="en-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.2 4.7h13.6v8.1H9.5l-4.3 3v-3H3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.7 7.6h6.6M6.7 10.2h4.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             <p><b>미리듣기는 통화의 주요 흐름만 모은 예시입니다.</b> 실제 통화는 정해진 질문에서 끝나지 않습니다. 어르신이 먼저 꺼내신 이야기나 궁금해하신 것에도 상황에 맞게 답하며 대화를 이어가고, 그렇게 오간 이야기까지 리포트에 담아 보내드려요.</p>
@@ -1626,7 +1626,7 @@
           <div class="player-top">
             <span class="live-dot" aria-hidden="true"></span>
             <span class="pt-label">실제 AI 음성</span>
-            <span class="pt-dur">53초</span>
+            <span class="pt-dur">45초</span>
           </div>
           <div class="player-body">
             <button class="play-btn" id="playBtn" type="button" aria-label="미리듣기 재생" aria-pressed="false">
@@ -1635,7 +1635,7 @@
             </button>
             <div class="player-now">
               <p class="now-who" id="nowWho">오래오래 AI</p>
-              <p class="now-line" id="nowLine">재생 버튼을 누르면 실제 통화에서 AI가 건넨 안부 53초를 들으실 수 있어요.</p>
+              <p class="now-line" id="nowLine">재생 버튼을 누르면 실제 통화에서 AI가 건넨 안부 45초를 들으실 수 있어요.</p>
             </div>
           </div>
           <div class="wav" id="wav" aria-hidden="true">
@@ -1656,47 +1656,47 @@
           </div>
           <div class="player-bar">
             <span class="cur" id="curTime">0:00</span>
-            <input class="seek" id="seek" type="range" min="0" max="53.43" step="0.05" value="0" aria-label="재생 위치">
-            <span class="tot">0:53</span>
+            <input class="seek" id="seek" type="range" min="0" max="44.47" step="0.05" value="0" aria-label="재생 위치">
+            <span class="tot">0:44</span>
           </div>
           <p class="player-note">실제 안부 통화 녹음에서 AI의 발화만 이어 붙인 음성입니다. 통화 상대였던 분의 목소리는 한 마디도 포함되지 않았습니다.</p>
         </div>
         <audio id="callAudio" hidden src="assets/preview-sample.mp3" preload="metadata" playsinline></audio>
 
         <div class="listen-points">
-          <button class="listen-point" type="button" data-at="0.12" aria-label="0분 0초부터 듣기, 도입 인사 · 녹음 안내">
+          <button class="listen-point" type="button" data-at="0.22" aria-label="0분 0초부터 듣기, 오늘 하루 · 식사">
             <span class="lp-time">0:00</span>
             <span class="lp-body">
-              <span class="lp-name">도입 인사 · 녹음 안내</span>
-              <span class="lp-quote">“안녕하세요. 가족분이 신청하신 AI 안부 전화 오래오래입니다.”</span>
-            </span>
-          </button>
-          <button class="listen-point" type="button" data-at="12.04" aria-label="0분 12초부터 듣기, 오늘 하루 · 식사">
-            <span class="lp-time">0:12</span>
-            <span class="lp-body">
               <span class="lp-name">오늘 하루 · 식사</span>
-              <span class="lp-quote">“고맙습니다. 어르신. 오늘 하루는 어떠셨어요? 오늘 식사는 드셨어요?”</span>
+              <span class="lp-quote">“오늘 하루는 어떠셨어요? … 혹시 식사는 챙겨 드셨어요?”</span>
             </span>
           </button>
-          <button class="listen-point" type="button" data-at="24.05" aria-label="0분 24초부터 듣기, 복용 약 · 수면">
-            <span class="lp-time">0:24</span>
+          <button class="listen-point" type="button" data-at="9.13" aria-label="0분 9초부터 듣기, 수면 · 약">
+            <span class="lp-time">0:09</span>
             <span class="lp-body">
-              <span class="lp-name">복용 약 · 수면</span>
-              <span class="lp-quote">“오늘 드실 약은 챙겨 드셨어요? 어젯밤엔 잠은 좀 편히 주무셨어요?”</span>
+              <span class="lp-name">수면 · 약</span>
+              <span class="lp-quote">“어젯밤 잠은 좀 편하게 주무셨어요? … 약은 잘 챙겨드시고 계세요?”</span>
             </span>
           </button>
-          <button class="listen-point" type="button" data-at="34.59" aria-label="0분 34초부터 듣기, 건강 · 생활 불편">
-            <span class="lp-time">0:34</span>
+          <button class="listen-point" type="button" data-at="22.05" aria-label="0분 22초부터 듣기, 영양제 · 생활 불편">
+            <span class="lp-time">0:22</span>
             <span class="lp-body">
-              <span class="lp-name">건강 · 생활 불편</span>
-              <span class="lp-quote">“오늘 어디 아프거나 불편한 데는 없으세요? 건강 말고 따로 불편하시거나 해결이 필요한 건 없으세요?”</span>
+              <span class="lp-name">영양제 · 생활 불편</span>
+              <span class="lp-quote">“영양제는 잘 챙겨드시고 있군요. 집에서 불편한 거나 필요한 건 없으세요?”</span>
             </span>
           </button>
-          <button class="listen-point" type="button" data-at="47.45" aria-label="0분 47초부터 듣기, 마무리 인사">
-            <span class="lp-time">0:47</span>
+          <button class="listen-point" type="button" data-at="29.01" aria-label="0분 29초부터 듣기, 건강 · 컨디션">
+            <span class="lp-time">0:29</span>
+            <span class="lp-body">
+              <span class="lp-name">건강 · 컨디션</span>
+              <span class="lp-quote">“아이고, 종아리가 많이 아프시다니 걱정이 되네요. 지금은 좀 편하게 쉬실 수 있으세요?”</span>
+            </span>
+          </button>
+          <button class="listen-point" type="button" data-at="35.53" aria-label="0분 35초부터 듣기, 마무리 인사">
+            <span class="lp-time">0:35</span>
             <span class="lp-body">
               <span class="lp-name">마무리 인사</span>
-              <span class="lp-quote">“오늘 하루도 정말 고생 많으셨습니다. 늘 건강하고 행복하셨으면 좋겠어요.”</span>
+              <span class="lp-quote">“오늘 하루도 정말 고생 많으셨어요. 늘 건강하고 행복하셨으면 좋겠습니다. 편안한 시간 보내세요.”</span>
             </span>
           </button>
         </div>
@@ -3466,18 +3466,19 @@
   var bars = Array.prototype.slice.call(wav.querySelectorAll("i"));
   var points = Array.prototype.slice.call(document.querySelectorAll(".listen-point"));
 
-  var DUR = 53.43;
+  var DUR = 44.47;
   var CUES = [
-    [0.12, "오래오래 AI", "안녕하세요. 가족분이 신청하신 AI 안부 전화 오래오래입니다. 이 통화는 안전을 위해 녹음됩니다. 지금 잠시 통화 괜찮으세요?"]  /* 0.12–10.04 */,
-    [12.04, "오래오래 AI", "고맙습니다. 어르신. 오늘 하루는 어떠셨어요?"]  /* 12.04–15.51 */,
-    [17.51, "오래오래 AI", "아이고, 많이 지치셨겠어요. 오늘 식사는 드셨어요?"]  /* 17.51–22.05 */,
-    [24.05, "오래오래 AI", "오늘 드실 약은 챙겨 드셨어요?"]  /* 24.05–26.54 */,
-    [28.54, "오래오래 AI", "잘하셨어요. 어젯밤엔 잠은 좀 편히 주무셨어요?"]  /* 28.54–32.59 */,
-    [34.59, "오래오래 AI", "오늘 어디 아프거나 불편한 데는 없으세요?"]  /* 34.59–37.56 */,
-    [39.56, "오래오래 AI", "네, 다행이에요. 건강 말고 따로 불편하시거나 해결이 필요한 건 없으세요?"]  /* 39.56–45.45 */,
-    [47.45, "오래오래 AI", "오늘 하루도 정말 고생 많으셨습니다. 늘 건강하고 행복하셨으면 좋겠어요."]  /* 47.45–53.43 */
+    [0.22, "오래오래 AI", "오늘 하루는 어떠셨어요?"]  /* 0.22–1.98 */,
+    [2.42, "오래오래 AI", "어머나, 비 오는 날에도 운동 다녀오셨다니 대단하세요. 혹시 식사는 챙겨 드셨어요?"]  /* 2.42–8.73 */,
+    [9.13, "오래오래 AI", "아, 잘 드셨다니 다행이에요. 어젯밤 잠은 좀 편하게 주무셨어요?"]  /* 9.13–14.25 */,
+    [14.73, "오래오래 AI", "아이고, 3시간밖에 못 주무셨다니 많이 피곤하시겠어요."]  /* 14.73–19.52 */,
+    [19.9, "오래오래 AI", "약은 잘 챙겨드시고 계세요?"]  /* 19.90–21.69 */,
+    [22.05, "오래오래 AI", "어머나, 영양제는 잘 챙겨드시고 있군요."]  /* 22.05–25.56 */,
+    [25.98, "오래오래 AI", "집에서 불편한 거나 필요한 건 없으세요?"]  /* 25.98–28.51 */,
+    [29.01, "오래오래 AI", "아이고, 종아리가 많이 아프시다니 걱정이 되네요. 지금은 좀 편하게 쉬실 수 있으세요?"]  /* 29.01–35.01 */,
+    [35.53, "오래오래 AI", "오늘 하루도 정말 고생 많으셨어요. 늘 건강하고 행복하셨으면 좋겠습니다. 편안한 시간 보내세요."]  /* 35.53–44.47 */
   ];
-  var STAGES = [0.12, 12.04, 24.05, 34.59, 47.45];
+  var STAGES = [0.22, 9.13, 22.05, 29.01, 35.53];
 
   function fmt(t) {
     t = Math.max(0, Math.min(DUR, t || 0));
