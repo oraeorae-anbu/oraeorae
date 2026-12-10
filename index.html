@@ -1061,10 +1061,8 @@
   .done-kakao .btn{margin-top:0}
   .done-kakao .done-pay{text-align:center;font-size:.92rem;color:var(--ink)}
   .done-kakao .done-pay b{
-    display:block;
-    margin-top:2px;
     font-family:Hahmlet,serif;
-    font-size:1.45rem;
+    font-size:1.34rem;
     font-weight:600;
     letter-spacing:.005em;
   }
@@ -2447,6 +2445,11 @@
     });
     doneTitle.textContent = data.name + "님, 신청이 접수되었습니다.";
     if (doneAmount) doneAmount.textContent = PLAN_PRICE[data.plan] || PLAN_PRICE.light;
+    $$("[data-copy]").forEach(function (btn) {
+      var copyLabel = $(".copy-label", btn);
+      btn.classList.remove("is-copied");
+      if (copyLabel) copyLabel.textContent = btn.getAttribute("data-copy-label") || copyLabel.textContent;
+    });
     $$(".call-notice, .fset, .submit-row", form).forEach(function (el) { el.hidden = true; });
     sendErr.hidden = true;
     done.hidden = false;
