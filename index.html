@@ -2461,22 +2461,27 @@
 
   /* ── 안내 번호 복사 ── */
   function copyText(text) {
+    var primary = null;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
+      try { primary = navigator.clipboard.writeText(text); } catch (e) { primary = null; }
     }
-    return new Promise(function (resolve, reject) {
-      try {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.top = "-1000px";
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        if (ok) { resolve(); } else { reject(new Error("copy failed")); }
-      } catch (e) { reject(e); }
+    if (!primary) primary = Promise.reject(new Error("clipboard unavailable"));
+    return primary.catch(function () {
+      return new Promise(function (resolve, reject) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) { resolve(); } else { reject(new Error("copy failed")); }
+        } catch (e) { reject(e); }
+      });
     });
   }
   $$("[data-copy]").forEach(function (btn) {
@@ -2492,6 +2497,16 @@
         }, 2200);
       }).catch(function () {
         if (label) label.textContent = "길게 눌러 복사해 주세요";
+        var numEl = $(".done-account-num", done);
+        if (numEl && window.getSelection && document.createRange) {
+          try {
+            var range = document.createRange();
+            range.selectNodeContents(numEl);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          } catch (e) { /* 선택이 안 되면 번호를 그대로 보여 주는 것으로 충분 */ }
+        }
       });
     });
   });
