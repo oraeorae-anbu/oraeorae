@@ -1584,28 +1584,21 @@
     var f = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
     return f.format(now) === ymd;
   }
+  /* 실제 기록이 있는 날만 센다. 주간 평균으로 7일씩 환산하면 통화 1건에도 "좋은 날 7일"이 되므로 쓰지 않는다. */
   function mealGoodDays(){
     var d = S.days.filter(function(x){ return x.meal != null; });
-    if (d.length >= 14) return d.filter(function(x){ return x.meal >= 2; }).length;
-    if (S.weeks.length){
-      var est = S.weeks.reduce(function(a, w){ return a + (w.meal != null ? Math.round(w.meal / 3 * 7) : 0); }, 0);
-      return est || null;
-    }
-    return null;
+    if (!d.length) return null;
+    return d.filter(function(x){ return x.meal >= 2; }).length;
   }
   function goodMoodDays(){
     var d = S.days.filter(function(x){ return x.mood != null; });
-    if (d.length >= 14) return d.filter(function(x){ return x.mood >= 3; }).length;
-    if (S.weeks.length){
-      var est = S.weeks.reduce(function(a, w){ return a + (w.mood != null ? Math.round(w.mood / 4 * 7) : 0); }, 0);
-      return est || null;
-    }
-    return null;
+    if (!d.length) return null;
+    return d.filter(function(x){ return x.mood >= 3; }).length;
   }
   function medTakenCount(){
     var d = S.days.filter(function(x){ return x.med != null; });
-    if (d.length >= 14) return d.filter(function(x){ return x.med >= 0.5; }).length + "/" + d.length;
-    return null;
+    if (!d.length) return null;
+    return d.filter(function(x){ return x.med >= 0.5; }).length + "/" + d.length;
   }
   function chartSubMonth(w){
     var v = w.map(function(x){ return x.sleep; }).filter(function(x){ return x != null; });
@@ -2129,9 +2122,9 @@
 
   /* ─────────────── 예시 데이터 ─────────────── */
   var DEMO_DATA = {
-    elderName: "이재영 어머님",
+    elderName: "김순자 어머님",
     condition: "안정적 · 기분 좋음",
-    callCount: 12,
+    callCount: 7,
     period: { from: "2026-12-01", to: "2026-12-10", label: "12월 1일 – 10일" },
     lastCall: { at: "2026-12-10T09:20:00+09:00", durSec: 248, kind: "안부 통화" },
     nextCall: { at: "2026-12-11T09:20:00+09:00", planLabel: "데일리 · 매일 오전 9시 20분", remind: "약·병원 리마인드 · **12월 16일 (수)** 정형외과" },
@@ -2197,14 +2190,6 @@
           { t: 6, text: "“어머, 또 왔구나” 하시며 웃으심" },
           { t: 21, text: "손녀 사진 이야기로 한참 웃으심" },
           { t: 39, text: "“혼자 있는 오후가 길어 조용하다”고 하심" }
-        ] },
-      { at: "2026-12-08T18:30:00+09:00", durSec: 100, kind: "추가 확인 통화",
-        chips: ["저녁 약 확인", "난방 그대로"],
-        summary: "보호자님이 요청하신 **저녁 확인 전화**예요. 약도 드시고 방도 춥지 않다고 하셨어요.",
-        blocks: [
-          { icon: "💊", title: "약", text: "저녁 약까지 다 드셨다고 하셨어요. 물은 미지근하게 드시라고 말씀드렸어요." },
-          { icon: "💬", title: "대화", text: "저녁에 국을 데워 드시고 TV를 보신다고 하셨어요. “낮보다 저녁이 좀 쓸쓸하다”고 하셔서 손녀 이야기로 조금 더 이야기 나눴어요." },
-          { icon: "✅", title: "확인 필요", text: "따로 챙길 일은 없었어요." }
         ] },
       { at: "2026-12-08T09:18:00+09:00", durSec: 231, kind: "안부 통화",
         chips: ["점심 거르심", "약 복용", "6시간 36분", "무릎 뻐근"],
