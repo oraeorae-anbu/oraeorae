@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFBF4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
-<title>오래오래 | 부모님 AI 안부전화 · 3분 무료 체험</title>
-<meta name="description" content="부모님은 앱 설치 없이 전화만 받으시면 됩니다. 정해진 시간에 걸려오는 AI 안부전화, 통화가 끝나면 식사·약·수면·기분·해결 필요까지 담은 5줄 이상 상세 리포트. 가입비 0원, 3분이면 무료 체험을 신청할 수 있습니다.">
+<title>오래오래 | 부모님 AI 안부전화 · 구독 신청</title>
+<meta name="description" content="부모님은 앱 설치 없이 전화만 받으시면 됩니다. 정해진 시간에 걸려오는 AI 안부전화, 통화가 끝나면 식사·약·수면·기분·해결 필요까지 담은 5줄 이상 상세 리포트. 가입비 0원, 7일 안에 불만족하시면 100% 환불해 드립니다.">
 <meta name="keywords" content="오래오래, 오래오래 안부전화, 오래오래 AI 안부전화, 부모님 안부전화, 독거노인 안부전화, AI 돌봄 전화">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://oraeorae-anbu.github.io/oraeorae/">
@@ -1067,6 +1067,76 @@
   .call-notice a,.done-call a{color:var(--terra-text);font-weight:700;text-underline-offset:2px}
   .call-notice a b,.done-call a b{color:inherit}
 
+  .start-steps p,.start-steps b{word-break:keep-all}
+  .chips--plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .chips--plans .chip{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1px;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    padding:9px 10px;
+    line-height:1.35;
+    white-space:nowrap;
+  }
+  .chips--plans .pl{font-size:.9rem;font-weight:600;color:var(--ink)}
+  .chips--plans .pl-sub{font-size:.76rem;font-weight:500;color:var(--muted)}
+  .chips--plans .chip:has(input:checked){background:var(--terra-soft);border-color:var(--terra)}
+
+  .start-steps{list-style:none;margin:14px 0 2px;padding:0;display:grid;gap:12px}
+  .start-steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start}
+  .start-steps .ss-n{
+    display:grid;place-items:center;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--cream,#FFF6EC);
+    border:1px solid var(--line);
+    font-size:.72rem;font-weight:700;
+    color:var(--terra-text);
+    font-variant-numeric:tabular-nums;
+    margin-top:1px;
+  }
+  .start-steps li > div > b{display:block;font-size:.88rem;font-weight:600;color:var(--ink);line-height:1.45}
+  .start-steps p b,.start-steps p strong{display:inline;color:var(--ink);font-weight:600}
+  .start-steps p{margin-top:2px;font-size:.82rem;line-height:1.62;color:var(--ink-soft)}
+  .call-notice .call-notice-refund{
+    margin-top:12px;
+    padding-top:11px;
+    border-top:1px dashed var(--line);
+    font-size:.82rem;
+    line-height:1.62;
+    color:var(--muted);
+  }
+  .call-notice .call-notice-refund b{color:var(--terra-text)}
+
+  /* 케어 페이지 목업 */
+  .care-board{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
+  .care-board li{display:grid;grid-template-columns:3.9em minmax(0,1fr) auto;gap:8px;align-items:center}
+  .care-board .cb-k{font-size:.74rem;color:var(--muted);white-space:nowrap}
+  .care-board .cb-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;gap:0;position:relative;height:16px}
+  .care-board .cb-dots::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line-strong)}
+  .care-board .cb-dots i{
+    position:relative;display:block;margin:0 auto;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--terra);
+  }
+  .care-board .cb-dots i.s{width:6px;height:6px;opacity:.45}
+  .care-board .cb-dots i.m{width:12px;height:12px}
+  .care-board .cb-dots i.off{background:transparent;border:1px solid var(--line-2)}
+  .care-board .cb-v{font-size:.72rem;font-weight:600;color:var(--terra-text);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .care-link{
+    display:inline-flex;align-items:center;gap:6px;
+    margin-top:14px;
+    font-size:.82rem;font-weight:600;
+    color:var(--terra-text);
+    text-decoration:none;
+    border-bottom:1px solid currentColor;
+    padding-bottom:2px;
+  }
+  .care-link svg{width:13px;height:13px}
+
   .done-call{
     margin-top:14px;
     padding:15px 16px;
@@ -1355,7 +1425,7 @@
         <img class="brand-logo" src="logo.png" alt="오래오래">
       </picture>
     </a>
-    <a class="head-cta" href="#apply">무료 체험</a>
+    <a class="head-cta" href="#apply">구독 신청</a>
   </div>
 </header>
 
@@ -1371,7 +1441,7 @@
           <p class="hero-lead">부모님은 앱 설치 없이 전화만 받으시면 됩니다. 정해진 시간에 걸려오는 다정한 안부전화, 통화가 끝나면 자녀분께 다섯 가지 항목을 담은 상세 리포트를 보내드려요.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#apply">
-              3분 무료 체험 신청하기
+              구독 신청하기
               <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                 <path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -1712,38 +1782,26 @@
             </div>
           </article>
           <article class="diff-card diff-card--wide">
-            <span class="diff-tag">월간 리포트</span>
-            <h3 class="diff-name">월말 한 달 컨디션 변화 리포트</h3>
-            <p>매월 말일, 그 달의 리포트를 한 장으로 모아 보냅니다. 식사한 날, 잠든 시간, 불편하다 하신 곳, 기분 좋았던 날을 <b>지난달과 나란히</b> 놓고 늘어난 것과 줄어든 것을 숫자로 짚어 드려요. 한 번의 통화로는 보이지 않는 변화가 보입니다.</p>
+            <span class="diff-tag">케어 페이지</span>
+            <h3 class="diff-name">한눈에 보는 케어 페이지</h3>
+            <p>매일 오는 리포트 아래 버튼 하나로 <b>보호자 전용 케어 페이지</b>가 열립니다. 최근 7일과 4주의 식사·약·수면·기분을 한 판에 놓고 흐름을 보고, 지난 통화 목소리를 다시 들으며, 어르신이 말씀하신 <b>챙겨드릴 물품</b>까지 한 화면에서 확인하세요. 월말에는 한 달 변화 요약이 함께 정리됩니다. 링크는 보호자님께만 갑니다.</p>
             <div class="diff-mock">
               <p class="dk-meta">
-                <span class="dk-left"><b>11월</b> 한 달 · 4주 기록</span>
-                <span class="dk-right">지난달과 비교</span>
+                <span class="dk-left"><b>어머님</b> 12월 케어 페이지</span>
+                <span class="dk-right">최근 7일</span>
               </p>
-              <ul class="mo-rows">
-                <li>
-                  <span class="mo-k">식사</span>
-                  <span class="mo-spark"><svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path class="mo-area" d="M0 13.2 25 11.4 50 7.6 75 8.8 100 5.2 L100 16 L0 16 Z" stroke="none"/><path class="mo-line" d="M0 13.2 25 11.4 50 7.6 75 8.8 100 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>
-                  <span class="mo-v">28/30일</span>
-                </li>
-                <li>
-                  <span class="mo-k">수면</span>
-                  <span class="mo-spark"><svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path class="mo-area" d="M0 8.4 25 12.6 50 10.2 75 11.8 100 7.4 L100 16 L0 16 Z" stroke="none"/><path class="mo-line" d="M0 8.4 25 12.6 50 10.2 75 11.8 100 7.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>
-                  <span class="mo-v">6시간 20분</span>
-                </li>
-                <li>
-                  <span class="mo-k">컨디션</span>
-                  <span class="mo-spark"><svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path class="mo-area" d="M0 5.2 25 7.8 50 6.4 75 12.2 100 10.4 L100 16 L0 16 Z" stroke="none"/><path class="mo-line" d="M0 5.2 25 7.8 50 6.4 75 12.2 100 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>
-                  <span class="mo-v">무릎 3회</span>
-                </li>
-                <li>
-                  <span class="mo-k">기분</span>
-                  <span class="mo-spark"><svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path class="mo-area" d="M0 12.8 25 9.6 50 8.2 75 6.4 100 4.8 L100 16 L0 16 Z" stroke="none"/><path class="mo-line" d="M0 12.8 25 9.6 50 8.2 75 6.4 100 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>
-                  <span class="mo-v">좋은 날 17일</span>
-                </li>
+              <ul class="care-board">
+                <li><span class="cb-k">🍚 식사</span><span class="cb-dots"><i></i><i class="m"></i><i class="s"></i><i class="m"></i><i class="s"></i><i></i><i class="m"></i></span><span class="cb-v">잘 드심</span></li>
+                <li><span class="cb-k">💊 약</span><span class="cb-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="cb-v">7/7</span></li>
+                <li><span class="cb-k">😴 수면</span><span class="cb-dots"><i class="s"></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i class="m"></i></span><span class="cb-v">7시간 20분</span></li>
+                <li><span class="cb-k">😊 기분</span><span class="cb-dots"><i class="s"></i><i class="m"></i><i class="s"></i><i class="m"></i><i class="s"></i><i class="m"></i><i></i></span><span class="cb-v">좋음</span></li>
               </ul>
-              <p class="dk-foot">지난달보다 식사 <b>+3일</b><span class="dot">·</span>무릎 불편 <b>−3회</b></p>
+              <p class="dk-foot">🛒 챙겨드릴 물품 <b>생수 · 무릎 파스</b><span class="dot">·</span>지난 통화 다시 듣기</p>
             </div>
+            <a class="care-link" href="care.html?demo=1" target="_blank" rel="noopener">
+              케어 페이지 미리보기
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </article>
         </div>
       </div>
@@ -1845,21 +1903,33 @@
     <div class="wrap">
       <div class="apply-grid">
         <div class="apply-head">
-          <p class="eyebrow"><span class="sec-no">04</span>무료 체험</p>
-          <h2>3분이면<br>신청이 끝납니다.</h2>
-          <p class="lede">아래 내용을 남겨주시면 신청 후 약 <b class="nowrap">30분~1시간</b> 뒤 <b class="nowrap">070-5276-7613</b> 번호로 무료 체험 전화가 걸려옵니다. 어르신께서 보이스피싱으로 오해하지 않으시도록, 전화가 가기 전 부모님(할머니·할아버지)께 '070 번호로 안부전화가 갈 것'이라고 꼭 미리 말씀해 주세요!</p>
+          <p class="eyebrow"><span class="sec-no">04</span>구독 신청</p>
+          <h2>지금 신청하고,<br>내일 아침부터.</h2>
+          <p class="lede">아래 내용을 남겨주시면 카카오톡 채널 <b>‘오래오래 안부전화’</b>로 입금 안내를 드립니다. 입금이 확인되면 희망하신 시간대에 첫 안부전화가 시작됩니다. 가입비 0원, <b>7일 안에 마음이 바뀌면 결제 금액 전액</b>을 돌려드립니다.</p>
         </div>
 
         <form class="apply-card" id="applyForm" novalidate>
           <div class="call-notice" role="note">
             <p class="call-notice-kicker">
-              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.6 3.2h3.1l1.3 3.4-2 1.4a10.4 10.4 0 0 0 5 5l1.4-2 3.4 1.3v3.1c0 .8-.6 1.4-1.4 1.4C8.5 16.8 3.2 11.5 3.2 4.6c0-.8.6-1.4 1.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              신청 후 전화가 걸려옵니다
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.6 12.4 8l5.9.5-4.5 4 1.4 5.8L10 15.3 4.8 18.3 6.2 12.5 1.7 8.5 7.6 8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              신청 뒤 이렇게 진행됩니다
             </p>
-            <span class="call-notice-num">070-5276-7613</span>
-            <p>신청 후 약 <b>30분~1시간</b> 뒤 <b class="nowrap">070-5276-7613</b> 번호로 무료 체험 전화가 걸려옵니다.</p>
-            <p>어르신께서 보이스피싱으로 오해하지 않으시도록, 전화가 가기 전 부모님(할머니·할아버지)께 <b>'070 번호로 안부전화가 갈 것'</b>이라고 꼭 미리 말씀해 주세요!</p>
-            <p class="call-notice-ask"><b class="nowrap">070-5276-7613</b>은 <b>어르신 안부전화 발신 전용</b>이라 받는 전화가 아닙니다. 신청·변경·상담은 보호자 고객센터 <a href="https://pf.kakao.com/_tyuxmX/chat" target="_blank" rel="noopener noreferrer">카카오톡 채널 ‘오래오래 안부전화’</a>로 주세요.</p>
+            <ol class="start-steps">
+              <li>
+                <span class="ss-n">1</span>
+                <div><b>신청서 보내기</b><p>요금제와 희망 통화 시간대만 정해 주시면 됩니다. 1분이면 충분합니다.</p></div>
+              </li>
+              <li>
+                <span class="ss-n">2</span>
+                <div><b>카카오톡으로 입금 안내</b><p>카드 정기결제를 준비하고 있어, 지금은 <b>계좌이체</b>로 안내드립니다. 카카오톡 채널 ‘오래오래 안부전화’로 금액과 계좌를 보내드려요.</p></div>
+              </li>
+              <li>
+                <span class="ss-n">3</span>
+                <div><b>입금 확인 뒤 바로 시작</b><p>확인되는 대로 희망하신 시간대에 첫 안부전화가 걸려갑니다. 가입비는 없습니다.</p></div>
+              </li>
+            </ol>
+            <p class="call-notice-ask">첫 안부전화는 <b class="nowrap">070-5276-7613</b>에서 걸려갑니다. 어르신께서 보이스피싱으로 오해하지 않으시도록, 전화 전에 <b>‘070 번호로 안부전화가 갈 것’</b>이라고 꼭 미리 말씀해 주세요. 이 번호는 <b>발신 전용</b>이라 신청·변경·상담은 <a href="https://pf.kakao.com/_tyuxmX/chat" target="_blank" rel="noopener noreferrer">카카오톡 채널 ‘오래오래 안부전화’</a>로 주세요.</p>
+            <p class="call-notice-refund"><b>7일 안에 마음이 바뀌면 결제 금액 전액을 돌려드립니다.</b> 해지·환불도 카카오톡 채널에서 바로 도와드려요.</p>
           </div>
 
           <fieldset class="fset">
@@ -1905,22 +1975,20 @@
               <input id="elderTitle" type="text" placeholder="전화드릴 때 부를 호칭" style="margin-top:10px" data-key="orae.elderTitle">
               <p class="err" id="elderTitleErr" hidden>전화드릴 때 부를 호칭을 적어 주세요.</p>
             </div>
-            <div class="fields fields--pair" style="margin-top:16px">
-              <div class="field">
-                <label for="elderPhone">어르신 연락처<span class="req">필수</span></label>
-                <input id="elderPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" data-key="orae.elderPhone">
-                <p class="chip-hint">직접 먼저 체험해 보시려면 본인 번호, 부모님께 바로 연결하려면 부모님 번호를 적어 주세요.</p>
-                <p class="err" id="elderPhoneErr" hidden>연락처를 다시 확인해 주세요.</p>
+            <div class="field" style="margin-top:16px">
+              <label for="elderPhone">어르신 연락처<span class="req">필수</span></label>
+              <input id="elderPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" data-key="orae.elderPhone">
+              <p class="chip-hint">안부전화를 받으실 어르신의 번호를 적어 주세요. 먼저 본인 번호로 받아 보셔도 됩니다.</p>
+              <p class="err" id="elderPhoneErr" hidden>연락처를 다시 확인해 주세요.</p>
+            </div>
+            <div class="field" style="margin-top:16px">
+              <span class="field-label">희망 요금제<span class="req">필수</span></span>
+              <div class="chips chips--plans" role="radiogroup" aria-label="희망 요금제">
+                <label class="chip"><input type="radio" name="plan" value="light" data-key="orae.plan"><span class="pl">라이트</span><span class="pl-sub">주 3회 · 월 19,900원</span></label>
+                <label class="chip"><input type="radio" name="plan" value="daily" data-key="orae.plan"><span class="pl">데일리</span><span class="pl-sub">매일 1회 · 월 29,900원</span></label>
               </div>
-              <div class="field">
-                <span class="field-label">희망 요금제<span class="req">필수</span></span>
-                <div class="chips" role="radiogroup" aria-label="희망 요금제">
-                  <label class="chip"><input type="radio" name="plan" value="light" data-key="orae.plan">라이트 <span style="opacity:.7">주 3회</span></label>
-                  <label class="chip"><input type="radio" name="plan" value="daily" data-key="orae.plan">데일리 <span style="opacity:.7">매일</span></label>
-                  <label class="chip"><input type="radio" name="plan" value="later" data-key="orae.plan">상담 후</label>
-                </div>
-                <p class="err" id="planErr" hidden>희망 요금제를 골라 주세요.</p>
-              </div>
+              <p class="chip-hint">두 요금제 모두 가입비 0원, 첫 달부터 7일 안에 마음이 바뀌면 전액 환불해 드립니다.</p>
+              <p class="err" id="planErr" hidden>희망 요금제를 골라 주세요.</p>
             </div>
           </fieldset>
 
@@ -1975,7 +2043,7 @@
           </fieldset>
 
           <div class="submit-row">
-            <button class="btn btn-primary" id="submitBtn" type="submit">무료 체험 신청하기</button>
+            <button class="btn btn-primary" id="submitBtn" type="submit">구독 신청하기</button>
             <p class="submit-note" id="submitNote">작성한 내용은 이 브라우저에만 임시로 저장됩니다.</p>
           </div>
 
@@ -1985,7 +2053,7 @@
               신청 접수 완료
             </p>
             <p class="done-title" id="doneTitle">신청이 접수되었습니다.</p>
-            <p class="done-body">약 <b class="nowrap">30분~1시간</b> 뒤 <b class="nowrap">070-5276-7613</b> 번호로 무료 체험 전화가 걸려옵니다. 어르신께서 보이스피싱으로 오해하지 않으시도록, 전화가 가기 전 부모님(할머니·할아버지)께 '070 번호로 안부전화가 갈 것'이라고 꼭 미리 말씀해 주세요!</p>
+            <p class="done-body">카카오톡 채널 <b>‘오래오래 안부전화’</b>로 <b>입금 안내</b>를 보내드릴게요. 카드 정기결제를 준비하고 있어 지금은 계좌이체로 안내드리고, 입금이 확인되면 희망하신 시간대에 첫 안부전화가 시작됩니다.</p>
             <div class="done-call">
               <p class="done-call-kicker">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.6 3.2h3.1l1.3 3.4-2 1.4a10.4 10.4 0 0 0 5 5l1.4-2 3.4 1.3v3.1c0 .8-.6 1.4-1.4 1.4C8.5 16.8 3.2 11.5 3.2 4.6c0-.8.6-1.4 1.4-1.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -2001,7 +2069,7 @@
             </div>
             <ul class="done-rows" id="doneRows"></ul>
             <button class="btn" id="doneReset" type="button">다른 어르신 신청하기</button>
-            <p class="done-note">번호를 저장해 두시면 전화 오실 때 바로 확인할 수 있습니다.</p>
+            <p class="done-note">번호를 저장해 두시면 전화 오실 때 바로 확인할 수 있습니다. 7일 안에 마음이 바뀌면 결제 금액 전액을 돌려드립니다.</p>
           </div>
 
           <div class="send-error" id="sendErr" hidden role="alert">
@@ -2042,7 +2110,7 @@
 (function () {
   "use strict";
 
-  /* 실제 구글 폼 연결 (오래오래 무료 체험 신청) */
+  /* 실제 구글 폼 연결 (오래오래 구독 신청) */
   var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSeoLZ6FaS4N2Ag-He2fTwEVO_amFvSbVzY8zIM0twz2bVUSlQ/formResponse";
   var FORM_VIEW = "https://docs.google.com/forms/d/e/1FAIpQLSeoLZ6FaS4N2Ag-He2fTwEVO_amFvSbVzY8zIM0twz2bVUSlQ/viewform";
 
@@ -2052,7 +2120,7 @@
     relation: "entry.897845924",
     title: "entry.1902472321",
     elderPhone: "entry.234207019",
-    plan: "entry.1696966185",
+    plan: "entry.724480763",
     time: "entry.661979733",
     timeEtc: "entry.2045192299",
     notes: "entry.1922044019",
@@ -2061,13 +2129,11 @@
   var TITLE_CHOICES = ["어머님", "아버님", "할머니", "할아버지"];
   var PLAN_LABEL = {
     light: "라이트 월 19,900원(주 3회)",
-    daily: "데일리 월 29,900원(매일 1회)",
-    later: "체험 후 결정"
+    daily: "데일리 월 29,900원(매일 1회)"
   };
   var PLAN_KO = {
     light: "라이트 · 주 3회 · 월 19,900원",
-    daily: "데일리 · 매일 1회 · 월 29,900원",
-    later: "상담 후 결정"
+    daily: "데일리 · 매일 1회 · 월 29,900원"
   };
   var TIME_LABEL = {
     "08": "오전 8~9시",
@@ -2270,7 +2336,7 @@
     var rows = [
       ["신청자", data.name + " · " + data.phone],
       ["어르신", data.titleRaw + " · " + data.elderPhone],
-      ["요금제", PLAN_KO[data.plan] || "상담 후 결정"],
+      ["요금제", PLAN_KO[data.plan] || "라이트 · 주 3회 · 월 19,900원"],
       ["통화 시간", (TIME_LABEL[data.time] || "직접 입력") + (data.timeEtc ? " · " + data.timeEtc : "")]
     ];
     if (data.relation) rows.splice(2, 0, ["관계", data.relation]);
@@ -2453,7 +2519,7 @@
     if (d.relation) fd.append(ENTRY.relation, d.relation);
     fd.append(ENTRY.title, d.titleValue);
     fd.append(ENTRY.elderPhone, d.elderPhone);
-    fd.append(ENTRY.plan, PLAN_LABEL[d.plan] || PLAN_LABEL.later);
+    fd.append(ENTRY.plan, PLAN_LABEL[d.plan] || PLAN_LABEL.light);
     fd.append(ENTRY.time, TIME_LABEL[d.time] || TIME_LABEL.etc);
     if (d.timeEtc) fd.append(ENTRY.timeEtc, d.timeEtc);
     if (d.notes) fd.append(ENTRY.notes, d.notes);
@@ -2470,7 +2536,7 @@
     pairs = pairs.concat([
       [ENTRY.title, d.titleValue],
       [ENTRY.elderPhone, d.elderPhone],
-      [ENTRY.plan, PLAN_LABEL[d.plan] || PLAN_LABEL.later],
+      [ENTRY.plan, PLAN_LABEL[d.plan] || PLAN_LABEL.light],
       [ENTRY.time, TIME_LABEL[d.time] || TIME_LABEL.etc]
     ]);
     if (d.timeEtc) pairs.push([ENTRY.timeEtc, d.timeEtc]);
@@ -2486,7 +2552,7 @@
     sending = on;
     if (submitBtn) {
       submitBtn.disabled = on;
-      submitBtn.textContent = on ? "보내는 중…" : "무료 체험 신청하기";
+      submitBtn.textContent = on ? "보내는 중…" : "구독 신청하기";
     }
     if (submitNote) {
       submitNote.textContent = on ? "잠시만 기다려 주세요." : "작성한 내용은 이 브라우저에만 임시로 저장됩니다.";
@@ -2912,7 +2978,7 @@
             </ul>
           </li>
           <li>통화 시간은 1회 약 4분을 기준으로 하며, 통화 환경과 대화 내용에 따라 달라질 수 있습니다.</li>
-          <li>무료 체험은 1회 제공되며, 체험 뒤 유료 이용 여부를 정하실 수 있습니다.</li>
+          <li>결제한 날부터 <b>7일 이내</b>에 마음이 바뀌면 결제 금액 전액을 돌려드립니다.</li>
         </ol>
 
         <h3>제3조 (서비스 제공 시간과 통화)</h3>
@@ -2934,14 +3000,14 @@
         <h3>제5조 (요금과 결제)</h3>
         <ol>
           <li>이용요금은 월 단위로 미리 내며, 가입일과 같은 날짜에 매달 결제됩니다.</li>
-          <li>결제 수단은 신용·체크카드 등 회사가 안내하는 방법으로 합니다.</li>
+          <li>결제 수단은 카카오톡 채널로 안내드리는 계좌이체를 비롯해 회사가 안내하는 방법으로 합니다. 카드 정기결제는 준비가 끝나는 대로 같은 채널로 안내드립니다.</li>
           <li>요금을 기한 안에 내지 않으면 서비스가 잠시 멈출 수 있고, 멈춘 뒤 7일이 지나도 내지 않으면 계약이 해지될 수 있습니다.</li>
           <li>요금이나 요금제를 바꿀 때는 시행 30일 전에 홈페이지와 카카오톡 채널로 알립니다.</li>
         </ol>
 
         <h3>제6조 (청약철회와 환불)</h3>
         <ol>
-          <li>보호자는 결제한 날부터 <b>7일 이내</b>에 청약을 철회할 수 있습니다. 이 기간에 안부전화를 한 번도 이용하지 않았다면 <b>결제 금액 전액</b>을 돌려드립니다.</li>
+          <li>보호자는 결제한 날부터 <b>7일 이내</b>에 청약을 철회할 수 있습니다. 이 기간에 철회하시면 이용 여부와 관계없이 <b>결제한 금액 전액</b>을 돌려드립니다.</li>
           <li>7일이 지났거나 이미 안부전화를 이용한 경우에는 남은 기간에 해당하는 금액에서 이미 제공한 통화분과 결제 수수료를 뺀 금액을 돌려드립니다.</li>
           <li>환불은 요청을 받은 날부터 3영업일 안에 결제한 방법과 같은 방법으로 합니다.</li>
           <li>회사의 사정으로 서비스를 제공하지 못한 기간은 요금에서 일할로 계산해 돌려드리거나 다음 달로 넘깁니다.</li>
@@ -3167,11 +3233,11 @@
       <div class="orae-chat__faqs">
         <div class="orae-faq" data-orae-faq>
           <button class="orae-faq__q" type="button" aria-expanded="false" aria-controls="oraeFaq1">
-            <span>무료 체험은 어떻게 진행되나요?</span>
+            <span>신청하고 나면 어떻게 진행되나요?</span>
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div class="orae-faq__a" id="oraeFaq1">
-            <p>신청 후 <b class="nowrap">30분~1시간</b> 뒤 <b class="nowrap">070-5276-7613</b>으로 3분 체험 전화가 갑니다. 이 번호는 <b>어르신 안부전화 발신 전용</b>입니다. 통화 전 어르신께 미리 꼭 말씀해 주세요!</p>
+            <p>신청서를 보내시면 카카오톡 채널 ‘오래오래 안부전화’로 <b>입금 안내</b>를 드립니다. 카드 정기결제를 준비 중이라 지금은 계좌이체로 안내드리고, <b>입금이 확인되면</b> 희망하신 시간대에 첫 안부전화가 시작됩니다.</p>
           </div>
         </div>
         <div class="orae-faq" data-orae-faq>

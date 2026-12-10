@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+<title>오래오래 보호자 케어 | 한눈에 보는 케어 페이지</title>
+<meta name="description" content="오래오래 보호자 전용 케어 페이지. 매일 리포트를 한눈에 보고, 최근 7일·4주 컨디션과 수면 흐름, 통화 다시 듣기, 어르신께 챙겨드릴 물품까지 한 화면에서 확인하세요.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    color-scheme:light dark;
+    --paper:#FAF7F2;
+    --card:#FFFFFF;
+    --card-2:#FDFBF7;
+    --ink:#352620;
+    --ink-soft:#5C463A;
+    --muted:#8A7060;
+    --line:#EEE0D2;
+    --line-2:#E1CBB6;
+    --terra:#B84A27;
+    --terra-hi:#C85A32;
+    --terra-ink:#A04524;
+    --terra-soft:#F9E8DA;
+    --terra-wash:rgba(184,74,39,.055);
+    --cream:#FFF6EC;
+    --hero-a:#C1572F;
+    --hero-b:#A0401F;
+    --hero-c:#853318;
+    --shadow:0 1px 2px rgba(90,48,26,.05), 0 14px 30px -18px rgba(110,55,28,.24);
+    --shadow-lg:0 2px 4px rgba(90,48,26,.06), 0 28px 54px -30px rgba(110,55,28,.42);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#171310;
+      --card:#221B16;
+      --card-2:#26201A;
+      --ink:#F7EEE3;
+      --ink-soft:#D9C7B7;
+      --muted:#A98F7C;
+      --line:#35291F;
+      --line-2:#4B392C;
+      --terra:#E8946C;
+      --terra-hi:#F0A57F;
+      --terra-ink:#F2B18D;
+      --terra-soft:#39261A;
+      --terra-wash:rgba(232,148,108,.07);
+      --cream:#FFF4E9;
+      --hero-a:#AE4D2A;
+      --hero-b:#8A381C;
+      --hero-c:#6B2A12;
+      --shadow:0 1px 2px rgba(0,0,0,.34), 0 14px 30px -18px rgba(0,0,0,.7);
+      --shadow-lg:0 2px 4px rgba(0,0,0,.4), 0 28px 54px -30px rgba(0,0,0,.85);
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{
+    -webkit-text-size-adjust:100%;
+    overflow-x:clip;
+    scroll-behavior:smooth;
+    scroll-padding-top:72px;
+  }
+  body{
+    margin:0;
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.66;
+    letter-spacing:-.008em;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:radial-gradient(620px 380px at 50% -160px, var(--terra-wash), transparent 72%);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:clip;
+  }
+  h1,h2,h3,p,ul,figure{margin:0}
+  ul{list-style:none;padding:0}
+  b,strong{font-weight:600}
+  a{color:inherit}
+  svg{display:block}
+  ::selection{background:var(--terra-soft);color:var(--ink)}
+
+  .page{
+    width:100%;
+    max-width:468px;
+    margin:0 auto;
+    padding:0 17px calc(30px + env(safe-area-inset-bottom));
+  }
+
+  /* ── top bar ── */
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:20;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:11px 0 9px;
+    background:linear-gradient(var(--paper) 78%, transparent);
+  }
+  .brand{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .wm{
+    font-family:Hahmlet,"Nanum Myeongjo",AppleMyungjo,serif;
+    font-size:1.06rem;
+    font-weight:600;
+    letter-spacing:.015em;
+    line-height:1.15;
+    color:var(--ink);
+  }
+  .arc{width:52px;height:7px;margin-top:1px;color:var(--terra)}
+  .mode{
+    flex:none;
+    font-size:.685rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    color:var(--muted);
+    border:1px solid var(--line-2);
+    border-radius:999px;
+    padding:3px 9px;
+    white-space:nowrap;
+  }
+
+  /* ── section heading above hero ── */
+  .sec-top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    margin:6px 2px 11px;
+  }
+  .sec-top .t{
+    font-size:.735rem;
+    font-weight:600;
+    letter-spacing:.01em;
+    color:var(--terra-ink);
+  }
+  .sec-top .d{
+    flex:none;
+    font-size:.7rem;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.01em;
+  }
+
+  /* ── hero ── */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    border-radius:22px;
+    padding:22px 20px 16px;
+    color:var(--cream);
+    background:
+      radial-gradient(120% 90% at 88% -18%, rgba(255,205,160,.30), transparent 58%),
+      linear-gradient(158deg, var(--hero-a) 0%, var(--hero-b) 54%, var(--hero-c) 100%);
+    box-shadow:var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,.16);
+    isolation:isolate;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:-30%;
+    right:-30%;
+    bottom:-120px;
+    height:180px;
+    background:radial-gradient(closest-side, rgba(255,226,196,.22), transparent 78%);
+    pointer-events:none;
+  }
+  .hero-arc{
+    display:none;
+  }
+  .hero-eyebrow{
+    position:relative;
+    font-size:.665rem;
+    font-weight:600;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:rgba(255,246,236,.72);
+  }
+  .hero-name{
+    position:relative;
+    font-family:Hahmlet,"Nanum Myeongjo",AppleMyungjo,serif;
+    font-size:1.62rem;
+    font-weight:600;
+    line-height:1.28;
+    letter-spacing:-.015em;
+    margin-top:7px;
+  }
+  .hero-sub{
+    position:relative;
+    margin-top:5px;
+    font-size:.845rem;
+    line-height:1.55;
+    color:rgba(255,246,236,.82);
+  }
+  .badge{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:13px;
+    font-size:.775rem;
+    font-weight:600;
+    letter-spacing:.005em;
+    padding:5px 12px 5px 10px;
+    border-radius:999px;
+    background:rgba(255,246,236,.14);
+    border:1px solid rgba(255,246,236,.30);
+    -webkit-backdrop-filter:blur(2px);
+    backdrop-filter:blur(2px);
+  }
+  .badge .bd{
+    width:6px;height:6px;border-radius:50%;
+    background:#FFE0B8;
+    box-shadow:0 0 0 3px rgba(255,224,184,.24);
+  }
+  .hero-stats{
+    position:relative;
+    display:grid;
+    grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+    gap:0;
+    margin-top:17px;
+    padding-top:14px;
+    border-top:1px solid rgba(255,246,236,.20);
+  }
+  .hs{padding-right:12px;min-width:0}
+  .hs + .hs{padding-left:14px;padding-right:0;border-left:1px solid rgba(255,246,236,.20)}
+  .hs-k{
+    display:block;
+    font-size:.675rem;
+    font-weight:600;
+    letter-spacing:.03em;
+    color:rgba(255,246,236,.66);
+    margin-bottom:2px;
+  }
+  .hs-n{
+    font-family:Hahmlet,serif;
+    font-size:2.16rem;
+    font-weight:600;
+    line-height:1.06;
+    letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums;
+  }
+  .hs-n .u{font-size:.86rem;font-weight:600;margin-left:3px;letter-spacing:0;color:rgba(255,246,236,.86)}
+  .hs-v{
+    display:block;
+    font-size:.925rem;
+    font-weight:600;
+    line-height:1.42;
+    letter-spacing:-.005em;
+    font-variant-numeric:tabular-nums;
+  }
+  .hs-d{
+    display:block;
+    font-size:.775rem;
+    line-height:1.5;
+    color:rgba(255,246,236,.78);
+    font-variant-numeric:tabular-nums;
+  }
+  .hero-next{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:16px;
+    font-size:.785rem;
+    color:rgba(255,246,236,.86);
+  }
+  .smile-line{
+    position:absolute;
+    left:-20px;right:-20px;
+    top:-12px;
+    width:calc(100% + 40px);
+    height:11px;
+    pointer-events:none;
+  }
+  .hero-next svg:not(.smile-line){width:14px;height:14px;flex:none;opacity:.8}
+  .hero-next b{font-weight:600;color:var(--cream)}
+
+  /* ── generic card ── */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:17px 17px 15px;
+    margin-top:12px;
+    min-width:0;
+  }
+  .card-k{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--terra-ink);
+  }
+
+  /* ── to-do ── */
+  .todo{margin-top:12px}
+  .todo-h{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:3px;
+  }
+  .todo-h .k{
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--terra-ink);
+  }
+  .cnt{
+    display:inline-grid;
+    place-items:center;
+    min-width:18px;
+    height:18px;
+    padding:0 5px;
+    border-radius:9px;
+    background:var(--terra);
+    color:var(--cream);
+    font-size:.685rem;
+    font-weight:600;
+    font-variant-numeric:tabular-nums;
+    line-height:1;
+  }
+  .todo-h .more{
+    margin-left:auto;
+    font-size:.735rem;
+    font-weight:600;
+    color:var(--muted);
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .todo-list{margin-top:6px}
+  .todo-list li{
+    display:flex;
+    gap:9px;
+    padding:8px 0;
+    border-top:1px solid var(--line);
+    font-size:.855rem;
+    line-height:1.58;
+    color:var(--ink-soft);
+  }
+  .todo-list li:first-child{border-top:0}
+  .todo-list .dm{
+    flex:none;
+    width:5px;height:5px;
+    border-radius:50%;
+    background:var(--terra-hi);
+    margin-top:.62em;
+  }
+  .todo-list b{color:var(--ink);font-weight:600}
+
+  /* ── board ── */
+  .board-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:2px;
+  }
+  .board-title{
+    font-family:Hahmlet,serif;
+    font-size:.98rem;
+    font-weight:600;
+    letter-spacing:-.01em;
+    line-height:1.35;
+  }
+  .seg{
+    flex:none;
+    display:inline-flex;
+    padding:2px;
+    border-radius:999px;
+    background:var(--paper);
+    border:1px solid var(--line);
+  }
+  .seg button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    font-family:inherit;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:-.01em;
+    color:var(--muted);
+    padding:4px 9px;
+    border-radius:999px;
+    line-height:1.2;
+    cursor:pointer;
+    transition:background .18s ease, color .18s ease;
+  }
+  .seg button[aria-pressed="true"]{
+    background:var(--ink);
+    color:var(--paper);
+  }
+
+  .mrows-box{position:relative}
+  .today-band{
+    position:absolute;
+    top:0;bottom:0;right:0;
+    border-radius:12px;
+    background:var(--terra-wash);
+    pointer-events:none;
+  }
+  .grid-days{
+    display:grid;
+    gap:0;
+    margin-top:12px;
+    font-size:.66rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    color:var(--muted);
+    text-align:center;
+  }
+  .grid-days span{padding-bottom:2px}
+  .grid-days span.today{color:var(--terra);font-weight:600}
+
+  .mrows{position:relative;margin-top:6px}
+  .mrow{padding:10px 0 9px}
+  .mrow-h{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+  }
+  .mrow-h .mi{font-size:.9rem;line-height:1;font-style:normal}
+  .mrow-h .mn{font-size:.83rem;font-weight:600;letter-spacing:-.005em}
+  .mrow-h .ms{
+    margin-left:auto;
+    font-size:.775rem;
+    font-weight:600;
+    color:var(--terra-ink);
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .track{
+    position:relative;
+    display:grid;
+    margin-top:5px;
+    align-items:center;
+  }
+  .track::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;
+    top:50%;
+    height:1px;
+    background:var(--line);
+  }
+  .dcell{
+    position:relative;
+    display:grid;
+    place-items:center;
+    height:24px;
+    z-index:1;
+  }
+  .dot{
+    display:block;
+    border-radius:50%;
+    background:var(--terra);
+  }
+  .dot.off{
+    width:7px;height:7px;
+    background:transparent;
+    border:1px solid var(--line-2);
+  }
+
+
+  .chart-wrap{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+  .chart-h{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:4px;
+  }
+  .chart-h .ct{font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+  .chart-h .cs{font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chart svg{width:100%;height:auto;display:block;overflow:visible}
+  .chart text{font-family:Pretendard,sans-serif;font-size:9px;fill:var(--muted)}
+  .chart text.lbl{fill:var(--terra-ink);font-weight:600}
+  .chart text.days{fill:var(--muted)}
+
+  /* ── timeline ── */
+  .tl-title{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    margin:26px 2px 10px;
+  }
+  .tl-title h2{
+    font-family:Hahmlet,serif;
+    font-size:1.16rem;
+    font-weight:600;
+    letter-spacing:-.015em;
+  }
+  .tl-title .c{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .timeline{position:relative}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:4px;
+    top:20px;
+    bottom:24px;
+    width:1px;
+    background:linear-gradient(var(--line-2), var(--line) 30%, transparent);
+  }
+  .tli{position:relative;padding-left:22px;margin-bottom:10px}
+  .tli::before{
+    content:"";
+    position:absolute;
+    left:1px;
+    top:21px;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--line-2);
+    box-shadow:0 0 0 3px var(--card);
+  }
+  .tli.today::before{background:var(--terra);box-shadow:0 0 0 3px var(--card), 0 0 0 5px var(--terra-soft)}
+
+  .call{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    transition:border-color .2s ease;
+  }
+  .call.open{border-color:var(--line-2)}
+  .call-head{
+    display:flex;
+    align-items:flex-start;
+    gap:11px;
+    width:100%;
+    padding:13px 14px;
+    border:0;
+    background:transparent;
+    font-family:inherit;
+    text-align:left;
+    color:inherit;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ci{flex:none;width:44px}
+  .ci-d{
+    display:block;
+    font-family:Hahmlet,serif;
+    font-size:.96rem;
+    font-weight:600;
+    line-height:1.2;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.01em;
+  }
+  .ci-w{display:block;font-size:.68rem;color:var(--muted);line-height:1.35}
+  .ci-main{flex:1;min-width:0}
+  .ci-top{
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:5px;
+    font-size:.8rem;
+    line-height:1.4;
+  }
+  .sm{
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    margin-top:4px;
+    font-size:.815rem;
+    line-height:1.56;
+    color:var(--ink-soft);
+  }
+  .call.open .sm{display:block;overflow:visible}
+  .sm b{color:var(--ink);font-weight:600}
+  .ci-top b{font-weight:600}
+  .ci-top .dur{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.755rem}
+  .tag-now{
+    font-size:.66rem;
+    font-weight:600;
+    color:var(--cream);
+    background:var(--terra);
+    border-radius:5px;
+    padding:1px 5px;
+    line-height:1.4;
+  }
+  .tag-ask{
+    font-size:.66rem;
+    font-weight:600;
+    color:var(--terra-ink);
+    background:var(--terra-soft);
+    border-radius:5px;
+    padding:1px 5px;
+    line-height:1.4;
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px;
+    margin-top:0;
+  }
+  .chip{
+    font-size:.685rem;
+    font-weight:500;
+    color:var(--ink-soft);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:1px 6px;
+    line-height:1.5;
+    white-space:nowrap;
+  }
+  .chev{
+    flex:none;
+    width:16px;height:16px;
+    margin-top:3px;
+    color:var(--muted);
+    transition:transform .22s ease;
+  }
+  .call.open .chev{transform:rotate(180deg)}
+
+  .call-body{padding:0 14px 15px}
+  .call-body .chips{padding-bottom:9px}
+  .detail{border-top:1px solid var(--line);padding-top:2px}
+
+  .blk{padding:10px 0;border-top:1px solid var(--line)}
+  .blk:first-child{border-top:0;padding-top:4px}
+  .blk-h{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:.775rem;
+    font-weight:600;
+    letter-spacing:.005em;
+    color:var(--ink);
+  }
+  .blk-h .e{font-size:.9rem;line-height:1;font-style:normal}
+  .blk-h .cnt{margin-left:auto;font-size:.66rem;min-width:0;height:auto;padding:1px 6px;border-radius:999px}
+  .blk-p{
+    margin-top:5px;
+    font-size:.845rem;
+    line-height:1.68;
+    color:var(--ink-soft);
+    letter-spacing:-.003em;
+  }
+  .blk-list{margin-top:5px}
+  .blk-list li{
+    position:relative;
+    padding-left:9px;
+    font-size:.845rem;
+    line-height:1.64;
+    color:var(--ink-soft);
+  }
+  .blk-list li + li{margin-top:3px}
+  .blk-list li::before{
+    content:"";
+    position:absolute;
+    left:0;top:.72em;
+    width:3px;height:3px;
+    border-radius:50%;
+    background:var(--line-2);
+  }
+  .blk--check{
+    margin:6px 0 2px;
+    padding:12px 13px 11px;
+    border-top:0;
+    border-radius:13px;
+    background:var(--terra-soft);
+  }
+  .blk--check .blk-h{color:var(--terra-ink)}
+  .blk--check .blk-list li{color:var(--ink)}
+  .blk--check .blk-list li::before{background:var(--terra)}
+
+  .moments{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .mo-h{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .mo{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    width:100%;
+    padding:4px 0;
+    border:0;
+    background:transparent;
+    font-family:inherit;
+    font-size:.815rem;
+    line-height:1.5;
+    color:var(--ink-soft);
+    text-align:left;
+    cursor:pointer;
+  }
+  .mo .t{
+    flex:none;
+    font-size:.7rem;
+    font-weight:600;
+    color:var(--terra-ink);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:5px;
+    padding:0 5px;
+    font-variant-numeric:tabular-nums;
+  }
+  .mo .s{min-width:0}
+  .mo:active .s{color:var(--ink)}
+
+  /* ── player ── */
+  .player{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin-top:13px;
+    padding:10px 13px 10px 10px;
+    border-radius:15px;
+    background:var(--card-2);
+    border:1px solid var(--line);
+  }
+  .pp{
+    flex:none;
+    width:38px;height:38px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    border:0;
+    background:var(--terra);
+    color:var(--cream);
+    cursor:pointer;
+    box-shadow:0 4px 10px -4px rgba(150,60,28,.5);
+    transition:transform .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pp:active{transform:scale(.94)}
+  .pp svg{width:15px;height:15px;margin-left:1px}
+  .pp.playing svg{margin-left:0}
+  .pbody{flex:1;min-width:0}
+  .pmeta{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    font-size:.735rem;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  .pmeta .pt{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.7rem}
+  .pbar{
+    position:relative;
+    height:4px;
+    margin-top:7px;
+    border-radius:2px;
+    background:var(--line);
+    cursor:pointer;
+  }
+  .pfill{
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:0;
+    border-radius:2px;
+    background:var(--terra);
+  }
+  .pknob{
+    position:absolute;
+    top:50%;
+    left:0;
+    width:9px;height:9px;
+    margin:-4.5px 0 0 -4.5px;
+    border-radius:50%;
+    background:var(--terra);
+    box-shadow:0 0 0 2px var(--card-2);
+  }
+  .fine{
+    margin-top:9px;
+    font-size:.7rem;
+    line-height:1.55;
+    color:var(--muted);
+  }
+
+  .more-wrap{display:flex;justify-content:center;margin:14px 0 2px}
+  .more-btn{
+    font-family:inherit;
+    font-size:.795rem;
+    font-weight:600;
+    color:var(--ink-soft);
+    background:var(--card);
+    border:1px solid var(--line-2);
+    border-radius:999px;
+    padding:8px 16px;
+    cursor:pointer;
+  }
+
+  /* ── next + note ── */
+  .next-when{
+    font-family:Hahmlet,serif;
+    font-size:1.34rem;
+    font-weight:600;
+    letter-spacing:-.015em;
+    line-height:1.34;
+    margin-top:8px;
+    font-variant-numeric:tabular-nums;
+  }
+  .next-when span{font-size:.86rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  .next-meta{margin-top:9px}
+  .next-meta li{
+    display:flex;
+    gap:8px;
+    font-size:.83rem;
+    line-height:1.6;
+    color:var(--ink-soft);
+    padding:5px 0;
+    border-top:1px solid var(--line);
+  }
+  .next-meta li:first-child{border-top:0}
+  .next-meta svg{flex:none;width:14px;height:14px;margin-top:.3em;color:var(--terra)}
+  .next-act{display:flex;gap:8px;margin-top:12px}
+  .btn-ghost{
+    flex:1;
+    text-align:center;
+    text-decoration:none;
+    font-size:.815rem;
+    font-weight:600;
+    color:var(--ink);
+    padding:9px 10px;
+    border-radius:11px;
+    border:1px solid var(--line-2);
+    background:var(--card);
+  }
+  .btn-ghost:active{background:var(--paper)}
+
+  .note-q{
+    font-size:.885rem;
+    line-height:1.6;
+    color:var(--ink-soft);
+    margin-top:7px;
+  }
+  textarea{
+    width:100%;
+    margin-top:10px;
+    min-height:76px;
+    resize:vertical;
+    padding:11px 12px;
+    font-family:inherit;
+    font-size:.875rem;
+    line-height:1.6;
+    color:var(--ink);
+    background:var(--card-2);
+    border:1px solid var(--line);
+    border-radius:13px;
+    outline:none;
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  textarea::placeholder{color:var(--muted)}
+  textarea:focus{border-color:var(--terra-hi);box-shadow:0 0 0 3px var(--terra-soft)}
+  .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .quick button{
+    font-family:inherit;
+    font-size:.755rem;
+    color:var(--ink-soft);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:5px 10px;
+    cursor:pointer;
+    line-height:1.4;
+  }
+  .quick button:active{background:var(--terra-soft)}
+  .btn-primary{
+    display:block;
+    width:100%;
+    margin-top:11px;
+    padding:12px 14px;
+    border:0;
+    border-radius:13px;
+    background:linear-gradient(158deg,var(--hero-a),var(--hero-b));
+    color:var(--cream);
+    font-family:inherit;
+    font-size:.905rem;
+    font-weight:600;
+    letter-spacing:-.005em;
+    cursor:pointer;
+    box-shadow:0 10px 22px -14px rgba(150,60,28,.7);
+  }
+  .btn-primary:active{filter:brightness(.96)}
+  .btn-primary:disabled{
+    background:var(--paper);
+    color:var(--muted);
+    border:1px solid var(--line);
+    box-shadow:none;
+    cursor:default;
+  }
+  .sent{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .sent-h{
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .sent li{
+    display:flex;
+    gap:9px;
+    padding:7px 0;
+    border-top:1px dashed var(--line);
+    font-size:.825rem;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+  .sent li:first-child{border-top:0}
+  .sent .sd{
+    flex:none;
+    font-size:.7rem;
+    font-weight:600;
+    color:var(--terra-ink);
+    font-variant-numeric:tabular-nums;
+    padding-top:.18em;
+  }
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    z-index:50;
+    max-width:calc(100% - 40px);
+    padding:10px 15px;
+    border-radius:12px;
+    background:rgba(43,29,22,.94);
+    color:#FFF6EC;
+    font-size:.815rem;
+    font-weight:500;
+    line-height:1.5;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease;
+    text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  footer.foot{
+    margin-top:26px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .foot-brand{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1px;
+  }
+  .foot-brand .wm{font-size:.95rem}
+  .foot-brand .arc{width:44px;height:6px;color:var(--line-2)}
+  .foot p{font-size:.7rem;line-height:1.6;color:var(--muted);margin-top:7px}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+
+  /* ── 실서비스 추가분 ── */
+  .sk{
+    background:var(--line);
+    border-radius:10px;
+    animation:skp 1.25s ease-in-out infinite;
+  }
+  @keyframes skp{0%,100%{opacity:.5}50%{opacity:.95}}
+  @media (prefers-reduced-motion: reduce){ .sk{animation:none;opacity:.7} }
+  .sk-sec{height:14px;width:58%;margin:16px 0 12px;border-radius:7px}
+  .sk-hero{height:214px;border-radius:22px;background:linear-gradient(150deg,var(--terra-soft),var(--line));animation:skp 1.25s ease-in-out infinite}
+  .sk-card{height:118px;border-radius:20px;margin-top:12px}
+  .sk-card.tall{height:206px}
+  .sk-line{height:13px;border-radius:7px;margin-top:9px}
+  .sk-line.w70{width:70%}
+  .sk-line.w45{width:45%}
+  .sk-wrap{margin-top:14px;padding:17px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+
+  /* 상태 화면 */
+  .state{
+    margin:38px auto 0;
+    max-width:392px;
+    padding:0 4px;
+    text-align:center;
+  }
+  .state-art{width:118px;height:auto;margin:0 auto 20px;color:var(--line-2)}
+  .state-art .acc{color:var(--terra)}
+  .state h1{
+    font-family:Hahmlet,serif;
+    font-size:1.24rem;
+    font-weight:600;
+    letter-spacing:-.015em;
+    line-height:1.42;
+    color:var(--ink);
+  }
+  .state p{
+    margin-top:11px;
+    font-size:.875rem;
+    line-height:1.72;
+    color:var(--ink-soft);
+    word-break:keep-all;
+  }
+  .state .state-k{
+    margin-top:22px;
+    padding:14px 15px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    background:var(--card);
+    box-shadow:var(--shadow);
+    text-align:left;
+    font-size:.82rem;
+    line-height:1.66;
+    color:var(--ink-soft);
+  }
+  .state .state-k b{color:var(--ink)}
+  .state-act{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+  .state-act .btn-primary{margin-top:0}
+  .state-act .btn-ghost{display:block;text-decoration:none}
+  .state-foot{margin-top:22px;font-size:.7rem;line-height:1.6;color:var(--muted)}
+
+  /* 챙겨드릴 물품 */
+  .blk--supply{
+    margin:8px 0 2px;
+    padding:12px 13px 11px;
+    border-top:0;
+    border-radius:13px;
+    background:var(--cream);
+    border:1px solid var(--line-2);
+  }
+  .blk--supply .blk-h{color:var(--terra-ink)}
+  .blk--supply .blk-list li{color:var(--ink-soft)}
+  .blk--supply .blk-list li::before{background:var(--terra-hi)}
+  .blk--supply .blk-list b{color:var(--ink);font-weight:600}
+  .todo-list .dm--cart{
+    width:auto;height:auto;
+    background:none;
+    font-size:.82rem;
+    line-height:1.2;
+    margin-top:.1em;
+  }
+  .badge[data-tone="warn"]{color:#7A3B12;background:rgba(255,246,236,.2)}
+  .hero-flag{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    margin-left:7px;
+    font-size:.66rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    color:var(--cream);
+    background:rgba(255,246,236,.14);
+    border:1px solid rgba(255,246,236,.26);
+    border-radius:999px;
+    padding:2px 7px;
+    vertical-align:middle;
+  }
+
+  /* 통화 카드 날짜 칸: 웹폰트(Hahmlet)에서 '12.10'이 줄바꿈되지 않도록 */
+  .ci{width:48px}
+  .ci-d{white-space:nowrap}
+  .ci-w{white-space:nowrap}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="wm">오래오래</span>
+      <svg class="arc" viewBox="0 0 64 10" aria-hidden="true" focusable="false">
+        <path d="M2.5 2.2c6.2 6.6 52.8 6.6 59 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="mode" id="modeChip" hidden>예시 데이터</span>
+  </div>
+
+  <!-- 로딩 스켈레톤 -->
+  <div id="boot" aria-busy="true" aria-label="보호자 리포트를 불러오는 중">
+    <div class="sk sk-sec"></div>
+    <div class="sk sk-hero"></div>
+    <div class="sk sk-card"></div>
+    <div class="sk-wrap">
+      <div class="sk sk-line w45"></div>
+      <div class="sk sk-line"></div>
+      <div class="sk sk-line w70"></div>
+    </div>
+    <div class="sk sk-card tall"></div>
+  </div>
+
+  <!-- 안내 화면 -->
+  <div id="state" hidden></div>
+
+  <!-- 본문 -->
+  <div id="app" hidden>
+
+    <div class="sec-top">
+      <span class="t">이번 달 컨디션 한눈에 보기</span>
+      <span class="d" id="periodLabel"></span>
+    </div>
+
+    <!-- 상단 요약 -->
+    <section class="hero" aria-label="이번 달 요약">
+      <p class="hero-eyebrow">안부 통화 리포트</p>
+      <h1 class="hero-name" id="elderName"></h1>
+      <p class="hero-sub" id="heroSub"></p>
+      <span class="badge" id="condBadge"><span class="bd" aria-hidden="true"></span><span id="condText">안정적</span></span>
+
+      <div class="hero-stats">
+        <div class="hs">
+          <span class="hs-k">이번 달 통화</span>
+          <span class="hs-n"><span id="statCount">0</span><span class="u">회</span></span>
+        </div>
+        <div class="hs">
+          <span class="hs-k">최근 통화</span>
+          <span class="hs-v" id="statLastDate"></span>
+          <span class="hs-d" id="statLastMeta"></span>
+        </div>
+      </div>
+
+      <p class="hero-next" id="heroNext" hidden>
+        <svg class="smile-line" viewBox="0 0 320 11" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 1.8Q160 10.6 320 1.8" fill="none" stroke="rgba(255,246,236,.26)" stroke-width="1"/></svg>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10 6.2V10l2.6 1.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        다음 안부 통화 <b id="heroNextWhen"></b>
+      </p>
+    </section>
+
+    <!-- 이번 주 챙길 것 -->
+    <section class="card todo" id="todoCard" aria-label="이번 주 챙길 것" hidden>
+      <div class="todo-h">
+        <span class="k">이번 주 챙길 것</span>
+        <span class="cnt" id="todoCount">0</span>
+        <a class="more" href="#calls">리포트에서 보기</a>
+      </div>
+      <ul class="todo-list" id="todoList"></ul>
+    </section>
+
+    <!-- 한눈에 보는 컨디션 -->
+    <section class="card" id="boardCard" aria-label="최근 컨디션" hidden>
+      <div class="board-head">
+        <h2 class="board-title">한눈에 보는 컨디션</h2>
+        <div class="seg" role="group" aria-label="기간 선택">
+          <button type="button" data-mode="week" aria-pressed="true">최근 7일</button>
+          <button type="button" data-mode="month" aria-pressed="false">4주</button>
+        </div>
+      </div>
+      <div class="grid-days" id="days" aria-hidden="true"></div>
+      <div class="mrows-box">
+        <span class="today-band" id="todayBand" aria-hidden="true"></span>
+        <div class="mrows" id="rows"></div>
+      </div>
+      <div class="chart-wrap" id="chartWrap">
+        <div class="chart-h">
+          <span class="ct" id="chartTitle">수면 시간</span>
+          <span class="cs" id="chartSub"></span>
+        </div>
+        <div class="chart" id="chart" role="img" aria-label="수면 시간 변화 그래프"></div>
+      </div>
+    </section>
+
+    <!-- 최근 통화 -->
+    <div class="tl-title" id="calls">
+      <h2>최근 통화</h2>
+      <span class="c" id="monthCalls"></span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="more-wrap" id="moreWrap" hidden>
+      <button class="more-btn" type="button" id="moreBtn"></button>
+    </div>
+
+    <!-- 다음 통화 -->
+    <section class="card" id="nextCard" aria-label="다음 통화 일정" hidden>
+      <p class="card-k">다음 안부 통화</p>
+      <p class="next-when" id="nextWhen"></p>
+      <ul class="next-meta" id="nextMeta"></ul>
+      <div class="next-act">
+        <a class="btn-ghost" id="askTime" href="#">시간 바꾸기</a>
+        <a class="btn-ghost" id="askPlan" href="#">요금제 문의</a>
+      </div>
+    </section>
+
+    <!-- 자녀 한마디 -->
+    <section class="card" id="noteCard" aria-label="자녀 한마디 남기기" hidden>
+      <p class="card-k">자녀 한마디</p>
+      <p class="note-q" id="noteQ">어머님께 전할 말을 남겨 두면, 다음 안부 통화 때 AI가 그대로 전해드려요.</p>
+      <textarea id="noteInput" rows="3" placeholder="예) 오늘은 난방 넉넉히 켜고 주무세요. 주말에 들를게요."></textarea>
+      <div class="quick" id="quick"></div>
+      <button class="btn-primary" type="button" id="noteSend" disabled>전달하기</button>
+      <div class="sent" id="sentBox" hidden>
+        <p class="sent-h">보낸 한마디</p>
+        <ul id="sentList"></ul>
+      </div>
+      <p class="fine" id="noteFine"></p>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-brand">
+        <span class="wm">오래오래</span>
+        <svg class="arc" viewBox="0 0 64 10" aria-hidden="true" focusable="false">
+          <path d="M2.5 2.2c6.2 6.6 52.8 6.6 59 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p id="footLine"></p>
+      <p>오래오래는 의료 진단을 대체하지 않는 일상 안부 케어입니다.<br><span id="footNote"></span></p>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ─────────────── 설정 ─────────────── */
+  var API = "https://script.google.com/macros/s/AKfycbzARLf837ITdr7PXiCI1R2b_gNf2mPB3wAdVibbrYTdLB-kbr6qm1JYpKli7nIaqDI4cw/exec";
+  var KAKAO = "https://pf.kakao.com/_tyuxmX";
+  var params = new URLSearchParams(location.search);
+  var DEMO = params.get("demo") === "1";
+  var TOKEN = (params.get("t") || "").trim();
+  var S = null;
+  var mode = "week";
+  var INITIAL_VISIBLE = 5;
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var esc = function(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  };
+  /* 통화 원문 강조는 **이렇게** 별표 두 개로만 표시합니다. */
+  var rich = function(s){
+    return esc(s).replace(/\*\*([^*]{1,80})\*\*/g, "<b>$1</b>")
+      .replace(/\n+/g, " ");
+  };
+  var p2 = function(n){ return String(n).padStart(2, "0"); };
+
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  function kst(iso){
+    if (!iso) return null;
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return null;
+    var f = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", year: "numeric", month: "numeric", day: "numeric",
+      weekday: "short", hour: "numeric", minute: "2-digit", hour12: true
+    });
+    var o = {};
+    f.formatToParts(d).forEach(function(x){ o[x.type] = x.value; });
+    return {
+      y: +o.year, m: +o.month, d: +o.day, wd: o.weekday,
+      ampm: o.dayPeriod, h: +o.hour, mi: +o.minute,
+      date: o.month + "." + p2(o.day),
+      label: o.month + "월 " + o.day + "일 (" + o.weekday + ")",
+      time: o.dayPeriod + " " + o.hour + ":" + p2(o.minute)
+    };
+  }
+  function dayLabel(ymd){
+    var d = new Date(ymd + "T00:00:00+09:00");
+    if (isNaN(d.getTime())) return null;
+    var f = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", weekday: "short" });
+    var o = {}; f.formatToParts(d).forEach(function(x){ o[x.type] = x.value; });
+    return { m: +o.month, d: +o.day, wd: o.weekday, short: o.month + "." + p2(o.day), mdn: o.month + "." + o.day };
+  }
+  var mmss = function(sec){
+    sec = Math.max(0, Math.floor(sec || 0));
+    return p2(Math.floor(sec / 60)) + ":" + p2(sec % 60);
+  };
+  var hhmm = function(min){
+    if (min == null || isNaN(min)) return "--:--";
+    min = Math.round(min);
+    return Math.floor(min / 60) + ":" + p2(min % 60);
+  };
+  var hhmmk = function(min){
+    if (min == null || isNaN(min)) return "-";
+    min = Math.round(min);
+    return Math.floor(min / 60) + "시간 " + p2(min % 60) + "분";
+  };
+  var durText = function(sec){
+    if (sec == null || isNaN(sec)) return "";
+    sec = Math.round(sec);
+    return Math.floor(sec / 60) + "분 " + p2(sec % 60) + "초";
+  };
+  var avg = function(a){
+    var v = a.filter(function(x){ return x != null && !isNaN(x); });
+    return v.length ? v.reduce(function(x, y){ return x + y; }, 0) / v.length : null;
+  };
+
+  /* ─────────────── 데이터 정리 ─────────────── */
+  function normalize(d){
+    d = d || {};
+    var calls = (d.calls || []).slice();
+    calls.sort(function(a, b){ return new Date(b.at || 0) - new Date(a.at || 0); });
+
+    var days = (d.days || []).map(function(x){
+      var lb = x.date ? dayLabel(String(x.date).slice(0, 10)) : null;
+      return {
+        ymd: x.date ? String(x.date).slice(0, 10) : "",
+        wd: lb ? lb.wd : "",
+        short: lb ? lb.short : "",
+        meal: numOrNull(x.meal),
+        med: numOrNull(x.med),
+        sleep: numOrNull(x.sleepMin != null ? x.sleepMin : x.sleep),
+        mood: numOrNull(x.mood)
+      };
+    }).filter(function(x){ return x.ymd; });
+
+    var weeks = (d.weeks || []).map(function(w){
+      return {
+        label: w.label || w.range || "",
+        short: w.short || w.label || w.range || "",
+        meal: numOrNull(w.mealAvg != null ? w.mealAvg : w.meal),
+        med: numOrNull(w.medRate != null ? w.medRate : w.med),
+        sleep: numOrNull(w.sleepAvg != null ? w.sleepAvg : w.sleep),
+        mood: numOrNull(w.moodAvg != null ? w.moodAvg : w.mood)
+      };
+    });
+
+    var period = d.period || {};
+    var from = period.from ? String(period.from).slice(0, 10) : (days.length ? days[0].ymd : "");
+    var to = period.to ? String(period.to).slice(0, 10) : (days.length ? days[days.length - 1].ymd : "");
+
+    var attention = (d.attention || []).map(function(x){
+      if (typeof x === "string") return splitTodo(x);
+      return { title: x.title || x.item || "", note: x.note || x.text || "", supply: !!x.supply };
+    });
+    if (!attention.length && calls.length) {
+      var cb = null;
+      for (var i = 0; i < calls.length && !cb; i++) {
+        (calls[i].blocks || []).forEach(function(b){
+          if (!cb && b && (b.check || b.type === "check") && (b.items || b.list)) cb = b;
+        });
+      }
+      if (cb) attention = (cb.items || cb.list).slice(0, 3).map(splitTodo);
+    }
+
+    return {
+      demo: !!S && S.demo,
+      elderName: d.elderName || d.name || "보호자님의 가족",
+      condition: d.condition || d.conditionLabel || "안정적",
+      callCount: d.callCount != null ? d.callCount : (d.answered != null ? d.answered : calls.length),
+      missed: d.missed != null ? d.missed : null,
+      from: from, to: to,
+      periodLabel: period.label || (from && to ? dayLabel(from).mdn + " – " + dayLabel(to).mdn : ""),
+      lastCall: d.lastCall || (calls[0] ? { at: calls[0].at, durSec: calls[0].durSec, kind: calls[0].kind } : null),
+      nextCall: d.nextCall || null,
+      attention: attention,
+      days: days, weeks: weeks, calls: calls,
+      monthCallCount: d.monthCallCount != null ? d.monthCallCount : calls.length,
+      notes: d.notes || null,
+      notesEnabled: d.notesEnabled !== false
+    };
+  }
+  function numOrNull(v){
+    if (v === null || v === undefined || v === "") return null;
+    var n = Number(v);
+    return isNaN(n) ? null : n;
+  }
+  function splitTodo(s){
+    var t = String(s);
+    var i = t.indexOf(" · ");
+    if (i > 0) return { title: t.slice(0, i), note: t.slice(i + 3), supply: false };
+    return { title: t, note: "", supply: false };
+  }
+
+  /* ─────────────── 화면 골격 ─────────────── */
+  function showSkeleton(){
+    $("#boot").hidden = false; $("#state").hidden = true; $("#app").hidden = true;
+  }
+  function showApp(){
+    $("#boot").hidden = true; $("#state").hidden = true; $("#app").hidden = false;
+    $("#modeChip").hidden = !DEMO;
+  }
+  var ART = '<svg class="state-art" viewBox="0 0 120 96" fill="none" aria-hidden="true" focusable="false">'
+    + '<rect x="30" y="8" width="60" height="80" rx="13" stroke="currentColor" stroke-width="1.6"/>'
+    + '<path d="M43 46c5.4 6.6 28.6 6.6 34 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="acc"/>'
+    + '<path d="M46 30h28M46 66h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>'
+    + "</svg>";
+
+  function showState(kind, detail){
+    var host = $("#state");
+    var html = "";
+    if (kind === "no-token"){
+      html = ART
+        + "<h1>케어 페이지 링크를<br>다시 확인해 주세요</h1>"
+        + "<p>문자로 받으신 보호자 전용 링크를 그대로 눌러 주세요.<br>링크 주소에 보호자님 열쇠가 함께 들어 있어야 열립니다.</p>"
+        + '<div class="state-act"><a class="btn-ghost" href="' + KAKAO + '">카카오톡 채널로 문의하기</a></div>'
+        + '<p class="state-foot">오래오래는 의료 진단을 대체하지 않는 일상 안부 케어입니다.</p>';
+    } else if (kind === "bad-token"){
+      html = ART
+        + "<h1>링크가 만료되었거나<br>잘못되었어요</h1>"
+        + "<p>보호자님께 가장 최근에 받은 링크로 다시 열어 주세요.<br>계속 열리지 않으면 오래오래 카카오톡 채널로 알려 주세요.</p>"
+        + '<div class="state-k"><b>링크를 받지 못하셨나요?</b><br>신청하실 때 남긴 연락처로 케어 페이지 주소를 다시 보내 드립니다.</div>'
+        + '<div class="state-act"><a class="btn-primary" href="' + KAKAO + '">카카오톡 채널로 문의하기</a></div>'
+        + '<p class="state-foot">오래오래는 의료 진단을 대체하지 않는 일상 안부 케어입니다.</p>';
+    } else if (kind === "empty"){
+      html = ART
+        + "<h1>아직 담긴 안부 통화가<br>없어요</h1>"
+        + "<p>어르신께서 첫 안부 통화를 받으시면<br>이 화면에 통화 리포트가 쌓입니다.</p>"
+        + '<div class="state-k"><b>첫 통화를 기다리고 있어요.</b><br>통화가 끝나면 리포트를 확인하실 수 있습니다.</div>'
+        + '<p class="state-foot">오래오래는 의료 진단을 대체하지 않는 일상 안부 케어입니다.</p>';
+    } else {
+      var title = kind === "network" ? "잠시 연결이 끊겼어요" : "케어 페이지를 불러오지 못했어요";
+      html = ART
+        + "<h1>" + title + "</h1>"
+        + "<p>통화가 잘만 된 것 같아도, 잠깐 사이에 연결이 끊기기도 합니다.<br>잠시 뒤 다시 열어 주세요.</p>"
+        + '<div class="state-act"><button class="btn-primary" type="button" id="retryBtn">다시 불러오기</button>'
+        + '<a class="btn-ghost" href="' + KAKAO + '">카카오톡 채널로 문의하기</a></div>'
+        + '<p class="state-foot">' + (detail ? esc(detail) + "<br>" : "") + "오래오래는 의료 진단을 대체하지 않는 일상 안부 케어입니다.</p>";
+    }
+    host.innerHTML = '<div class="state">' + html + "</div>";
+    host.hidden = false; $("#boot").hidden = true; $("#app").hidden = true;
+    var rb = $("#retryBtn");
+    if (rb) rb.addEventListener("click", function(){ load(); });
+  }
+
+  /* ─────────────── 히어로 ─────────────── */
+  function paintHero(){
+    $("#elderName").textContent = S.elderName;
+    var n = S.callCount;
+    var extra = "";
+    if (S.missed) extra = " · " + S.missed + "번 못 받으심";
+    $("#heroSub").textContent = (S.periodLabel ? S.periodLabel + " · " : "") + n + "번 받으셨어요" + extra;
+    $("#condText").textContent = S.condition;
+    $("#statCount").textContent = String(n);
+
+    var lc = S.lastCall;
+    var lk = lc && lc.at ? kst(lc.at) : null;
+    if (lk){
+      $("#statLastDate").textContent = lk.label;
+      var bits = [lk.time];
+      if (lc.durSec) bits.push(durText(lc.durSec));
+      $("#statLastMeta").textContent = bits.join(" · ");
+    } else {
+      $("#statLastDate").textContent = "아직 없음";
+      $("#statLastMeta").textContent = "첫 통화를 기다리고 있어요";
+    }
+
+    var nc = S.nextCall;
+    var nk = nc && (nc.at || nc.when) ? (kst(nc.at) || null) : null;
+    if (nc && (nk || nc.label)){
+      $("#heroNextWhen").textContent = nk ? (nk.label + " " + nk.time) : nc.label;
+      $("#heroNext").hidden = false;
+    } else {
+      $("#heroNext").hidden = true;
+    }
+
+    $("#periodLabel").textContent = S.periodLabel || "";
+    $("#monthCalls").textContent = S.monthCallCount ? (monthOfLast() + "월 " + S.monthCallCount + "통화") : "";
+  }
+  function monthOfLast(){
+    var lc = S.lastCall;
+    var k = lc && lc.at ? kst(lc.at) : null;
+    if (k) return k.m;
+    if (S.to) { var l = dayLabel(S.to); if (l) return l.m; }
+    return new Date().getMonth() + 1;
+  }
+
+  /* ─────────────── 챙길 것 ─────────────── */
+  function paintTodo(){
+    var items = S.attention || [];
+    var card = $("#todoCard");
+    if (!items.length){ card.hidden = true; return; }
+    card.hidden = false;
+    $("#todoCount").textContent = String(items.length);
+    $("#todoList").innerHTML = items.map(function(t){
+      var mark = t.supply ? '<span class="dm dm--cart" aria-hidden="true">🛒</span>' : '<span class="dm" aria-hidden="true"></span>';
+      return "<li>" + mark + "<span><b>" + esc(t.title) + "</b>" + (t.note ? " · " + esc(t.note) : "") + "</span></li>";
+    }).join("");
+  }
+
+  /* ─────────────── 컨디션 보드 ─────────────── */
+  function levelOf(v, min, max){
+    if (v == null) return null;
+    var t = (v - min) / (max - min);
+    return Math.max(0, Math.min(1, t));
+  }
+
+  function boardCfg(m){
+    if (m === "month" && S.weeks.length >= 2){
+      var w = S.weeks;
+      var mealGood = mealGoodDays();
+      var medTaken = medTakenCount();
+      var goodMood = goodMoodDays();
+      return {
+        days: w.map(function(x){ return shortWeek(x.short); }),
+        labels: w.map(function(x){ return x.label; }),
+        todayIdx: w.length - 1,
+        rows: [
+          { icon: "🍚", name: "식사", unit: mealGood != null ? "잘 드신 날 " + mealGood + "일" : "평균 " + fmtLevel(avg(w.map(function(x){ return x.meal; })), 0, 3),
+            vals: w.map(function(x){ return x.meal; }), min: 0, max: 3, words: MEAL_WORDS },
+          { icon: "💊", name: "약", unit: medTaken != null ? "꾸준함 " + medTaken : "꾸준함 " + pct(avg(w.map(function(x){ return x.med; }))),
+            vals: w.map(function(x){ return x.med; }), min: 0, max: 1, fixed: 15 },
+          { icon: "😴", name: "수면", unit: hhmmk(avg(w.map(function(x){ return x.sleep; }))),
+            vals: w.map(function(x){ return x.sleep; }), min: 300, max: 540, kind: "time" },
+          { icon: "😊", name: "기분", unit: goodMood != null ? "좋은 날 " + goodMood + "일" : "평균 " + fmtLevel(avg(w.map(function(x){ return x.mood; })), 0, 4),
+            vals: w.map(function(x){ return x.mood; }), min: 0, max: 4, words: MOOD_WORDS }
+        ],
+        chart: {
+          type: "bar",
+          vals: w.map(function(x){ return x.sleep; }),
+          labels: w.map(function(x){ return shortWeek(x.short); }),
+          sub: chartSubMonth(w),
+          aria: "4주 주간 평균 수면 시간"
+        }
+      };
+    }
+    var d = S.days.slice(-7);
+    var l = d[d.length - 1] || {};
+    var sleepAvg = avg(d.map(function(x){ return x.sleep; }));
+    return {
+      days: d.map(function(x){ return x.wd; }),
+      labels: d.map(function(x){ return x.short + " " + x.wd; }),
+      todayIdx: (l.ymd && isToday(l.ymd)) ? d.length - 1 : -1,
+      rows: [
+        { icon: "🍚", name: "식사", unit: wordOf(l.meal, MEAL_WORDS),
+          vals: d.map(function(x){ return x.meal; }), min: 0, max: 3, words: MEAL_WORDS },
+        { icon: "💊", name: "약", unit: "꾸준함 " + d.filter(function(x){ return x.med != null && x.med >= 0.5; }).length + "/" + d.filter(function(x){ return x.med != null; }).length,
+          vals: d.map(function(x){ return x.med; }), min: 0, max: 1, fixed: 15 },
+        { icon: "😴", name: "수면", unit: hhmmk(l.sleep),
+          vals: d.map(function(x){ return x.sleep; }), min: 300, max: 540, kind: "time" },
+        { icon: "😊", name: "기분", unit: wordOf(l.mood, MOOD_WORDS),
+          vals: d.map(function(x){ return x.mood; }), min: 0, max: 4, words: MOOD_WORDS }
+      ],
+      chart: {
+        type: "line",
+        vals: d.map(function(x){ return x.sleep; }),
+        labels: d.map(function(x){ return x.wd; }),
+        sub: l.sleep != null ? ("오늘 " + hhmmk(l.sleep) + (sleepAvg != null ? " · 이번 주 평균 " + hhmmk(sleepAvg) : "")) : (sleepAvg != null ? "이번 주 평균 " + hhmmk(sleepAvg) : ""),
+        aria: "최근 7일 수면 시간 추이"
+      }
+    };
+  }
+  var MEAL_WORDS = ["거의 못 드심", "조금 드심", "보통", "잘 드심"];
+  var MOOD_WORDS = ["많이 가라앉음", "가라앉음", "보통", "좋음", "아주 좋음"];
+  function wordOf(v, words){
+    if (v == null) return "-";
+    var i = Math.max(0, Math.min(words.length - 1, Math.round(v / (words.length - 1) * (words.length - 1))));
+    return words[i];
+  }
+  function fmtLevel(v, min, max){
+    if (v == null) return "-";
+    return Math.round((v - min) / (max - min) * 100) + "%";
+  }
+  function pct(v){
+    if (v == null) return "-";
+    return Math.round(v * 100) + "%";
+  }
+  function shortWeek(s){
+    if (!s) return "";
+    var m = String(s).match(/(\d+)\D+(\d+)/);
+    if (!m) return String(s).slice(0, 6);
+    return m[1] + "." + p2(+m[2]);
+  }
+  function isToday(ymd){
+    var now = new Date();
+    var f = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
+    return f.format(now) === ymd;
+  }
+  function mealGoodDays(){
+    var d = S.days.filter(function(x){ return x.meal != null; });
+    if (d.length >= 14) return d.filter(function(x){ return x.meal >= 2; }).length;
+    if (S.weeks.length){
+      var est = S.weeks.reduce(function(a, w){ return a + (w.meal != null ? Math.round(w.meal / 3 * 7) : 0); }, 0);
+      return est || null;
+    }
+    return null;
+  }
+  function goodMoodDays(){
+    var d = S.days.filter(function(x){ return x.mood != null; });
+    if (d.length >= 14) return d.filter(function(x){ return x.mood >= 3; }).length;
+    if (S.weeks.length){
+      var est = S.weeks.reduce(function(a, w){ return a + (w.mood != null ? Math.round(w.mood / 4 * 7) : 0); }, 0);
+      return est || null;
+    }
+    return null;
+  }
+  function medTakenCount(){
+    var d = S.days.filter(function(x){ return x.med != null; });
+    if (d.length >= 14) return d.filter(function(x){ return x.med >= 0.5; }).length + "/" + d.length;
+    return null;
+  }
+  function chartSubMonth(w){
+    var v = w.map(function(x){ return x.sleep; }).filter(function(x){ return x != null; });
+    if (v.length < 2) return "주간 평균 수면 시간";
+    var a = avg(v);
+    var diff = Math.round(v[v.length - 1] - v[0]);
+    var tail;
+    if (Math.abs(diff) <= 5) tail = "한 달 동안 비슷하게 이어졌어요";
+    else {
+      var ad = Math.abs(diff);
+      var span = ad < 60 ? (ad + "분") : (Math.floor(ad / 60) + "시간 " + p2(ad % 60) + "분");
+      tail = span + (diff > 0 ? " 늘었어요" : " 줄었어요");
+    }
+    return "한 달 평균 " + hhmmk(a) + " · " + tail;
+  }
+
+  function renderBoard(m){
+    var cfg = boardCfg(m);
+    var n = cfg.days.length;
+    if (n < 2){ $("#boardCard").hidden = true; return; }
+    $("#boardCard").hidden = false;
+    var cols = "repeat(" + n + ", minmax(0,1fr))";
+
+    var days = $("#days");
+    days.style.gridTemplateColumns = cols;
+    days.innerHTML = cfg.days.map(function(d, i){
+      return '<span class="' + (i === cfg.todayIdx ? "today" : "") + '">' + esc(d) + "</span>";
+    }).join("");
+
+    var band = $("#todayBand");
+    band.style.width = "calc(100% / " + n + ")";
+    band.hidden = cfg.todayIdx !== n - 1;
+
+    $("#rows").innerHTML = cfg.rows.map(function(row){
+      var cells = row.vals.map(function(v, i){
+        var lv = levelOf(v, row.min, row.max);
+        var isToday = i === cfg.todayIdx;
+        var dot;
+        if (lv == null){
+          dot = '<span class="dot off" style="opacity:.55"></span>';
+        } else if (row.fixed){
+          dot = lv >= 0.5
+            ? '<span class="dot" style="width:' + row.fixed + "px;height:" + row.fixed + 'px"></span>'
+            : '<span class="dot off"></span>';
+        } else {
+          var size = (7 + lv * 13).toFixed(1);
+          dot = '<span class="dot" style="width:' + size + "px;height:" + size + "px;opacity:" + (0.42 + lv * 0.58).toFixed(2) + '"></span>';
+        }
+        var label;
+        if (row.kind === "time") label = cfg.labels[i] + " 수면 " + hhmmk(v);
+        else if (row.words) label = cfg.labels[i] + " " + row.name + " " + (v == null ? "기록 없음" : wordOf(v, row.words));
+        else label = cfg.labels[i] + " " + row.name;
+        return '<div class="dcell" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + dot + "</div>";
+      }).join("");
+
+      return '<div class="mrow"><div class="mrow-h"><i class="mi" aria-hidden="true">' + row.icon + '</i><span class="mn">' + esc(row.name) +
+        '</span><span class="ms">' + esc(row.unit) + '</span></div><div class="track" style="grid-template-columns:' + cols + '">' + cells + "</div></div>";
+    }).join("");
+
+    renderChart(cfg.chart);
+  }
+
+  function renderChart(c){
+    var vals = c.vals;
+    var has = vals.filter(function(v){ return v != null && !isNaN(v); });
+    if (has.length < 2){ $("#chartWrap").hidden = true; return; }
+    $("#chartWrap").hidden = false;
+
+    var W = 340, H = 104;
+    var padL = 6, padR = 14, padT = 16, padB = 20;
+    var min = Math.min.apply(null, has) - 14;
+    var max = Math.max.apply(null, has) + 14;
+    var base = H - padB;
+    var a = avg(has);
+    $("#chartSub").textContent = c.sub;
+    $("#chart").setAttribute("aria-label", c.aria);
+
+    if (c.type === "line"){
+      var pts = [], step = (W - padL - padR) / Math.max(1, vals.length - 1);
+      vals.forEach(function(v, i){
+        if (v == null || isNaN(v)) return;
+        pts.push([padL + step * i, padT + (max - v) / (max - min) * (base - padT)]);
+      });
+      if (pts.length < 2){ $("#chartWrap").hidden = true; return; }
+      var d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
+      for (var i = 1; i < pts.length; i++){
+        var p0 = pts[i - 1], p1 = pts[i], cx = (p0[0] + p1[0]) / 2;
+        d += " C" + cx.toFixed(1) + "," + p0[1].toFixed(1) + " " + cx.toFixed(1) + "," + p1[1].toFixed(1) + " " + p1[0].toFixed(1) + "," + p1[1].toFixed(1);
+      }
+      var area = d + " L" + pts[pts.length - 1][0].toFixed(1) + "," + base + " L" + pts[0][0].toFixed(1) + "," + base + " Z";
+      var ya = (padT + (max - a) / (max - min) * (base - padT)).toFixed(1);
+      var dots = pts.map(function(p, i){
+        var last = i === pts.length - 1;
+        return last
+          ? '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="7" fill="var(--terra)" opacity=".14"/>'
+            + '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.6" fill="var(--terra)" stroke="var(--card)" stroke-width="1.8"/>'
+          : '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.9" fill="var(--card)" stroke="var(--terra)" stroke-width="1.7"/>';
+      }).join("");
+      var lastP = pts[pts.length - 1];
+      var lastV = has[has.length - 1];
+      var labelY = Math.max(10, Math.min(lastP[1] - 11, base - 26));
+      var xLabels = c.labels.map(function(l, i){
+        return '<text x="' + (padL + step * i).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" class="days' + (i === c.labels.length - 1 ? " lbl" : "") + '">' + esc(l) + "</text>";
+      }).join("");
+
+      $("#chart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+        + '<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--terra)" stop-opacity=".22"/><stop offset="100%" stop-color="var(--terra)" stop-opacity="0"/></linearGradient></defs>'
+        + '<line x1="' + padL + '" y1="' + ya + '" x2="' + (W - padR) + '" y2="' + ya + '" stroke="var(--line-2)" stroke-width="1" stroke-dasharray="3 4"/>'
+        + '<text x="' + padL + '" y="' + (+ya - 5).toFixed(1) + '" class="days">평균 ' + hhmm(a) + "</text>"
+        + '<path d="' + area + '" fill="url(#g1)"/>'
+        + '<path d="' + d + '" fill="none" stroke="var(--terra)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
+        + dots
+        + '<text x="' + (lastP[0] - 2).toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="end" class="lbl">' + hhmm(lastV) + "</text>"
+        + xLabels + "</svg>";
+    } else {
+      var n = vals.length;
+      var slot = (W - padL - padR) / n;
+      var bw = Math.min(38, slot * 0.46);
+      var maxV = Math.max.apply(null, has) * 1.04;
+      var minV = Math.min.apply(null, has) * 0.94;
+      var bars = vals.map(function(v, i){
+        var cx = padL + slot * (i + 0.5);
+        if (v == null || isNaN(v)){
+          return '<text x="' + cx.toFixed(1) + '" y="' + (base - 6) + '" text-anchor="middle" class="days">-</text>';
+        }
+        var h = (v - minV) / (maxV - minV) * (base - padT);
+        var y = base - h;
+        var last = i === n - 1;
+        return '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="5" fill="' + (last ? "var(--terra)" : "var(--terra-soft)") + '"' + (last ? "" : ' stroke="var(--line-2)" stroke-width="1"') + "/>"
+          + '<text x="' + cx.toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" class="days' + (last ? " lbl" : "") + '">' + hhmm(v) + "</text>"
+          + '<text x="' + cx.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" class="days' + (last ? " lbl" : "") + '">' + esc(c.labels[i]) + "</text>";
+      }).join("");
+
+      $("#chart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+        + '<line x1="' + padL + '" y1="' + base + '" x2="' + (W - padR) + '" y2="' + base + '" stroke="var(--line)" stroke-width="1"/>'
+        + bars + "</svg>";
+    }
+  }
+
+  /* ─────────────── 통화 타임라인 ─────────────── */
+  function playerHTML(idx, src){
+    return '<div class="player" data-src="' + esc(src) + '">'
+      + '<button class="pp" type="button" aria-label="목소리 다시 듣기">'
+      + '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="ico-play" d="M4.4 2.6 12.6 8l-8.2 5.4V2.6Z" fill="currentColor"/><g class="ico-pause" hidden><rect x="4.2" y="2.8" width="2.6" height="10.4" rx="1" fill="currentColor"/><rect x="9.2" y="2.8" width="2.6" height="10.4" rx="1" fill="currentColor"/></g></svg>'
+      + "</button>"
+      + '<div class="pbody">'
+      + '<div class="pmeta"><span>통화 다시 듣기</span><span class="pt">00:00 / --:--</span></div>'
+      + '<div class="pbar" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">'
+      + '<span class="pfill"></span><span class="pknob"></span></div>'
+      + "</div></div>";
+  }
+
+  function blockHTML(b){
+    var items = b.items || b.list || null;
+    var body;
+    if (items && items.length){
+      body = '<ul class="blk-list">' + items.map(function(x){ return "<li>" + rich(typeof x === "string" ? x : (x.text || x.title || "")) + "</li>"; }).join("") + "</ul>";
+    } else {
+      body = '<p class="blk-p">' + rich(b.text || b.p || "") + "</p>";
+    }
+    var isCheck = b.check || b.type === "check";
+    var cnt = isCheck && items ? '<span class="cnt">' + items.length + "</span>" : "";
+    return '<div class="blk' + (isCheck ? " blk--check" : "") + '">'
+      + '<p class="blk-h"><i class="e" aria-hidden="true">' + esc(b.icon || b.i || "·") + "</i>" + esc(b.title || b.t || "") + cnt + "</p>"
+      + body + "</div>";
+  }
+
+  function suppliesHTML(list){
+    if (!list || !list.length) return "";
+    var lis = list.map(function(s){
+      if (typeof s === "string") return "<li>" + rich(s) + "</li>";
+      return "<li>" + (s.item || s.name ? "<b>" + esc(s.item || s.name) + "</b>" : "") + (s.note ? (s.item || s.name ? " · " : "") + esc(s.note) : "") + "</li>";
+    }).join("");
+    return '<div class="blk blk--supply" data-supply="1">'
+      + '<p class="blk-h"><i class="e" aria-hidden="true">🛒</i>챙겨드릴 물품<span class="cnt">' + list.length + "</span></p>"
+      + '<ul class="blk-list">' + lis + "</ul></div>";
+  }
+
+  function entryHTML(c, i){
+    var k = kst(c.at);
+    var open = i === 0;
+    var todayRow = k ? isToday(k.y + "-" + p2(k.m) + "-" + p2(k.d)) : false;
+    var tag = todayRow ? '<span class="tag-now">오늘</span>' : "";
+    var chips = (c.chips || []).map(function(x){ return '<span class="chip">' + esc(x) + "</span>"; }).join("");
+    var blocks = (c.blocks || []).map(blockHTML).join("");
+    var supplies = suppliesHTML(c.supplies);
+    var moments = (c.moments && c.moments.length)
+      ? '<div class="moments"><p class="mo-h">주요 순간</p>'
+        + c.moments.map(function(m){
+            return '<button class="mo" type="button" data-seek="' + esc(m.t || 0) + '"><span class="t">' + mmss(m.t) + '</span><span class="s">' + esc(m.text || m.s || "") + "</span></button>";
+          }).join("") + "</div>"
+      : "";
+    var player = c.audioUrl ? playerHTML(i, c.audioUrl) : "";
+
+    return '<div class="tli' + (todayRow ? " today" : "") + '" data-i="' + i + '">'
+      + '<article class="call' + (open ? " open" : "") + '">'
+      + '<button class="call-head" type="button" aria-expanded="' + open + '" aria-controls="body-' + i + '">'
+      + '<span class="ci"><span class="ci-d">' + esc(k ? k.date : "") + '</span><span class="ci-w">' + esc(k ? k.wd + "요일" : "") + "</span></span>"
+      + '<span class="ci-main"><span class="ci-top"><b>' + esc(c.kind || "안부 통화") + '</b><span class="dur">' + esc((k ? k.time : "") + (c.durSec ? " · " + durText(c.durSec) : "")) + "</span>" + tag + "</span>"
+      + '<span class="sm">' + rich(c.summary || "") + "</span></span>"
+      + '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6.4 8 10.4l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      + "</button>"
+      + '<div class="call-body" id="body-' + i + '"' + (open ? "" : " hidden") + ">"
+      + (chips ? '<div class="chips">' + chips + "</div>" : "")
+      + '<div class="detail">' + blocks + supplies + moments + "</div>"
+      + player
+      + "</div></article></div>";
+  }
+
+  function renderTimeline(showAll){
+    var list = showAll ? S.calls : S.calls.slice(0, INITIAL_VISIBLE);
+    $("#timeline").innerHTML = list.map(entryHTML).join("");
+    var rest = S.calls.length - INITIAL_VISIBLE;
+    $("#moreWrap").hidden = showAll || rest <= 0;
+    $("#moreBtn").textContent = "지난 통화 " + Math.max(0, rest) + "개 더 보기";
+    bindTimeline();
+  }
+
+  /* ─────────────── 오디오 ─────────────── */
+  var currentPlayer = null;
+
+  function updatePlayer(player, t, dur){
+    var pct = dur ? Math.max(0, Math.min(1, t / dur)) * 100 : 0;
+    var fill = player.querySelector(".pfill");
+    var knob = player.querySelector(".pknob");
+    var label = player.querySelector(".pt");
+    var bar = player.querySelector(".pbar");
+    if (fill) fill.style.width = pct + "%";
+    if (knob) knob.style.left = pct + "%";
+    if (label) label.textContent = mmss(t) + " / " + (dur ? mmss(dur) : "--:--");
+    if (bar) bar.setAttribute("aria-valuenow", String(Math.round(t)));
+  }
+
+  function setPlaying(player, on){
+    var btn = player.querySelector(".pp");
+    if (!btn) return;
+    btn.classList.toggle("playing", on);
+    btn.setAttribute("aria-label", on ? "잠시 멈추기" : "목소리 다시 듣기");
+    player.querySelector(".ico-play").hidden = on;
+    player.querySelector(".ico-pause").hidden = !on;
+  }
+
+  function setupPlayer(player){
+    var src = player.dataset.src;
+    if (!src){ player.hidden = true; return; }
+    var a = new Audio(src);
+    a.preload = "metadata";
+    player._audio = a;
+
+    a.addEventListener("timeupdate", function(){
+      if (currentPlayer === player) updatePlayer(player, a.currentTime, a.duration || 0);
+    });
+    a.addEventListener("loadedmetadata", function(){
+      updatePlayer(player, a.currentTime, a.duration || 0);
+      var bar = player.querySelector(".pbar");
+      if (bar) bar.setAttribute("aria-valuemax", String(Math.round(a.duration || 0)));
+    });
+    a.addEventListener("error", function(){
+      player.hidden = true;
+    });
+    a.addEventListener("ended", function(){
+      setPlaying(player, false);
+      if (currentPlayer === player) currentPlayer = null;
+    });
+
+    var btn = player.querySelector(".pp");
+    btn.addEventListener("click", function(){
+      if (currentPlayer === player && !a.paused){
+        a.pause(); setPlaying(player, false); return;
+      }
+      if (currentPlayer && currentPlayer !== player){
+        var other = currentPlayer._audio;
+        if (other) other.pause();
+        setPlaying(currentPlayer, false);
+      }
+      currentPlayer = player;
+      var p = a.play();
+      if (p && p.catch) p.catch(function(){});
+      setPlaying(player, true);
+    });
+
+    var bar = player.querySelector(".pbar");
+    var jump = function(e){
+      var r = bar.getBoundingClientRect();
+      var x = ((e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX) || 0) - r.left;
+      var ratio = Math.max(0, Math.min(1, x / r.width));
+      var dur = a.duration || 0;
+      if (!dur) return;
+      if (currentPlayer && currentPlayer !== player){
+        if (currentPlayer._audio) currentPlayer._audio.pause();
+        setPlaying(currentPlayer, false);
+      }
+      currentPlayer = player;
+      a.currentTime = ratio * dur;
+      updatePlayer(player, a.currentTime, dur);
+      var p = a.play();
+      if (p && p.catch) p.catch(function(){});
+      setPlaying(player, true);
+    };
+    bar.addEventListener("click", jump);
+    bar.addEventListener("keydown", function(e){
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var dur = a.duration || 0;
+      if (!dur) return;
+      a.currentTime = Math.max(0, Math.min(dur, a.currentTime + (e.key === "ArrowRight" ? 5 : -5)));
+      updatePlayer(player, a.currentTime, dur);
+    });
+  }
+
+  function seek(player, t){
+    var a = player._audio;
+    if (!a) return;
+    if (currentPlayer && currentPlayer !== player){
+      if (currentPlayer._audio) currentPlayer._audio.pause();
+      setPlaying(currentPlayer, false);
+    }
+    currentPlayer = player;
+    var dur = a.duration || 0;
+    a.currentTime = dur ? Math.max(0, Math.min(t, dur - 0.2)) : t;
+    updatePlayer(player, a.currentTime, dur);
+    var p = a.play();
+    if (p && p.catch) p.catch(function(){});
+    setPlaying(player, true);
+  }
+
+  function bindTimeline(){
+    document.querySelectorAll(".call-head").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var call = btn.closest(".call");
+        var body = document.getElementById(btn.getAttribute("aria-controls"));
+        var isOpen = btn.getAttribute("aria-expanded") === "true";
+        document.querySelectorAll(".call.open").forEach(function(other){
+          if (other === call) return;
+          other.classList.remove("open");
+          var ob = other.querySelector(".call-head");
+          ob.setAttribute("aria-expanded", "false");
+          document.getElementById(ob.getAttribute("aria-controls")).hidden = true;
+        });
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        body.hidden = isOpen;
+        call.classList.toggle("open", !isOpen);
+      });
+    });
+
+    document.querySelectorAll(".mo").forEach(function(m){
+      m.addEventListener("click", function(){
+        var player = m.closest(".call-body").querySelector(".player");
+        if (player) seek(player, Number(m.dataset.seek) || 0);
+      });
+    });
+
+    document.querySelectorAll(".player").forEach(setupPlayer);
+  }
+
+  /* ─────────────── 다음 통화 ─────────────── */
+  function paintNext(){
+    var nc = S.nextCall;
+    var card = $("#nextCard");
+    if (!nc || !(nc.at || nc.label)){ card.hidden = true; return; }
+    card.hidden = false;
+    var k = nc.at ? kst(nc.at) : null;
+    $("#nextWhen").innerHTML = k
+      ? esc(k.label.replace(/\s*\([^)]*\)\s*$/, "")) + " <span>(" + esc(k.wd) + ")</span> " + esc(k.time)
+      : esc(nc.label);
+
+    var meta = [];
+    if (nc.planLabel) meta.push('<li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.4a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 6.4V10l2.4 1.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>' + esc(nc.planLabel) + "</span></li>");
+    if (nc.remind) meta.push('<li><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 4.4h10a1.4 1.4 0 0 1 1.4 1.4v9.2a1.4 1.4 0 0 1-1.4 1.4H5a1.4 1.4 0 0 1-1.4-1.4V5.8A1.4 1.4 0 0 1 5 4.4Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.6 8.4h12.8M6.8 3.2v2.6M13.2 3.2v2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>' + rich(nc.remind) + "</span></li>");
+    $("#nextMeta").innerHTML = meta.join("");
+    $("#nextMeta").hidden = !meta.length;
+  }
+
+  /* ─────────────── 자녀 한마디 ─────────────── */
+  var QUICK = ["오늘 저녁에 전화드릴게요", "주말에 들르겠다고 전해 주세요", "병원 가는 날 같이 가요"];
+
+  function loadNotes(){
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k || k.indexOf("careNote:") !== 0) continue;
+        try {
+          var v = JSON.parse(localStorage.getItem(k));
+          if (v && v.text) out.push(v);
+        } catch (e) {}
+      }
+    } catch (e) {}
+    return out.sort(function(a, b){ return b.at - a.at; });
+  }
+
+  function paintNotes(){
+    var card = $("#noteCard");
+    var remote = S.notes && S.notes.length ? S.notes : null;
+    if (!DEMO && S.notesEnabled === false && !remote){ card.hidden = true; return; }
+    card.hidden = false;
+    var hon = (S.elderName.match(/(\S*님)\s*$/) || [])[1] || "어르신";
+    $("#noteQ").textContent = hon + "께 전할 말을 남겨 두면, 다음 안부 통화 때 AI가 그대로 전해드려요.";
+    $("#noteFine").textContent = DEMO
+      ? "예시 화면이라 실제로 전달되지는 않아요. 남긴 내용은 이 화면에만 저장됩니다."
+      : "남기신 말은 다음 안부 통화 때 그대로 전해드려요. 통화가 끝나면 리포트에서 전해드렸는지 확인하실 수 있습니다.";
+
+    var list = $("#sentList");
+    var box = $("#sentBox");
+    var items = remote
+      ? remote.map(function(n){ return { text: n.text, at: n.at ? new Date(n.at).getTime() : Date.now() }; })
+      : (DEMO ? loadNotes() : []);
+    if (!items.length){ box.hidden = true; return; }
+    box.hidden = false;
+    list.innerHTML = items.slice(0, 6).map(function(n){
+      var d = new Date(n.at);
+      return '<li><span class="sd">' + (d.getMonth() + 1) + "." + p2(d.getDate()) + "</span><span>" + esc(n.text) + "</span></li>";
+    }).join("");
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 3200);
+  }
+
+  function postNote(text){
+    var u = API + "?action=careNote&t=" + encodeURIComponent(TOKEN) + "&text=" + encodeURIComponent(text) + "&_=" + Date.now();
+    return fetch(u, { cache: "no-store", redirect: "follow" }).then(function(r){
+      return r.text().then(function(txt){
+        var j = null;
+        try { j = JSON.parse(txt); } catch (e) {}
+        if (!j || j.ok === false) throw new Error((j && j.message) || "전달하지 못했어요");
+        return j;
+      });
+    });
+  }
+
+  function bindNote(){
+    var input = $("#noteInput");
+    var send = $("#noteSend");
+    if (!input || !send) return;
+
+    $("#quick").innerHTML = QUICK.map(function(q){ return "<button type=\"button\">" + esc(q) + "</button>"; }).join("");
+    $("#quick").addEventListener("click", function(e){
+      var b = e.target.closest("button");
+      if (!b) return;
+      input.value = b.textContent;
+      send.disabled = false;
+      input.focus();
+    });
+    input.addEventListener("input", function(){ send.disabled = !input.value.trim(); });
+
+    send.addEventListener("click", function(){
+      var text = input.value.trim();
+      if (!text || send.disabled) return;
+      if (DEMO){
+        var item = { text: text, at: Date.now() };
+        try { localStorage.setItem("careNote:" + item.at, JSON.stringify(item)); } catch (e) {}
+        input.value = ""; send.disabled = true;
+        paintNotes();
+        toast("예시 화면에 저장했어요 · 실제로는 전달되지 않습니다");
+        return;
+      }
+      send.disabled = true;
+      send.textContent = "전달하는 중…";
+      postNote(text).then(function(){
+        input.value = "";
+        toast("전달했어요 · 다음 안부 통화 때 그대로 말씀드릴게요");
+        if (S.notes) S.notes.unshift({ text: text, at: new Date().toISOString() });
+        else S.notes = [{ text: text, at: new Date().toISOString() }];
+        paintNotes();
+      }).catch(function(){
+        toast("지금은 전달하지 못했어요 · 잠시 후 다시 시도해 주세요");
+      }).then(function(){
+        send.textContent = "전달하기";
+        send.disabled = !input.value.trim();
+      });
+    });
+  }
+
+  /* ─────────────── 그리기 ─────────────── */
+  function paint(){
+    if (!S.calls.length && !S.days.length){ showState("empty"); return; }
+    showApp();
+    paintHero();
+    paintTodo();
+    mode = S.days.length >= 2 ? "week" : (S.weeks.length >= 2 ? "month" : "week");
+    document.querySelectorAll(".seg button").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+    });
+    $("#boardCard").hidden = (S.days.length < 2 && S.weeks.length < 2);
+    if (!$("#boardCard").hidden) renderBoard(mode);
+    renderTimeline(false);
+    paintNext();
+    paintNotes();
+    bindNote();
+
+    $("#footLine").textContent = (S.periodLabel ? S.periodLabel + " 보호자 리포트" : "보호자 리포트");
+    $("#footNote").textContent = DEMO
+      ? "이 화면은 예시 데이터로 만든 미리보기입니다."
+      : "이 주소는 보호자님 한 분께만 전달되는 개인 링크입니다. 다른 곳에 공유하지 마세요.";
+
+    $("#askTime").href = "prompt:오래오래 안부전화 시간을 바꾸고 싶어";
+    $("#askPlan").href = "prompt:오래오래 요금제를 바꾸고 싶어";
+
+    document.querySelectorAll(".seg button").forEach(function(b){
+      b.onclick = function(){
+        mode = b.dataset.mode;
+        document.querySelectorAll(".seg button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+        renderBoard(mode);
+      };
+    });
+    $("#moreBtn").onclick = function(){ renderTimeline(true); };
+
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener("click", function(e){
+        var el = document.getElementById(a.getAttribute("href").slice(1));
+        if (el){ e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      });
+    });
+  }
+
+  /* ─────────────── 예시 데이터 ─────────────── */
+  var DEMO_DATA = {
+    elderName: "이재영 어머님",
+    condition: "안정적 · 기분 좋음",
+    callCount: 12,
+    period: { from: "2026-12-01", to: "2026-12-10", label: "12월 1일 – 10일" },
+    lastCall: { at: "2026-12-10T09:20:00+09:00", durSec: 248, kind: "안부 통화" },
+    nextCall: { at: "2026-12-11T09:20:00+09:00", planLabel: "데일리 · 매일 오전 9시 20분", remind: "약·병원 리마인드 · **12월 16일 (수)** 정형외과" },
+    attention: [
+      "안방 형광등이 깜빡여요 · 사다리를 못 올라가 혼자서는 어려우세요",
+      "혈압약이 이틀 치 남았어요 · 병원에 가실 때 처방전을 챙기셔야 해요",
+      "정형외과 예약(12월 16일 수 오전)을 미룰지 확인이 필요해요"
+    ],
+    days: [
+      { date: "2026-12-04", meal: 2, med: 1, sleepMin: 402, mood: 2 },
+      { date: "2026-12-05", meal: 3, med: 1, sleepMin: 425, mood: 3 },
+      { date: "2026-12-06", meal: 2, med: 1, sleepMin: 384, mood: 2 },
+      { date: "2026-12-07", meal: 3, med: 1, sleepMin: 432, mood: 3 },
+      { date: "2026-12-08", meal: 1, med: 1, sleepMin: 396, mood: 2 },
+      { date: "2026-12-09", meal: 3, med: 1, sleepMin: 422, mood: 4 },
+      { date: "2026-12-10", meal: 3, med: 1, sleepMin: 440, mood: 3 }
+    ],
+    weeks: [
+      { label: "11.13–19", mealAvg: 2.2, medRate: 0.86, sleepAvg: 390, moodAvg: 2.1 },
+      { label: "11.20–26", mealAvg: 2.4, medRate: 0.93, sleepAvg: 396, moodAvg: 2.3 },
+      { label: "11.27–12.03", mealAvg: 2.4, medRate: 1, sleepAvg: 406, moodAvg: 2.4 },
+      { label: "12.04–10", mealAvg: 2.6, medRate: 1, sleepAvg: 414, moodAvg: 2.6 }
+    ],
+    calls: [
+      { at: "2026-12-10T09:20:00+09:00", durSec: 248, kind: "안부 통화",
+        chips: ["식사 잘함", "약 복용", "7시간 20분", "기분 좋음"],
+        summary: "아침 죽을 **한 그릇 다 드셨어요**. 혈압약은 이틀 치가 남았고, 안방 형광등은 아직 그대로예요.",
+        blocks: [
+          { icon: "🍚", title: "식사", text: "아침에 흰죽에 반숙 달걀을 곁들여 한 그릇 다 드셨어요. 점심은 어제 남은 미역국에 밥을 말아 드셨고, “어제보다 입맛이 나아”라고 하셨어요." },
+          { icon: "💊", title: "약·병원", text: "아침 혈압약은 물과 함께 챙겨 드셨어요. 남은 약이 이틀 치라고 하셨어요. 다음 주 수요일 오전 정형외과 예약은 “무릎이 좀 가벼워졌으니 미룰까” 하시며 망설이셨어요." },
+          { icon: "😴", title: "수면·컨디션", text: "밤에 7시간 20분 주무시고 새벽에 한 번 깨셨어요. 낮에 TV를 보다가 20분쯤 졸았다고 하시고, 무릎은 “어제보다 덜 뻐근하다”고 하셨어요." },
+          { icon: "💬", title: "기분·대화", text: "손녀가 보낸 사진 이야기로 한참 웃으셨어요. 오후에 햇볕이 나서 동네 한 바퀴 10분쯤 다녀오셨고, “이렇게 말 걸어 주니 하루가 심심하지 않다”고 하셨어요." },
+          { icon: "📌", title: "보호자님 확인 필요", check: true, items: [
+            "안방 형광등이 어제 그대로 깜빡여요 · 사다리를 못 올라가 혼자서는 어려우세요",
+            "혈압약이 이틀 치 남았어요 · 병원에 가실 때 처방전을 챙기셔야 해요",
+            "정형외과 예약(12월 16일 수요일 오전)을 미룰지 · 통증이 줄었다고 하셔서 확인이 필요해요"
+          ] }
+        ],
+        supplies: [
+          { item: "생수", note: "다 떨어졌다고 하셨어요" },
+          { item: "무릎 파스", note: "남은 게 없다고 하셨어요" }
+        ],
+        moments: [
+          { t: 8, text: "“어머, 오늘은 좀 일찍 왔네” 하시며 웃으심" },
+          { t: 27, text: "손녀가 보낸 사진 이야기로 한참" },
+          { t: 46, text: "“하루가 심심하지 않다”고 하심" }
+        ] },
+      { at: "2026-12-09T09:34:00+09:00", durSec: 252, kind: "안부 통화",
+        chips: ["식사 보통", "약 복용", "7시간 02분", "아주 좋음"],
+        summary: "입맛이 괜찮다고 하셨어요. **형광등, 혈압약, 정형외과 예약** 세 가지가 챙길 일로 남았어요.",
+        blocks: [
+          { icon: "🍚", title: "식사", text: "아침엔 된장국에 계란말이와 시금치나물을 곁들여 밥 반 공기를 드시고, 점심엔 미역국에 김을 싸서 드셨어요. “오늘은 입맛이 괜찮아서 천천히 다 먹었어”라고 하셨어요." },
+          { icon: "💊", title: "약·병원", text: "아침 혈압약은 거르지 않고 챙겨 드셨어요. 다음 주 수요일 오전 정형외과 예약이 있는데, 통증이 줄었다며 미룰지 물으셨어요." },
+          { icon: "😴", title: "수면·컨디션", text: "“새벽에 한 번 깼지만 일곱 시간은 편히 잤어”라고 하셨어요. 무릎은 “지난주보다 덜 뻐근하다”고 하시면서 오후에 동네 한 바퀴 산책을 나갈지 고민 중이셨어요." },
+          { icon: "💬", title: "기분·대화", text: "통화는 “어머, 또 왔구나” 하시며 웃으면서 시작하셨어요. 손녀가 보낸 사진 이야기로 한참 웃으시고, 요즘은 혼자 있는 오후가 길어 조용하다고 하셨어요." },
+          { icon: "📌", title: "보호자님 확인 필요", check: true, items: [
+            "다음 주 수요일 오전 정형외과 예약 · 통증이 줄었다며 미룰지 물으셔서 확인이 필요해요",
+            "안방 형광등이 깜빡임 · 혼자서는 사다리를 못 올라가 전구 교체가 필요해요",
+            "혈압약이 사흘 치 남음 · 병원에 다녀오실 때 처방전을 챙기셔야 해요"
+          ] }
+        ],
+        moments: [
+          { t: 6, text: "“어머, 또 왔구나” 하시며 웃으심" },
+          { t: 21, text: "손녀 사진 이야기로 한참 웃으심" },
+          { t: 39, text: "“혼자 있는 오후가 길어 조용하다”고 하심" }
+        ] },
+      { at: "2026-12-08T18:30:00+09:00", durSec: 100, kind: "추가 확인 통화",
+        chips: ["저녁 약 확인", "난방 그대로"],
+        summary: "보호자님이 요청하신 **저녁 확인 전화**예요. 약도 드시고 방도 춥지 않다고 하셨어요.",
+        blocks: [
+          { icon: "💊", title: "약", text: "저녁 약까지 다 드셨다고 하셨어요. 물은 미지근하게 드시라고 말씀드렸어요." },
+          { icon: "💬", title: "대화", text: "저녁에 국을 데워 드시고 TV를 보신다고 하셨어요. “낮보다 저녁이 좀 쓸쓸하다”고 하셔서 손녀 이야기로 조금 더 이야기 나눴어요." },
+          { icon: "✅", title: "확인 필요", text: "따로 챙길 일은 없었어요." }
+        ] },
+      { at: "2026-12-08T09:18:00+09:00", durSec: 231, kind: "안부 통화",
+        chips: ["점심 거르심", "약 복용", "6시간 36분", "무릎 뻐근"],
+        summary: "점심을 거르셨어요. 무릎이 다시 뻐근하다고 하셔서 **정형외과 예약은 그대로** 두시는 게 좋겠어요.",
+        blocks: [
+          { icon: "🍚", title: "식사", text: "아침은 어제 해 둔 잡곡밥에 나물을 곁들여 드셨는데, 점심은 “배가 별로 안 고파서” 거르셨어요. 저녁은 미역국을 데워 드실 거라고 하셨어요." },
+          { icon: "💊", title: "약·병원", text: "아침 혈압약은 챙겨 드셨어요. 무릎이 다시 뻐근하다고 하셔서 다음 주 정형외과 예약은 미루지 않는 편이 낫다고 말씀드렸어요." },
+          { icon: "😴", title: "수면·컨디션", text: "밤에 6시간 36분 주무시고 새벽 두 시쯤 한 번 깨셨어요. 낮에 “몸이 좀 무겁다”고 하셨어요." },
+          { icon: "💬", title: "기분·대화", text: "아들네가 보내온 손녀 영상 이야기로 웃으셨는데, 통화 끝에는 기운이 조금 가라앉아 보이셨어요." },
+          { icon: "📌", title: "보호자님 확인 필요", check: true, items: [
+            "점심을 거르셨어요 · 식사량이 줄어드는 날이 이번 주에 두 번이에요",
+            "혈압약이 6일 치 남았어요",
+            "안방 형광등이 그대로예요 · 교체가 필요해 보여요"
+          ] }
+        ],
+        moments: [
+          { t: 11, text: "“배가 별로 안 고파서” 점심을 거르셨다고" },
+          { t: 33, text: "손녀 영상 이야기로 웃으심" }
+        ] },
+      { at: "2026-12-07T09:22:00+09:00", durSec: 242, kind: "안부 통화",
+        chips: ["식사 잘함", "약 복용", "7시간 12분", "기분 좋음"],
+        summary: "마당 화분에 물을 주셨어요. **날이 좋아서 기분이 좋다**고 하셨어요.",
+        blocks: [
+          { icon: "🍚", title: "식사", text: "아침으로 잡곡밥 반 공기에 된장국을 드셨고, 점심엔 비빔밥을 조금 남기셨어요. “요즘은 저녁은 가볍게 먹는다”고 하셨어요." },
+          { icon: "💊", title: "약·병원", text: "혈압약 아침·저녁 모두 챙겨 드셨어요. 다음 주 정형외과 예약 날짜를 다시 확인해 드렸어요." },
+          { icon: "😴", title: "수면·컨디션", text: "7시간 12분 주무시고 “새벽에 한 번 깼다”고 하셨어요. 낮 컨디션은 괜찮다고 하셨어요." },
+          { icon: "💬", title: "기분·대화", text: "마당 화분에 물을 주셨다며 “날이 좋아서 기분이 좋다”고 하셨어요." },
+          { icon: "📌", title: "보호자님 확인 필요", check: true, items: ["약이 일주일 치 남아서 다음 주 병원 갈 때 처방받으시면 돼요"] }
+        ],
+        supplies: [{ item: "두유", note: "다 떨어졌다고 하셨어요" }],
+        moments: [
+          { t: 12, text: "화분에 물 주신 이야기" },
+          { t: 35, text: "“날이 좋아서 기분이 좋다”고 하심" }
+        ] },
+      { at: "2026-12-06T09:20:00+09:00", durSec: 270, kind: "주간 요약 안내",
+        chips: ["식사 보통", "약 복용", "6시간 24분", "좋음"],
+        summary: "한 주를 잘 지내셨어요. 저녁에 **이번 주 요약**을 보내드린다고 안내했어요.",
+        blocks: [
+          { icon: "🍚", title: "식사", text: "주말이라 아침을 늦게 드셨어요. 점심엔 아들네가 가져다 드린 갈비탕을 드셨다고 해요." },
+          { icon: "💊", title: "약·병원", text: "혈압약은 이번 주 하루도 거르지 않으셨어요." },
+          { icon: "😴", title: "수면·컨디션", text: "6시간 24분으로 이번 주 중 가장 짧았어요. “어젯밤에 잠이 설쳤다”고 하셨어요." },
+          { icon: "💬", title: "기분·대화", text: "아들네 다녀간 이야기를 오래 하셨어요." },
+          { icon: "✅", title: "확인 필요", text: "따로 챙길 일은 없었어요. 일요일 저녁에 주간 요약을 보내드렸어요." }
+        ],
+        moments: [
+          { t: 18, text: "아들네 다녀간 이야기" },
+          { t: 40, text: "“잠이 설쳤다”고 하심" }
+        ] },
+      { at: "2026-12-05T09:19:00+09:00", durSec: 218, kind: "안부 통화",
+        chips: ["식사 잘함", "약 복용", "7시간 05분", "기분 좋음"],
+        summary: "아들네에 다녀오셔서 **기분이 좋으셨어요**. 저녁은 죽으로 간단히 드셨어요.",
+        blocks: [
+          { icon: "🍚", title: "식사", text: "아들네에서 점심을 드시고 오셨어요. 저녁엔 죽으로 간단히 드셨어요." },
+          { icon: "💊", title: "약·병원", text: "외출 전에 아침 약을 챙겨 드셨어요." },
+          { icon: "😴", title: "수면·컨디션", text: "7시간 5분 주무셨어요. 오랜만에 외출하셔서 조금 피곤하다고 하셨어요." },
+          { icon: "💬", title: "기분·대화", text: "손녀가 그린 그림을 받아 오셨다며 좋아하셨어요." },
+          { icon: "✅", title: "확인 필요", text: "따로 챙길 일은 없었어요." }
+        ] },
+      { at: "2026-12-04T09:21:00+09:00", durSec: 245, kind: "안부 통화",
+        chips: ["식사 보통", "약 복용", "6시간 42분", "보통"],
+        summary: "비가 와서 산책은 못 하셨어요. 점심은 **조금 남기셨어요**.",
+        blocks: [
+          { icon: "🍚", title: "식사", text: "아침은 식빵과 우유, 점심엔 김치찌개에 밥 반 공기를 드셨어요." },
+          { icon: "💊", title: "약·병원", text: "아침 혈압약 챙겨 드셨어요." },
+          { icon: "😴", title: "수면·컨디션", text: "6시간 42분 주무셨어요. “비 오는 날은 잠이 오더라”고 하셨어요." },
+          { icon: "💬", title: "기분·대화", text: "비 때문에 나가지 못해 조금 답답해하셨어요." },
+          { icon: "✅", title: "확인 필요", text: "따로 챙길 일은 없었어요." }
+        ] }
+    ],
+    notesEnabled: true
+  };
+
+  /* ─────────────── 불러오기 ─────────────── */
+  function load(){
+    if (DEMO){
+      S = normalize(DEMO_DATA);
+      S.demo = true;
+      paint();
+      return;
+    }
+    if (!TOKEN){ showState("no-token"); return; }
+    showSkeleton();
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 14000);
+    var url = API + "?action=care&t=" + encodeURIComponent(TOKEN) + "&_=" + Date.now();
+
+    fetch(url, { cache: "no-store", redirect: "follow", signal: ctl ? ctl.signal : undefined })
+      .then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function(txt){
+        clearTimeout(timer);
+        var j = null;
+        try { j = JSON.parse(txt); } catch (e) {}
+        if (!j || typeof j !== "object"){
+          showState("server");
+          return;
+        }
+        if (j.ok === false){
+          var code = String(j.code || "").toUpperCase();
+          if (code.indexOf("TOKEN") >= 0 || code.indexOf("INVALID") >= 0) showState("bad-token");
+          else if (code.indexOf("EMPTY") >= 0 || code.indexOf("NO_CALL") >= 0) showState("empty");
+          else showState("server");
+          return;
+        }
+        var d = j.data || j;
+        if (!d.calls && !d.days){ showState("empty"); return; }
+        S = null;
+        S = normalize(d);
+        paint();
+      })
+      .catch(function(err){
+        clearTimeout(timer);
+        showState(err && err.name === "AbortError" ? "network" : "network");
+      });
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
