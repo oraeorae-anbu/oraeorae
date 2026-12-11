@@ -370,6 +370,7 @@
     margin-top:.62em;
   }
   .todo-list b{color:var(--ink);font-weight:600}
+  .todo-list li.todo-none{color:var(--muted);font-size:.83rem;padding:6px 0 2px}
 
   /* ── board ── */
   .board-head{
@@ -1370,6 +1371,7 @@
       lastCall: d.lastCall || (calls[0] ? { at: calls[0].at, durSec: calls[0].durSec, kind: calls[0].kind } : null),
       nextCall: d.nextCall || null,
       attention: attention,
+      attentionNote: d.attentionNote || d.attention_note || "",
       days: days, weeks: weeks, calls: calls,
       monthCallCount: d.monthCallCount != null ? d.monthCallCount : calls.length,
       notes: d.notes || null,
@@ -1380,6 +1382,14 @@
     if (v === null || v === undefined || v === "") return null;
     var n = Number(v);
     return isNaN(n) ? null : n;
+  }
+  /* "오늘은 따로 확인하실 일이 없어요" 같은 안내문은 할 일이 아니라서 개수에 넣지 않는다. */
+  function isTodoNotice(t){
+    var s = String((t && (t.title || t.text)) || "").replace(/^[·•]\s*/, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    if (!s) return false;
+    if (/^(?:오늘은\s*)?(?:특별히|따로)\s*확인하실\s*(?:일|사항)/.test(s)) return true;
+    if (/^(?:오늘은\s*)?(?:통화\s*중\s*)?(?:별도로|따로)\s*안내(?:드린|드릴|한|할)\s*(?:내용|사항)/.test(s)) return true;
+    return false;
   }
   function splitTodo(s){
     var t = String(s);
@@ -1485,15 +1495,20 @@
 
   /* ─────────────── 챙길 것 ─────────────── */
   function paintTodo(){
-    var items = S.attention || [];
+    var all = S.attention || [];
+    var items = all.filter(function(t){ return !isTodoNotice(t); });
     var card = $("#todoCard");
-    if (!items.length){ card.hidden = true; return; }
+    if (!all.length && !S.attentionNote){ card.hidden = true; return; }
     card.hidden = false;
     $("#todoCount").textContent = String(items.length);
-    $("#todoList").innerHTML = items.map(function(t){
+    var rows = items.map(function(t){
       var mark = t.supply ? '<span class="dm dm--cart" aria-hidden="true">🛒</span>' : '<span class="dm" aria-hidden="true"></span>';
       return "<li>" + mark + "<span><b>" + esc(t.title) + "</b>" + (t.note ? " · " + esc(t.note) : "") + "</span></li>";
-    }).join("");
+    });
+    if (!items.length){
+      rows.push('<li class="todo-none"><span>' + esc(S.attentionNote || "오늘은 따로 확인하실 일이 없어요.") + "</span></li>");
+    }
+    $("#todoList").innerHTML = rows.join("");
   }
 
   /* ─────────────── 컨디션 보드 ─────────────── */
