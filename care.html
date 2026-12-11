@@ -1685,8 +1685,13 @@
         var note = row.notes ? String(row.notes[i] || "") : "";
         var dot;
         if (lv == null){
+          var cellNote = note;
+          if (note.indexOf("불편") >= 0) cellNote = "불편";
+          else if (note.indexOf("보통") >= 0) cellNote = "보통";
+          else cellNote = note.split(" ")[0];
+          var poorCell = (row.states && row.states[i] === "poor") || cellNote === "불편";
           dot = note
-            ? '<span class="dnote' + (row.states && row.states[i] === "poor" ? " poor" : "") + '">' + esc(note.split(" ")[0]) + '</span>'
+            ? '<span class="dnote' + (poorCell ? " poor" : "") + '">' + esc(cellNote) + '</span>'
             : '<span class="dot off" style="opacity:.55"></span>';
         } else if (row.fixed){
           dot = lv >= 0.5
