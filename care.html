@@ -484,6 +484,17 @@
     background:transparent;
     border:1px solid var(--line-2);
   }
+  /* 시간 없이 '양호 / 불편'만 적힌 날 */
+  .dnote{
+    display:block;
+    font-size:.6rem;
+    line-height:1.05;
+    font-weight:650;
+    letter-spacing:-.01em;
+    color:var(--terra-ink);
+    white-space:nowrap;
+  }
+  .dnote.poor{color:var(--terra);font-weight:700}
 
 
   .chart-wrap{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
@@ -1327,6 +1338,8 @@
         meal: numOrNull(x.meal),
         med: numOrNull(x.med),
         sleep: numOrNull(x.sleepMin != null ? x.sleepMin : x.sleep),
+        sleepNote: String(x.sleepNote || x.sleep_note || ""),
+        sleepState: String(x.sleepState || x.sleep_state || ""),
         mood: numOrNull(x.mood)
       };
     }).filter(function(x){ return x.ymd; });
@@ -1338,6 +1351,7 @@
         meal: numOrNull(w.mealAvg != null ? w.mealAvg : w.meal),
         med: numOrNull(w.medRate != null ? w.medRate : w.med),
         sleep: numOrNull(w.sleepAvg != null ? w.sleepAvg : w.sleep),
+        sleepNote: String(w.sleepNote || w.sleep_note || ""),
         mood: numOrNull(w.moodAvg != null ? w.moodAvg : w.mood)
       };
     });
@@ -1534,8 +1548,9 @@
             vals: w.map(function(x){ return x.meal; }), min: 0, max: 3, words: MEAL_WORDS },
           { icon: "💊", name: "약", unit: medTaken != null ? "꾸준함 " + medTaken : "꾸준함 " + pct(avg(w.map(function(x){ return x.med; }))),
             vals: w.map(function(x){ return x.med; }), min: 0, max: 1, fixed: 15 },
-          { icon: "😴", name: "수면", unit: hhmmk(avg(w.map(function(x){ return x.sleep; }))),
-            vals: w.map(function(x){ return x.sleep; }), min: 300, max: 540, kind: "time" },
+          { icon: "😴", name: "수면", unit: sleepMonthUnit(w),
+            vals: w.map(function(x){ return x.sleep; }), notes: w.map(function(x){ return x.sleepNote; }),
+            states: w.map(function(x){ return x.sleepState; }), min: 300, max: 540, kind: "time" },
           { icon: "😊", name: "기분", unit: goodMood != null ? "좋은 날 " + goodMood + "일" : "평균 " + fmtLevel(avg(w.map(function(x){ return x.mood; })), 0, 4),
             vals: w.map(function(x){ return x.mood; }), min: 0, max: 4, words: MOOD_WORDS }
         ],
@@ -1560,8 +1575,9 @@
           vals: d.map(function(x){ return x.meal; }), min: 0, max: 3, words: MEAL_WORDS },
         { icon: "💊", name: "약", unit: "꾸준함 " + d.filter(function(x){ return x.med != null && x.med >= 0.5; }).length + "/" + d.filter(function(x){ return x.med != null; }).length,
           vals: d.map(function(x){ return x.med; }), min: 0, max: 1, fixed: 15 },
-        { icon: "😴", name: "수면", unit: hhmmk(l.sleep),
-          vals: d.map(function(x){ return x.sleep; }), min: 300, max: 540, kind: "time" },
+        { icon: "😴", name: "수면", unit: l.sleep != null ? hhmmk(l.sleep) : (l.sleepNote || "-"),
+          vals: d.map(function(x){ return x.sleep; }), notes: d.map(function(x){ return x.sleepNote; }),
+          states: d.map(function(x){ return x.sleepState; }), min: 300, max: 540, kind: "time" },
         { icon: "😊", name: "기분", unit: wordOf(l.mood, MOOD_WORDS),
           vals: d.map(function(x){ return x.mood; }), min: 0, max: 4, words: MOOD_WORDS }
       ],
@@ -1576,6 +1592,15 @@
   }
   var MEAL_WORDS = ["거의 못 드심", "조금 드심", "보통", "잘 드심"];
   var MOOD_WORDS = ["많이 가라앉음", "가라앉음", "보통", "좋음", "아주 좋음"];
+  /* 시간이 적힌 주가 없으면 '양호 4일'처럼 그 주에 남은 상태를 보여 준다. */
+  function sleepMonthUnit(w){
+    var a = avg(w.map(function(x){ return x.sleep; }));
+    if (a != null) return hhmmk(a);
+    for (var i = w.length - 1; i >= 0; i--){
+      if (w[i] && w[i].sleepNote) return w[i].sleepNote;
+    }
+    return "-";
+  }
   function wordOf(v, words){
     if (v == null) return "-";
     var i = Math.max(0, Math.min(words.length - 1, Math.round(v / (words.length - 1) * (words.length - 1))));
@@ -1652,9 +1677,12 @@
       var cells = row.vals.map(function(v, i){
         var lv = levelOf(v, row.min, row.max);
         var isToday = i === cfg.todayIdx;
+        var note = row.notes ? String(row.notes[i] || "") : "";
         var dot;
         if (lv == null){
-          dot = '<span class="dot off" style="opacity:.55"></span>';
+          dot = note
+            ? '<span class="dnote' + (row.states && row.states[i] === "poor" ? " poor" : "") + '">' + esc(note.split(" ")[0]) + '</span>'
+            : '<span class="dot off" style="opacity:.55"></span>';
         } else if (row.fixed){
           dot = lv >= 0.5
             ? '<span class="dot" style="width:' + row.fixed + "px;height:" + row.fixed + 'px"></span>'
@@ -1664,8 +1692,9 @@
           dot = '<span class="dot" style="width:' + size + "px;height:" + size + "px;opacity:" + (0.42 + lv * 0.58).toFixed(2) + '"></span>';
         }
         var label;
-        if (row.kind === "time") label = cfg.labels[i] + " 수면 " + hhmmk(v);
-        else if (row.words) label = cfg.labels[i] + " " + row.name + " " + (v == null ? "기록 없음" : wordOf(v, row.words));
+        var noteTxt = row.notes ? String(row.notes[i] || "") : "";
+        if (row.kind === "time") label = cfg.labels[i] + " 수면 " + (v != null ? hhmmk(v) : (noteTxt || "기록 없음"));
+        else if (row.words) label = cfg.labels[i] + " " + row.name + " " + (v == null ? (noteTxt || "기록 없음") : wordOf(v, row.words));
         else label = cfg.labels[i] + " " + row.name;
         return '<div class="dcell" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + dot + "</div>";
       }).join("");
