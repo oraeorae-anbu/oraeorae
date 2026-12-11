@@ -1350,7 +1350,8 @@
       if (typeof x === "string") return splitTodo(x);
       return { title: x.title || x.item || "", note: x.note || x.text || "", supply: !!x.supply };
     });
-    if (!attention.length && calls.length) {
+    var noticeNote = d.attentionNote || d.attention_note || "";
+    if (!attention.length && !noticeNote && calls.length) {
       var cb = null;
       for (var i = 0; i < calls.length && !cb; i++) {
         (calls[i].blocks || []).forEach(function(b){
@@ -1371,7 +1372,7 @@
       lastCall: d.lastCall || (calls[0] ? { at: calls[0].at, durSec: calls[0].durSec, kind: calls[0].kind } : null),
       nextCall: d.nextCall || null,
       attention: attention,
-      attentionNote: d.attentionNote || d.attention_note || "",
+      attentionNote: noticeNote,
       days: days, weeks: weeks, calls: calls,
       monthCallCount: d.monthCallCount != null ? d.monthCallCount : calls.length,
       notes: d.notes || null,
