@@ -1821,6 +1821,31 @@
       + body + "</div>";
   }
 
+  /* 서버 응답이 일부 블록만 담아 와도 메일과 같은 5블록으로 빠짐없이 보여 준다 (v39, 2026-12-12) */
+  var FIVE_BLOCKS = [
+    { test: /식사/, icon: "🍽️", title: "식사", text: "오늘 식사에 대한 말씀은 따로 없으셨어요." },
+    { test: /약|수면|컨디션/, icon: "💊", title: "복용 약·수면·컨디션", text: "이번 통화에서는 복용 약·수면 관련 이야기가 따로 나오지 않았어요." },
+    { test: /대화|기분/, icon: "💬", title: "오늘 대화 & 기분", text: "오늘 대화 내용은 따로 정리되지 않았어요." },
+    { test: /AI가 통화 중/, icon: "🤝", title: "AI가 통화 중 챙겨드린 내용", items: ["오늘은 통화 중 따로 안내드린 내용이 없어요."] },
+    { test: /확인 필요/, icon: "📌", title: "보호자님 확인 필요", check: true, text: "오늘은 따로 확인하실 일이 없어요." }
+  ];
+  function fillFiveBlocks(list){
+    list = (list || []).slice();
+    if (!list.length) return list;
+    var used = [];
+    return FIVE_BLOCKS.map(function(def){
+      for (var i = 0; i < list.length; i++){
+        if (used.indexOf(i) >= 0) continue;
+        var b = list[i] || {};
+        if (def.test.test(String(b.icon || "") + " " + String(b.title || ""))) { used.push(i); return b; }
+      }
+      var fill = { icon: def.icon, title: def.title };
+      if (def.items) fill.items = def.items.slice(); else fill.text = def.text;
+      if (def.check) fill.check = true;
+      return fill;
+    });
+  }
+
   function suppliesHTML(list){
     if (!list || !list.length) return "";
     var lis = list.map(function(s){
@@ -1838,7 +1863,7 @@
     var todayRow = k ? isToday(k.y + "-" + p2(k.m) + "-" + p2(k.d)) : false;
     var tag = todayRow ? '<span class="tag-now">오늘</span>' : "";
     var chips = (c.chips || []).map(function(x){ return '<span class="chip">' + esc(x) + "</span>"; }).join("");
-    var blocks = (c.blocks || []).map(blockHTML).join("");
+    var blocks = fillFiveBlocks(c.blocks).map(blockHTML).join("");
     var supplies = suppliesHTML(c.supplies);
     var moments = (c.moments && c.moments.length)
       ? '<div class="moments"><p class="mo-h">주요 순간</p>'
