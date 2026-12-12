@@ -2464,29 +2464,49 @@
   }
 
   /* ── 안내 번호 복사 ── */
-  function copyText(text) {
-    var primary = null;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try { primary = navigator.clipboard.writeText(text); } catch (e) { primary = null; }
+  /* 탭(클릭) 안에서 곧바로 실행되는 구형 복사.
+     Clipboard API가 없거나 막힌 iOS·Android 인앱 브라우저(WebView)에서도
+     동작하고, 사용자 제스처가 살아 있는 동안 실행되므로 가장 확실하다. */
+  function legacyCopy(text) {
+    var ta = null, ok = false;
+    var active = document.activeElement;
+    var sel = window.getSelection ? window.getSelection() : null;
+    var savedRange = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    try {
+      ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.setAttribute("aria-hidden", "true");
+      ta.tabIndex = -1;
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;margin:0;padding:0;" +
+        "border:0;outline:0;box-shadow:none;background:transparent;opacity:0;font-size:16px;" +
+        "-webkit-user-select:text;user-select:text;";
+      document.body.appendChild(ta);
+      if (ta.focus) { try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
     }
-    if (!primary) primary = Promise.reject(new Error("clipboard unavailable"));
-    return primary.catch(function () {
-      return new Promise(function (resolve, reject) {
-        try {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.top = "-1000px";
-          document.body.appendChild(ta);
-          ta.select();
-          ta.setSelectionRange(0, text.length);
-          var ok = document.execCommand("copy");
-          document.body.removeChild(ta);
-          if (ok) { resolve(); } else { reject(new Error("copy failed")); }
-        } catch (e) { reject(e); }
-      });
-    });
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+    try {
+      if (savedRange && sel) { sel.removeAllRanges(); sel.addRange(savedRange); }
+      else if (active && active.focus) { active.focus({ preventScroll: true }); }
+    } catch (e) { /* 선택·포커스 되돌리기는 실패해도 무시 */ }
+    return ok;
+  }
+
+  function copyText(text) {
+    text = text == null ? "" : String(text);
+    /* 1) 제스처 안에서 바로: 구형 복사가 성공하면 그대로 끝 */
+    if (legacyCopy(text)) return Promise.resolve();
+    /* 2) 막힌 브라우저에서는 최신 Clipboard API로 한 번 더 */
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { return Promise.resolve(navigator.clipboard.writeText(text)); }
+      catch (e) { return Promise.reject(e); }
+    }
+    return Promise.reject(new Error("copy unavailable"));
   }
   $$("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -2501,14 +2521,16 @@
         }, 2200);
       }).catch(function () {
         if (label) label.textContent = "길게 눌러 복사해 주세요";
-        var numEl = $(".done-account-num", done);
+        /* 복사가 막힌 환경에서는 숫자를 직접 선택해 주어 길게 눌러 복사할 수 있게 함 */
+        var scope = (btn.closest && btn.closest(".done-account, .done-call")) || document;
+        var numEl = scope.querySelector(".done-account-num, .done-call-num");
         if (numEl && window.getSelection && document.createRange) {
           try {
             var range = document.createRange();
             range.selectNodeContents(numEl);
-            var sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
+            var s = window.getSelection();
+            s.removeAllRanges();
+            s.addRange(range);
           } catch (e) { /* 선택이 안 되면 번호를 그대로 보여 주는 것으로 충분 */ }
         }
       });
