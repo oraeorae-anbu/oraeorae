@@ -39,6 +39,12 @@
     --hero-c:#853318;
     --shadow:0 1px 2px rgba(90,48,26,.05), 0 14px 30px -18px rgba(110,55,28,.24);
     --shadow-lg:0 2px 4px rgba(90,48,26,.06), 0 28px 54px -30px rgba(110,55,28,.42);
+    --ok-bg:#E9F5EC;
+    --ok-ink:#2C7444;
+    --calm-bg:#F2ECE3;
+    --calm-ink:#6B5747;
+    --warn-bg:#FBEAE0;
+    --warn-ink:#A04524;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -61,6 +67,12 @@
       --hero-c:#6B2A12;
       --shadow:0 1px 2px rgba(0,0,0,.34), 0 14px 30px -18px rgba(0,0,0,.7);
       --shadow-lg:0 2px 4px rgba(0,0,0,.4), 0 28px 54px -30px rgba(0,0,0,.85);
+      --ok-bg:#1E2F25;
+      --ok-ink:#93D6A7;
+      --calm-bg:#2A231C;
+      --calm-ink:#D9C7B7;
+      --warn-bg:#3A2418;
+      --warn-ink:#F2B18D;
     }
   }
 
@@ -658,6 +670,36 @@
 
   .call-body{padding:0 14px 15px}
   .call-body .chips{padding-bottom:9px}
+
+  /* 통화 상태 요약: 큰 표정 이모지 + 상태 배지 + 한 줄 (2026-12-13) */
+  .stt{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:3px;
+    padding:15px 12px 14px;
+    margin:0 0 11px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    background:var(--card-2);
+  }
+  .stt-e{font-size:2.55rem;line-height:1.05}
+  .stt-b{
+    display:inline-block;
+    margin-top:5px;
+    font-size:.7rem;
+    font-weight:700;
+    letter-spacing:.01em;
+    padding:3px 11px;
+    border-radius:999px;
+    background:var(--calm-bg);
+    color:var(--calm-ink);
+  }
+  .stt--good .stt-b{background:var(--ok-bg);color:var(--ok-ink)}
+  .stt--bad .stt-b{background:var(--warn-bg);color:var(--warn-ink)}
+  .stt-h{display:block;margin-top:8px;font-size:.94rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .stt-f{display:block;margin-top:2px;font-size:.755rem;line-height:1.5;color:var(--muted)}
   .detail{border-top:1px solid var(--line);padding-top:2px}
 
   .blk{padding:10px 0;border-top:1px solid var(--line)}
@@ -1857,6 +1899,61 @@
       + '<ul class="blk-list">' + lis + "</ul></div>";
   }
 
+  /* 통화 하나의 상태: 특이사항·확인 건수와 기분 칩으로 좋음 / 보통 / 확인 필요를 고른다.
+     확인 3건 이상이거나 불편·위험 신호가 2개 이상이면 '확인 필요', 1건이라도 있으면 '보통'(🙂),
+     걸리는 것이 없고 기분이 좋으면 '좋음'(😊), 그 밖에는 '보통'(😌). (2026-12-13) */
+  var ST_NEG = /(가라앉|우울|힘들|속상|불편|아프|아파|통증|적음|거름|못\s*(?:먹|자|드)|설쳤|위험|걱정|답답|외로|메스꺼|어지)/;
+  var ST_POS = /(기분\s*좋|아주\s*좋|좋음|밝|웃|편안|즐거)/;
+  function callCheckCount(c){
+    var n = 0;
+    (c.blocks || []).forEach(function(b){
+      if (!b || !(b.check || b.type === "check")) return;
+      (b.items || b.list || []).forEach(function(x){
+        var t = typeof x === "string" ? { title: x } : x;
+        if (isTodoNotice(t)) return;
+        n++;
+      });
+    });
+    return n;
+  }
+  function callState(c){
+    var chips = (c.chips || []).filter(function(x){ return x != null && x !== ""; });
+    var risk = 0, good = 0;
+    chips.forEach(function(x){
+      var s = String(x);
+      if (ST_NEG.test(s)) risk++;
+      else if (ST_POS.test(s)) good++;
+    });
+    var checks = callCheckCount(c);
+    var tone;
+    if (checks >= 3 || risk >= 2) tone = "bad";
+    else if (checks >= 1 || risk >= 1) tone = "watch";
+    else if (good >= 1) tone = "good";
+    else tone = "calm";
+
+    var face = { good: "😊", calm: "😌", watch: "🙂", bad: "😟" }[tone];
+    var label = tone === "good" ? "좋음" : (tone === "bad" ? "확인 필요" : "보통");
+    var head = {
+      good: "오늘은 편안한 하루였어요",
+      calm: "오늘은 차분하게 지나갔어요",
+      watch: "챙겨 보실 일이 조금 있어요",
+      bad: "확인이 필요한 신호가 있어요"
+    }[tone];
+    var facts = chips.slice(0, 4).join(" · ");
+    if (checks) facts += (facts ? " · " : "") + "확인 " + checks + "건";
+    if (!facts) facts = "통화 내용을 정리했어요";
+    return { tone: tone, face: face, label: label, head: head, facts: facts };
+  }
+  function stateHTML(c){
+    var s = callState(c);
+    return '<div class="stt stt--' + s.tone + '">'
+      + '<span class="stt-e" aria-hidden="true">' + s.face + "</span>"
+      + '<span class="stt-b">' + esc(s.label) + "</span>"
+      + '<b class="stt-h">' + esc(s.head) + "</b>"
+      + '<span class="stt-f">' + esc(s.facts) + "</span>"
+      + "</div>";
+  }
+
   function entryHTML(c, i){
     var k = kst(c.at);
     var open = i === 0;
@@ -1882,6 +1979,7 @@
       + '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6.4 8 10.4l4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
       + "</button>"
       + '<div class="call-body" id="body-' + i + '"' + (open ? "" : " hidden") + ">"
+      + stateHTML(c)
       + (chips ? '<div class="chips">' + chips + "</div>" : "")
       + '<div class="detail">' + blocks + supplies + moments + "</div>"
       + player
