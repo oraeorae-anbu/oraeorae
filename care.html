@@ -45,6 +45,15 @@
     --calm-ink:#6B5747;
     --warn-bg:#FBEAE0;
     --warn-ink:#A04524;
+    --warn-line:#F2D8C6;
+    --today-wash:rgba(184,74,39,.055);
+    --tile-bg:#FAF5ED;
+    --sage-bg:#EDF2E7;
+    --sage-line:#DCE6D2;
+    --sage-ink:#4E6A46;
+    --sand-bg:#F8F0E1;
+    --sand-line:#EFE2C9;
+    --sand-ink:#8A6836;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -73,6 +82,15 @@
       --calm-ink:#D9C7B7;
       --warn-bg:#3A2418;
       --warn-ink:#F2B18D;
+      --warn-line:#4A2C1C;
+      --today-wash:rgba(232,148,108,.10);
+      --tile-bg:#26201A;
+      --sage-bg:#242F25;
+      --sage-line:#3B4C38;
+      --sage-ink:#BCD5B2;
+      --sand-bg:#312718;
+      --sand-line:#4B3B22;
+      --sand-ink:#E7CD97;
     }
   }
 
@@ -427,91 +445,139 @@
     color:var(--paper);
   }
 
-  .mrows-box{position:relative}
-  .today-band{
-    position:absolute;
-    top:0;bottom:0;right:0;
-    border-radius:12px;
-    background:var(--terra-wash);
-    pointer-events:none;
-  }
-  .grid-days{
+  /* 요약 타일 */
+  .cond-sum{
     display:grid;
-    gap:0;
-    margin-top:12px;
-    font-size:.66rem;
-    font-weight:600;
-    letter-spacing:.02em;
-    color:var(--muted);
-    text-align:center;
-  }
-  .grid-days span{padding-bottom:2px}
-  .grid-days span.today{color:var(--terra);font-weight:600}
-
-  .mrows{position:relative;margin-top:6px}
-  .mrow{padding:10px 0 9px}
-  .mrow-h{
-    display:flex;
-    align-items:baseline;
+    grid-template-columns:repeat(4,minmax(0,1fr));
     gap:6px;
+    margin-top:13px;
   }
-  .mrow-h .mi{font-size:.9rem;line-height:1;font-style:normal}
-  .mrow-h .mn{font-size:.83rem;font-weight:600;letter-spacing:-.005em}
-  .mrow-h .ms{
-    margin-left:auto;
-    font-size:.775rem;
+  .cs-t{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    min-width:0;
+    padding:7px 7px 8px;
+    border-radius:12px;
+    background:var(--tile-bg);
+  }
+  .cs-k{
+    display:flex;
+    align-items:center;
+    gap:3px;
+    font-size:.575rem;
     font-weight:600;
-    color:var(--terra-ink);
+    letter-spacing:.01em;
+    color:var(--muted);
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  .cs-k i{font-style:normal;font-size:.7rem;line-height:1;opacity:.94;margin-top:-1px}
+  .cs-v{
+    font-size:.715rem;
+    font-weight:650;
+    letter-spacing:-.02em;
+    line-height:1.3;
+    color:var(--ink);
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  /* 요일별 상태 표 */
+  .cond-table{margin-top:12px}
+  .cond-row{
+    display:grid;
+    grid-template-columns:32px repeat(4,minmax(0,1fr));
+    gap:5px;
+    align-items:center;
+    padding:2px 5px;
+    border-radius:9px;
+  }
+  .cond-row + .cond-row{margin-top:4px}
+  .cond-row--head + .cond-row{margin-top:5px}
+  .cond-row--head{padding:0 5px 6px;margin-top:0;border-bottom:1px solid var(--line);border-radius:0}
+  .cond-row--head .ch{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    font-size:.575rem;
+    font-weight:600;
+    letter-spacing:.015em;
+    color:var(--muted);
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  .cond-row--head .ch i{font-style:normal;font-size:.6rem;line-height:1;opacity:.85}
+  .cond-row.is-today{background:var(--today-wash)}
+  .cond-day{
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:-.01em;
+    color:var(--ink-soft);
+    line-height:1;
+    text-align:center;
     font-variant-numeric:tabular-nums;
     white-space:nowrap;
   }
-  .track{
-    position:relative;
-    display:grid;
-    margin-top:5px;
+  .cond-row.is-today .cond-day{color:var(--terra);font-weight:700}
+  .cc{min-width:0;display:grid;place-items:center}
+  .cond-chip{
+    display:flex;
     align-items:center;
-  }
-  .track::before{
-    content:"";
-    position:absolute;
-    left:0;right:0;
-    top:50%;
-    height:1px;
-    background:var(--line);
-  }
-  .dcell{
-    position:relative;
-    display:grid;
-    place-items:center;
-    height:24px;
-    z-index:1;
-  }
-  .dot{
-    display:block;
-    border-radius:50%;
-    background:var(--terra);
-  }
-  .dot.off{
-    width:7px;height:7px;
-    background:transparent;
-    border:1px solid var(--line-2);
-  }
-  /* 시간 없이 '양호 / 불편'만 적힌 날 */
-  .dnote{
-    display:block;
-    font-size:.6rem;
-    line-height:1.05;
+    justify-content:center;
+    width:100%;
+    max-width:62px;
+    height:22px;
+    padding:0 7px;
+    border:1px solid transparent;
+    border-radius:999px;
+    font-size:.655rem;
     font-weight:650;
-    letter-spacing:-.01em;
-    color:var(--terra-ink);
+    letter-spacing:-.015em;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
     white-space:nowrap;
-    background:var(--card);
-    padding:1px 4px;
-    border-radius:6px;
-    position:relative;
-    z-index:1;
+    overflow:hidden;
   }
-  .dnote.poor{color:var(--terra);font-weight:700}
+  .cond-chip[data-tone="good"]{background:var(--sage-bg);border-color:var(--sage-line);color:var(--sage-ink)}
+  .cond-chip[data-tone="mid"]{background:var(--sand-bg);border-color:var(--sand-line);color:var(--sand-ink)}
+  .cond-chip[data-tone="low"]{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+  .cond-chip[data-tone="none"]{
+    background:transparent;
+    border-color:var(--line-2);
+    border-style:dashed;
+    color:var(--muted);
+    font-weight:600;
+  }
+
+  /* 범례 */
+  .cond-legend{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:3px 10px;
+    margin-top:11px;
+    padding-top:9px;
+    border-top:1px solid var(--line);
+    font-size:.575rem;
+    font-weight:600;
+    letter-spacing:.005em;
+    color:var(--muted);
+    line-height:1.3;
+  }
+  .cond-legend .lg{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .cond-legend .sw{flex:none;width:7px;height:7px;border-radius:2px;background:var(--line-2)}
+  .cond-legend .sw--good{background:#9CB78F}
+  .cond-legend .sw--mid{background:#CBA96F}
+  .cond-legend .sw--low{background:#D08A6C}
+  .cond-legend .sw--none{background:transparent;border:1px dashed var(--line-2)}
+  .sr{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
 
 
   .chart-wrap{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
@@ -1229,11 +1295,14 @@
           <button type="button" data-mode="month" aria-pressed="false">4주</button>
         </div>
       </div>
-      <div class="grid-days" id="days" aria-hidden="true"></div>
-      <div class="mrows-box">
-        <span class="today-band" id="todayBand" aria-hidden="true"></span>
-        <div class="mrows" id="rows"></div>
-      </div>
+      <div class="cond-sum" id="condSum" aria-hidden="true"></div>
+      <div class="cond-table" id="condTable" role="table" aria-label="요일별 컨디션 요약"></div>
+      <p class="cond-legend" id="condLegend">
+        <span class="lg"><i class="sw sw--good" aria-hidden="true"></i>충분·복용</span>
+        <span class="lg"><i class="sw sw--mid" aria-hidden="true"></i>보통</span>
+        <span class="lg"><i class="sw sw--low" aria-hidden="true"></i>챙겨보세요</span>
+        <span class="lg"><i class="sw sw--none" aria-hidden="true"></i>기록 없음</span>
+      </p>
       <div class="chart-wrap" id="chartWrap">
         <div class="chart-h">
           <span class="ct" id="chartTitle">수면 시간</span>
@@ -1573,93 +1642,55 @@
     $("#todoList").innerHTML = rows.join("");
   }
 
-  /* ─────────────── 컨디션 보드 ─────────────── */
-  function levelOf(v, min, max){
-    if (v == null) return null;
-    var t = (v - min) / (max - min);
-    return Math.max(0, Math.min(1, t));
-  }
-
-  function boardCfg(m){
-    if (m === "month" && S.weeks.length >= 2){
-      var w = S.weeks;
-      var mealGood = mealGoodDays();
-      var medTaken = medTakenCount();
-      var goodMood = goodMoodDays();
-      return {
-        days: w.map(function(x){ return shortWeek(x.short); }),
-        labels: w.map(function(x){ return x.label; }),
-        todayIdx: w.length - 1,
-        rows: [
-          { icon: "🍚", name: "식사", unit: mealGood != null ? "잘 드신 날 " + mealGood + "일" : "평균 " + fmtLevel(avg(w.map(function(x){ return x.meal; })), 0, 3),
-            vals: w.map(function(x){ return x.meal; }), min: 0, max: 3, words: MEAL_WORDS },
-          { icon: "💊", name: "약", unit: medTaken != null ? "꾸준함 " + medTaken : "꾸준함 " + pct(avg(w.map(function(x){ return x.med; }))),
-            vals: w.map(function(x){ return x.med; }), min: 0, max: 1, fixed: 15 },
-          { icon: "😴", name: "수면", unit: sleepMonthUnit(w),
-            vals: w.map(function(x){ return x.sleep; }), notes: w.map(function(x){ return x.sleepNote; }),
-            states: w.map(function(x){ return x.sleepState; }), min: 300, max: 540, kind: "time" },
-          { icon: "😊", name: "기분", unit: goodMood != null ? "좋은 날 " + goodMood + "일" : "평균 " + fmtLevel(avg(w.map(function(x){ return x.mood; })), 0, 4),
-            vals: w.map(function(x){ return x.mood; }), min: 0, max: 4, words: MOOD_WORDS }
-        ],
-        chart: {
-          type: "bar",
-          vals: w.map(function(x){ return x.sleep; }),
-          labels: w.map(function(x){ return shortWeek(x.short); }),
-          sub: chartSubMonth(w),
-          aria: "4주 주간 평균 수면 시간"
-        }
-      };
-    }
-    var d = S.days.slice(-7);
-    var l = d[d.length - 1] || {};
-    var sleepAvg = avg(d.map(function(x){ return x.sleep; }));
-    return {
-      days: d.map(function(x){ return x.wd; }),
-      labels: d.map(function(x){ return x.short + " " + x.wd; }),
-      todayIdx: (l.ymd && isToday(l.ymd)) ? d.length - 1 : -1,
-      rows: [
-        { icon: "🍚", name: "식사", unit: wordOf(l.meal, MEAL_WORDS),
-          vals: d.map(function(x){ return x.meal; }), min: 0, max: 3, words: MEAL_WORDS },
-        { icon: "💊", name: "약", unit: "꾸준함 " + d.filter(function(x){ return x.med != null && x.med >= 0.5; }).length + "/" + d.filter(function(x){ return x.med != null; }).length,
-          vals: d.map(function(x){ return x.med; }), min: 0, max: 1, fixed: 15 },
-        { icon: "😴", name: "수면", unit: l.sleep != null ? hhmmk(l.sleep) : (l.sleepNote || "-"),
-          vals: d.map(function(x){ return x.sleep; }), notes: d.map(function(x){ return x.sleepNote; }),
-          states: d.map(function(x){ return x.sleepState; }), min: 300, max: 540, kind: "time" },
-        { icon: "😊", name: "기분", unit: wordOf(l.mood, MOOD_WORDS),
-          vals: d.map(function(x){ return x.mood; }), min: 0, max: 4, words: MOOD_WORDS }
-      ],
-      chart: {
-        type: "line",
-        vals: d.map(function(x){ return x.sleep; }),
-        labels: d.map(function(x){ return x.wd; }),
-        sub: l.sleep != null ? ("오늘 " + hhmmk(l.sleep) + (sleepAvg != null ? " · 이번 주 평균 " + hhmmk(sleepAvg) : "")) : (sleepAvg != null ? "이번 주 평균 " + hhmmk(sleepAvg) : ""),
-        aria: "최근 7일 수면 시간 추이"
-      }
-    };
-  }
+  /* ─────────────── 컨디션 보드 · 시안 v2 (요일별 상태 칩) ─────────────── */
+  /* 값 → 3단계(충분/보통/적음)와 색(좋음/보통/챙겨보세요)만 만든다.
+     긴 낱말(거의 못 드심·아주 좋음)은 접근성 라벨(title·aria)에만 그대로 남긴다. */
+  var LV_MEAL = function(v){ return v >= 2.5 ? 2 : (v >= 1.5 ? 1 : 0); };
+  var LV_MOOD = function(v){ return v >= 3 ? 2 : (v >= 2 ? 1 : 0); };
+  var TONE3 = ["low", "mid", "good"];
+  var MEAL_CHIP = ["적음", "보통", "충분"];
+  var MOOD_CHIP = ["가라앉음", "보통", "좋음"];
   var MEAL_WORDS = ["거의 못 드심", "조금 드심", "보통", "잘 드심"];
   var MOOD_WORDS = ["많이 가라앉음", "가라앉음", "보통", "좋음", "아주 좋음"];
-  /* 시간이 적힌 주가 없으면 '양호 4일'처럼 그 주에 남은 상태를 보여 준다. */
-  function sleepMonthUnit(w){
-    var a = avg(w.map(function(x){ return x.sleep; }));
-    if (a != null) return hhmmk(a);
-    for (var i = w.length - 1; i >= 0; i--){
-      if (w[i] && w[i].sleepNote) return w[i].sleepNote;
+
+  function condMeal(v){
+    if (v == null) return { text: "–", tone: "none", full: "기록 없음" };
+    var lv = LV_MEAL(v);
+    return { text: MEAL_CHIP[lv], tone: TONE3[lv], full: "식사 " + wordOf(v, MEAL_WORDS) };
+  }
+  function condMood(v){
+    if (v == null) return { text: "–", tone: "none", full: "기록 없음" };
+    var lv = LV_MOOD(v);
+    return { text: MOOD_CHIP[lv], tone: TONE3[lv], full: "기분 " + wordOf(v, MOOD_WORDS) };
+  }
+  function condMed(v, isRate){
+    if (v == null) return { text: "–", tone: "none", full: "기록 없음" };
+    if (isRate){
+      var p = Math.round(v * 100);
+      return { text: p + "%", tone: p >= 90 ? "good" : (p >= 70 ? "mid" : "low"), full: "복용 " + p + "%" };
     }
-    return "-";
+    return v >= 0.5
+      ? { text: "복용", tone: "good", full: "복용함" }
+      : { text: "미복용", tone: "low", full: "복용 안 함" };
+  }
+  function condSleep(min, note){
+    if (min != null){
+      return {
+        text: hhmm(min),
+        tone: min >= 420 ? "good" : (min >= 360 ? "mid" : "low"),
+        full: "수면 " + hhmmk(min)
+      };
+    }
+    if (note){
+      var poor = note.indexOf("불편") >= 0;
+      return { text: String(note).split(" ")[0], tone: poor ? "low" : "mid", full: "수면 " + note };
+    }
+    return { text: "–", tone: "none", full: "수면 기록 없음" };
   }
   function wordOf(v, words){
     if (v == null) return "-";
-    var i = Math.max(0, Math.min(words.length - 1, Math.round(v / (words.length - 1) * (words.length - 1))));
+    var i = Math.max(0, Math.min(words.length - 1, Math.round(v)));
     return words[i];
-  }
-  function fmtLevel(v, min, max){
-    if (v == null) return "-";
-    return Math.round((v - min) / (max - min) * 100) + "%";
-  }
-  function pct(v){
-    if (v == null) return "-";
-    return Math.round(v * 100) + "%";
   }
   function shortWeek(s){
     if (!s) return "";
@@ -1671,22 +1702,6 @@
     var now = new Date();
     var f = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
     return f.format(now) === ymd;
-  }
-  /* 실제 기록이 있는 날만 센다. 주간 평균으로 7일씩 환산하면 통화 1건에도 "좋은 날 7일"이 되므로 쓰지 않는다. */
-  function mealGoodDays(){
-    var d = S.days.filter(function(x){ return x.meal != null; });
-    if (!d.length) return null;
-    return d.filter(function(x){ return x.meal >= 2; }).length;
-  }
-  function goodMoodDays(){
-    var d = S.days.filter(function(x){ return x.mood != null; });
-    if (!d.length) return null;
-    return d.filter(function(x){ return x.mood >= 3; }).length;
-  }
-  function medTakenCount(){
-    var d = S.days.filter(function(x){ return x.med != null; });
-    if (!d.length) return null;
-    return d.filter(function(x){ return x.med >= 0.5; }).length + "/" + d.length;
   }
   function chartSubMonth(w){
     var v = w.map(function(x){ return x.sleep; }).filter(function(x){ return x != null; });
@@ -1703,58 +1718,110 @@
     return "한 달 평균 " + hhmmk(a) + " · " + tail;
   }
 
-  function renderBoard(m){
-    var cfg = boardCfg(m);
-    var n = cfg.days.length;
-    if (n < 2){ $("#boardCard").hidden = true; return; }
-    $("#boardCard").hidden = false;
-    var cols = "repeat(" + n + ", minmax(0,1fr))";
-
-    var days = $("#days");
-    days.style.gridTemplateColumns = cols;
-    days.innerHTML = cfg.days.map(function(d, i){
-      return '<span class="' + (i === cfg.todayIdx ? "today" : "") + '">' + esc(d) + "</span>";
-    }).join("");
-
-    var band = $("#todayBand");
-    band.style.width = "calc(100% / " + n + ")";
-    band.hidden = cfg.todayIdx !== n - 1;
-
-    $("#rows").innerHTML = cfg.rows.map(function(row){
-      var cells = row.vals.map(function(v, i){
-        var lv = levelOf(v, row.min, row.max);
-        var isToday = i === cfg.todayIdx;
-        var note = row.notes ? String(row.notes[i] || "") : "";
-        var dot;
-        if (lv == null){
-          var cellNote = note;
-          if (note.indexOf("불편") >= 0) cellNote = "불편";
-          else if (note.indexOf("보통") >= 0) cellNote = "보통";
-          else cellNote = note.split(" ")[0];
-          var poorCell = (row.states && row.states[i] === "poor") || cellNote === "불편";
-          dot = note
-            ? '<span class="dnote' + (poorCell ? " poor" : "") + '">' + esc(cellNote) + '</span>'
-            : '<span class="dot off" style="opacity:.55"></span>';
-        } else if (row.fixed){
-          dot = lv >= 0.5
-            ? '<span class="dot" style="width:' + row.fixed + "px;height:" + row.fixed + 'px"></span>'
-            : '<span class="dot off"></span>';
-        } else {
-          var size = (7 + lv * 13).toFixed(1);
-          dot = '<span class="dot" style="width:' + size + "px;height:" + size + "px;opacity:" + (0.42 + lv * 0.58).toFixed(2) + '"></span>';
+  function condCfg(m){
+    var month = (m === "month" && S.weeks.length >= 2);
+    var cols = [
+      { icon: "🍚", name: "식사" },
+      { icon: "💊", name: "약" },
+      { icon: "😴", name: "수면" },
+      { icon: "😊", name: "기분" }
+    ];
+    if (month){
+      var w = S.weeks;
+      var rows = w.map(function(x){
+        return {
+          key: shortWeek(x.short), full: (x.label || x.short) + " 주",
+          cells: [condMeal(x.meal), condMed(x.med, true), condSleep(x.sleep, x.sleepNote), condMood(x.mood)]
+        };
+      });
+      var goodW = rows.filter(function(r){ return r.cells[0].tone === "good"; }).length;
+      var moodW = rows.filter(function(r){ return r.cells[3].tone === "good"; }).length;
+      var sl = avg(w.map(function(x){ return x.sleep; }));
+      var mr = avg(w.map(function(x){ return x.med; }));
+      return {
+        month: true, cols: cols, rows: rows, todayIdx: w.length - 1,
+        tiles: [
+          { icon: "🍚", k: "식사", v: !rows.length ? "–" : (goodW ? "충분 " + goodW + "주" : condMeal(avg(w.map(function(x){ return x.meal; }))).text + " " + rows.length + "주") },
+          { icon: "💊", k: "약", v: mr == null ? "–" : Math.round(mr * 100) + "% 복용" },
+          { icon: "😴", k: "수면", v: sl == null ? "–" : hhmm(sl) + " 평균" },
+          { icon: "😊", k: "기분", v: !rows.length ? "–" : (moodW ? "좋음 " + moodW + "주" : condMood(avg(w.map(function(x){ return x.mood; }))).text + " " + rows.length + "주") }
+        ],
+        chart: {
+          type: "bar",
+          vals: w.map(function(x){ return x.sleep; }),
+          labels: w.map(function(x){ return shortWeek(x.short); }),
+          sub: chartSubMonth(w),
+          aria: "4주 주간 평균 수면 시간"
         }
-        var label;
-        var noteTxt = row.notes ? String(row.notes[i] || "") : "";
-        if (row.kind === "time") label = cfg.labels[i] + " 수면 " + (v != null ? hhmmk(v) : (noteTxt || "기록 없음"));
-        else if (row.words) label = cfg.labels[i] + " " + row.name + " " + (v == null ? (noteTxt || "기록 없음") : wordOf(v, row.words));
-        else label = cfg.labels[i] + " " + row.name;
-        return '<div class="dcell" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + dot + "</div>";
-      }).join("");
+      };
+    }
 
-      return '<div class="mrow"><div class="mrow-h"><i class="mi" aria-hidden="true">' + row.icon + '</i><span class="mn">' + esc(row.name) +
-        '</span><span class="ms">' + esc(row.unit) + '</span></div><div class="track" style="grid-template-columns:' + cols + '">' + cells + "</div></div>";
+    var d = S.days.slice(-7);
+    var l = d[d.length - 1] || {};
+    var sleepAvg = avg(d.map(function(x){ return x.sleep; }));
+    var rowsW = d.map(function(x){
+      return {
+        key: x.wd, full: x.short + " " + x.wd,
+        cells: [condMeal(x.meal), condMed(x.med, false), condSleep(x.sleep, x.sleepNote), condMood(x.mood)]
+      };
+    });
+    var goodD = rowsW.filter(function(r){ return r.cells[0].tone === "good"; }).length;
+    var moodD = rowsW.filter(function(r){ return r.cells[3].tone === "good"; }).length;
+    var medDays = d.filter(function(x){ return x.med != null; });
+    var medTaken = medDays.filter(function(x){ return x.med >= 0.5; }).length;
+    return {
+      month: false, cols: cols, rows: rowsW,
+      todayIdx: (l.ymd && isToday(l.ymd)) ? d.length - 1 : (d.length - 1),
+      tiles: [
+        { icon: "🍚", k: "식사", v: "충분 " + goodD + "일" },
+        { icon: "💊", k: "약", v: medDays.length ? medTaken + "/" + medDays.length + " 복용" : "–" },
+        { icon: "😴", k: "수면", v: sleepAvg == null ? "–" : hhmm(sleepAvg) + " 평균" },
+        { icon: "😊", k: "기분", v: moodD ? "좋음 " + moodD + "일" : "–" }
+      ],
+      chart: {
+        type: "line",
+        vals: d.map(function(x){ return x.sleep; }),
+        labels: d.map(function(x){ return x.wd; }),
+        sub: l.sleep != null
+          ? ("오늘 " + hhmmk(l.sleep) + (sleepAvg != null ? " · 이번 주 평균 " + hhmmk(sleepAvg) : ""))
+          : (sleepAvg != null ? "이번 주 평균 " + hhmmk(sleepAvg) : ""),
+        aria: "최근 7일 수면 시간 추이"
+      }
+    };
+  }
+
+  function renderBoard(m){
+    var cfg = condCfg(m);
+    var n = cfg.rows.length;
+    var card = $("#boardCard");
+    if (n < 2){ card.hidden = true; return; }
+    card.hidden = false;
+
+    $("#condSum").innerHTML = cfg.tiles.map(function(t){
+      return '<div class="cs-t"><span class="cs-k"><i aria-hidden="true">' + t.icon + "</i>" + esc(t.k) + "</span>"
+        + '<span class="cs-v">' + esc(t.v) + "</span></div>";
     }).join("");
 
+    var head = '<div class="cond-row cond-row--head" role="row">'
+      + '<div class="ch ch-day" role="columnheader"><span class="sr">' + (cfg.month ? "주" : "요일") + "</span></div>"
+      + cfg.cols.map(function(c){
+          return '<div class="ch" role="columnheader">' + esc(c.name) + "</div>";
+        }).join("")
+      + "</div>";
+
+    var body = cfg.rows.map(function(r, i){
+      var today = i === cfg.todayIdx;
+      var cells = r.cells.map(function(c, j){
+        var label = r.full + " " + c.full;
+        return '<div class="cc" role="cell" aria-label="' + esc(label) + '" title="' + esc(label) + '">'
+          + '<span class="cond-chip" data-tone="' + c.tone + '">' + esc(c.text) + "</span></div>";
+      }).join("");
+      return '<div class="cond-row' + (today ? " is-today" : "") + '" role="row">'
+        + '<div class="cond-day" role="rowheader">' + esc(r.key) + "</div>" + cells + "</div>";
+    }).join("");
+
+    $("#condTable").innerHTML = head + body;
+    $("#condLegend").hidden = false;
     renderChart(cfg.chart);
   }
 
