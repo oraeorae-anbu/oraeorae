@@ -1159,9 +1159,9 @@
 
   /* ── 통화 요일 선택 ── */
   .sched-box{margin-top:12px;padding:14px;background:#FAF8F5;border:1px dashed var(--line-strong);border-radius:14px;overflow-anchor:none}
-  .sched-box[data-plan="daily"]{background:var(--terra-soft);border-color:rgba(163,70,40,.2)}
+  .sched-box[data-sched-plan="daily"]{background:var(--terra-soft);border-color:rgba(163,70,40,.2)}
   .sched-title{font-size:.82rem;font-weight:600;color:var(--ink-soft);margin-bottom:10px}
-  .sched-box[data-plan="daily"] .sched-title{color:var(--terra-text)}
+  .sched-box[data-sched-plan="daily"] .sched-title{color:var(--terra-text)}
   .chips--tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .chips--tri .chip{flex-direction:column;gap:2px;padding:10px 8px;border-radius:14px;white-space:normal;line-height:1.3;text-align:center}
   .chips--tri .pl{font-size:.84rem;font-weight:700;white-space:pre-line}
@@ -1172,12 +1172,12 @@
   .chips--tri .chip.is-on,.chips--tri .chip:has(input:checked){background:var(--terra);border-color:var(--terra);color:#fff}
   .chips--tri .chip.is-on .pl,.chips--tri .chip:has(input:checked) .pl{color:#fff}
   .chips--tri .chip.is-on .pl-sub,.chips--tri .chip:has(input:checked) .pl-sub{color:rgba(255,255,255,.88)}
-  .sched-box[data-plan="daily"] .chips--tri .chip.is-on,.sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked){background:var(--deep);border-color:var(--deep);color:#fff}
-  .sched-box[data-plan="daily"] .chips--tri .chip.is-on .pl,.sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked) .pl,
-  .sched-box[data-plan="daily"] .chips--tri .chip.is-on .pl-sub,.sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked) .pl-sub{color:#fff}
-  .sched-box[data-plan="daily"] .day-btn.is-on{background:var(--deep);border-color:var(--deep)}
+  .sched-box[data-sched-plan="daily"] .chips--tri .chip.is-on,.sched-box[data-sched-plan="daily"] .chips--tri .chip:has(input:checked){background:var(--deep);border-color:var(--deep);color:#fff}
+  .sched-box[data-sched-plan="daily"] .chips--tri .chip.is-on .pl,.sched-box[data-sched-plan="daily"] .chips--tri .chip:has(input:checked) .pl,
+  .sched-box[data-sched-plan="daily"] .chips--tri .chip.is-on .pl-sub,.sched-box[data-sched-plan="daily"] .chips--tri .chip:has(input:checked) .pl-sub{color:#fff}
+  .sched-box[data-sched-plan="daily"] .day-btn.is-on{background:var(--deep);border-color:var(--deep)}
   .sched-count{margin-top:8px;font-size:.76rem;color:var(--terra-text)}
-  .sched-box[data-plan="daily"] .sched-count{color:var(--terra-text)}
+  .sched-box[data-sched-plan="daily"] .sched-count{color:var(--terra-text)}
 
   .start-steps{list-style:none;margin:14px 0 2px;padding:0;display:grid;gap:12px}
   .start-steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start}
@@ -2123,7 +2123,7 @@
               <p class="chip-hint">두 요금제 모두 가입비 0원, 첫 달부터 7일 안에 마음이 바뀌면 전액 환불해 드립니다.</p>
               <p class="err" id="planErr" hidden>희망 요금제를 골라 주세요.</p>
 
-              <div class="sched-box" id="schedBox" data-plan="light" hidden>
+              <div class="sched-box" id="schedBox" data-sched-plan="light" hidden>
                 <p class="sched-title" id="schedTitle">통화 요일 선택 (주 3회)</p>
                 <div class="chips chips--tri" role="radiogroup" aria-label="통화 요일 빠른 선택" id="schedPresets"></div>
                 <div class="day-picker" id="dayPicker" role="group" aria-label="통화 요일 직접 선택" hidden>
@@ -2482,7 +2482,7 @@
     if (!schedBox) return;
     var plan = schedPlan();
     schedBox.hidden = false;
-    schedBox.setAttribute("data-plan", plan);
+    schedBox.setAttribute("data-sched-plan", plan);
     schedTitle.textContent = plan === "daily" ? "통화 주기 선택 (매일 / 주 4회 이상)" : "통화 요일 선택 (주 3회)";
     var list = schedPresetList();
     var valid = false;
