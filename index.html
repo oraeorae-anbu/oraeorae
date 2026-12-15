@@ -1158,7 +1158,7 @@
   .chips--plans .chip:has(input:checked){background:var(--terra-soft);border-color:var(--terra)}
 
   /* ── 통화 요일 선택 ── */
-  .sched-box{margin-top:12px;padding:14px;background:#FAF8F5;border:1px dashed var(--line-strong);border-radius:14px}
+  .sched-box{margin-top:12px;padding:14px;background:#FAF8F5;border:1px dashed var(--line-strong);border-radius:14px;overflow-anchor:none}
   .sched-box[data-plan="daily"]{background:var(--terra-soft);border-color:rgba(163,70,40,.2)}
   .sched-title{font-size:.82rem;font-weight:600;color:var(--ink-soft);margin-bottom:10px}
   .sched-box[data-plan="daily"] .sched-title{color:var(--terra-text)}
@@ -2488,31 +2488,50 @@
     var valid = false;
     for (var i = 0; i < list.length; i++) { if (list[i].key === sched.key) valid = true; }
     if (!valid) { sched.key = list[0].key; sched.days = []; }
-    schedPresets.innerHTML = "";
-    list.forEach(function (p) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "chip" + (sched.key === p.key ? " is-on" : "");
-      btn.setAttribute("role", "radio");
-      btn.setAttribute("aria-checked", sched.key === p.key ? "true" : "false");
-      var pl = document.createElement("span");
-      pl.className = "pl";
-      pl.textContent = p.label;
-      var sub = document.createElement("span");
-      sub.className = "pl-sub";
-      sub.textContent = p.sub;
-      btn.appendChild(pl);
-      btn.appendChild(sub);
-      btn.addEventListener("click", function () {
-        sched.key = p.key;
-        if (p.days.length) sched.days = [];
-        saveSched();
-        renderSched();
-        var err = document.getElementById("schedErr");
-        if (err) err.hidden = true;
+    var existingBtns = $$("button.chip", schedPresets);
+    if (existingBtns.length !== list.length) {
+      schedPresets.innerHTML = "";
+      list.forEach(function (p, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (sched.key === p.key ? " is-on" : "");
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", sched.key === p.key ? "true" : "false");
+        btn.setAttribute("data-idx", String(idx));
+        var pl = document.createElement("span");
+        pl.className = "pl";
+        pl.textContent = p.label;
+        var sub = document.createElement("span");
+        sub.className = "pl-sub";
+        sub.textContent = p.sub;
+        btn.appendChild(pl);
+        btn.appendChild(sub);
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          var curList = schedPresetList();
+          var item = curList[Number(btn.getAttribute("data-idx"))];
+          if (!item) return;
+          sched.key = item.key;
+          if (item.days.length) sched.days = [];
+          saveSched();
+          renderSched();
+          var err = document.getElementById("schedErr");
+          if (err) err.hidden = true;
+        });
+        schedPresets.appendChild(btn);
       });
-      schedPresets.appendChild(btn);
-    });
+    } else {
+      list.forEach(function (p, idx) {
+        var btn = existingBtns[idx];
+        var on = sched.key === p.key;
+        btn.className = "chip" + (on ? " is-on" : "");
+        btn.setAttribute("aria-checked", on ? "true" : "false");
+        var pl = $(".pl", btn);
+        var sub = $(".pl-sub", btn);
+        if (pl) pl.textContent = p.label;
+        if (sub) sub.textContent = p.sub;
+      });
+    }
     var custom = sched.key === "custom";
     dayPicker.hidden = !custom;
     $$(".day-btn", dayPicker).forEach(function (btn) {
