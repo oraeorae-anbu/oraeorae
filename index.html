@@ -1486,6 +1486,43 @@
     .player{align-self:center}
   }
 
+  /* ── 부모님 폰 수신 화면 ── */
+  .caller-grid{display:grid;gap:clamp(24px,5vw,40px);align-items:center;min-width:0}
+  .caller-visual{position:relative;display:flex;justify-content:center;min-width:0;padding:10px 0}
+  .caller-visual::before{
+    content:"";position:absolute;left:50%;top:50%;width:min(430px,86%);aspect-ratio:1/1;transform:translate(-50%,-50%);
+    border-radius:50%;background:radial-gradient(circle at 50% 46%, var(--sage-soft) 0%, rgba(253,235,218,.45) 48%, rgba(255,251,244,0) 70%);
+  }
+  .caller-phone{
+    position:relative;z-index:1;display:block;width:min(268px,64vw);height:auto;
+    filter:drop-shadow(0 24px 40px rgba(92,48,22,.30)) drop-shadow(0 2px 4px rgba(92,48,22,.16));
+  }
+  .caller-copy{min-width:0}
+  .caller h2{font-size:clamp(1.5rem,5.4vw,2.08rem);line-height:1.4}
+  .caller h2 em{font-style:normal;color:var(--terra-text)}
+  .caller-lede{margin-top:14px;color:var(--ink-soft);font-size:1rem;line-height:1.8;max-width:34em}
+  .caller-lede b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .caller-points{margin-top:24px;display:grid;max-width:34em}
+  .caller-points li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 2px;border-top:1px solid var(--line)}
+  .caller-points li:last-child{border-bottom:1px solid var(--line)}
+  .cp-n{
+    width:26px;height:26px;border-radius:50%;flex:none;margin-top:1px;
+    background:var(--terra-soft);color:var(--terra-text);
+    font-size:.8rem;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums;
+  }
+  .caller-points b{display:block;font-size:.97rem;font-weight:600;color:var(--ink);line-height:1.5;letter-spacing:-.01em}
+  .caller-points p{margin-top:3px;font-size:.9rem;line-height:1.7;color:var(--muted)}
+  .caller-note{margin-top:14px;font-size:.78rem;line-height:1.62;color:var(--muted);max-width:34em}
+  @media (min-width:900px){
+    .caller-grid{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);column-gap:clamp(30px,4.4vw,58px);align-items:center}
+    .caller-phone{width:min(292px,100%)}
+    .caller-lede,.caller-points,.caller-note{max-width:none}
+  }
+  @media (prefers-color-scheme: dark){
+    .caller-visual::before{background:radial-gradient(circle at 50% 46%, rgba(232,148,108,.20) 0%, rgba(232,148,108,.07) 46%, rgba(0,0,0,0) 72%)}
+    .caller-phone{filter:drop-shadow(0 0 3px rgba(255,214,175,.22)) drop-shadow(0 26px 42px rgba(0,0,0,.62))}
+  }
+
   /* wide layouts */
   @media (min-width:560px){
     .fields--pair{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1649,6 +1686,49 @@
             <p>통화가 끝나면 자녀분께 식사·약·수면·기분·해결 필요까지 다섯 항목으로 자세히 정리해 보내드립니다. 말로 흘리신 불편은 <em>[해결 필요]</em>로 따로 강조해 챙겨드리고, 전화를 받지 않으시면 데일리는 당일 한 번 더 걸어 보고, 그 재연락까지 연결되지 않거나 위험 신호가 들리면 곧바로 알려드려요.</p>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 부모님 폰 수신 화면 -->
+  <section class="section caller" id="caller">
+    <div class="wrap">
+      <div class="caller-grid">
+        <div class="caller-visual">
+          <img class="caller-phone" src="caller-phone.png" width="744" height="1546" loading="lazy" decoding="async"
+               alt="부모님 스마트폰 수신 화면 예시. 발신자 이름 ‘오래오래’, 번호 1555-4388, 아래에 거절·받기 버튼이 있습니다.">
+        </div>
+
+        <div class="caller-copy">
+          <p class="eyebrow">부모님 폰에 표시되는 화면</p>
+          <h2>전화가 올 때,<br>부모님 폰에는 <em>‘오래오래’</em>.</h2>
+          <p class="caller-lede"><b>1555-4388</b> 대표번호에서 걸려오고, 발신자 이름에 <b>‘오래오래’</b>가 함께 표시됩니다. 낯선 번호에 망설이시던 부모님도 안심하고 받으실 수 있어요.</p>
+
+          <ul class="caller-points">
+            <li>
+              <span class="cp-n" aria-hidden="true">1</span>
+              <div>
+                <b>번호를 저장하지 않아도 ‘오래오래’</b>
+                <p>자녀분이 부모님 폰에 번호를 저장해 두지 않아도 발신자 이름이 그대로 뜹니다.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cp-n" aria-hidden="true">2</span>
+              <div>
+                <b>대표번호 1555-4388 발신</b>
+                <p>AI 안부전화와 고객센터 문의 모두 1555-4388 대표번호로 연결됩니다.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cp-n" aria-hidden="true">3</span>
+              <div>
+                <b>부모님 폰 앱 설치 0개</b>
+                <p>새로 배우실 것도, 설치하실 앱도 없습니다. 전화만 받으시면 됩니다.</p>
+              </div>
+            </li>
+          </ul>
+          <p class="caller-note">※ 실제 수신 화면은 통신사·휴대폰 기종에 따라 조금 다르게 보일 수 있습니다.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -2264,7 +2344,7 @@
     <p class="foot-biz">
       <span class="nowrap"><b>상호</b> 오래오래</span><span class="sep" aria-hidden="true">|</span><span class="nowrap"><b>대표</b> 조윤성</span><span class="sep" aria-hidden="true">|</span><span class="nowrap"><b>사업자등록번호</b> 811-08-03494</span><br>
       <b>사업장 소재지</b> 경기도 양주시 부흥로 1936, 405호-R288호(광사동, 다온프라자)<br>
-      <span class="nowrap"><b>고객센터</b> <a href="tel:15554388">1555-4388</a></span><span class="sep" aria-hidden="true">|</span><span class="nowrap"><a href="https://pf.kakao.com/_tyuxmX/chat" target="_blank" rel="noopener noreferrer">카카오톡 채널 · 오래오래 안부전화</a></span><span class="sep" aria-hidden="true">|</span><span class="nowrap"><b>통신판매업 신고</b> 면제(간이과세자)</span>
+      <span class="nowrap"><b>대표번호</b> <a href="tel:15554388">1555-4388</a></span><span class="sep" aria-hidden="true">|</span><span class="nowrap"><b>고객센터</b> <a href="tel:15554388">1555-4388</a></span><span class="sep" aria-hidden="true">|</span><span class="nowrap"><a href="https://pf.kakao.com/_tyuxmX/chat" target="_blank" rel="noopener noreferrer">카카오톡 채널 · 오래오래 안부전화</a></span><span class="sep" aria-hidden="true">|</span><span class="nowrap"><b>통신판매업 신고</b> 면제(간이과세자)</span>
     </p>
     <nav class="foot-legal-links" aria-label="약관 및 정책">
       <button class="doc-link" type="button" data-legal="terms">이용약관</button>
