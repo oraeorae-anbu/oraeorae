@@ -1163,18 +1163,18 @@
   .sched-title{font-size:.82rem;font-weight:600;color:var(--ink-soft);margin-bottom:10px}
   .sched-box[data-plan="daily"] .sched-title{color:var(--terra-text)}
   .chips--tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .chips--tri .chip{flex-direction:column;gap:1px;padding:10px 8px;white-space:normal;line-height:1.3;text-align:center}
+  .chips--tri .chip{flex-direction:column;gap:2px;padding:10px 8px;border-radius:14px;white-space:normal;line-height:1.3;text-align:center}
   .chips--tri .pl{font-size:.86rem;font-weight:700}
   .chips--tri .pl-sub{font-size:.72rem;margin-top:2px;color:var(--muted)}
   .day-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
   .day-btn{padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:.86rem;font-weight:600;color:var(--ink-soft);text-align:center;cursor:pointer}
   .day-btn.is-on{background:var(--terra);border-color:var(--terra);color:#fff}
-  .chips--tri .chip:has(input:checked){background:var(--terra);border-color:var(--terra)}
-  .chips--tri .chip:has(input:checked) .pl{color:#fff}
-  .chips--tri .chip:has(input:checked) .pl-sub{color:rgba(255,255,255,.88)}
-  .sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked){background:var(--deep);border-color:var(--deep)}
-  .sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked) .pl,
-  .sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked) .pl-sub{color:#fff}
+  .chips--tri .chip.is-on,.chips--tri .chip:has(input:checked){background:var(--terra);border-color:var(--terra);color:#fff}
+  .chips--tri .chip.is-on .pl,.chips--tri .chip:has(input:checked) .pl{color:#fff}
+  .chips--tri .chip.is-on .pl-sub,.chips--tri .chip:has(input:checked) .pl-sub{color:rgba(255,255,255,.88)}
+  .sched-box[data-plan="daily"] .chips--tri .chip.is-on,.sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked){background:var(--deep);border-color:var(--deep);color:#fff}
+  .sched-box[data-plan="daily"] .chips--tri .chip.is-on .pl,.sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked) .pl,
+  .sched-box[data-plan="daily"] .chips--tri .chip.is-on .pl-sub,.sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked) .pl-sub{color:#fff}
   .sched-box[data-plan="daily"] .day-btn.is-on{background:var(--deep);border-color:var(--deep)}
   .sched-count{margin-top:8px;font-size:.76rem;color:var(--terra-text)}
   .sched-box[data-plan="daily"] .sched-count{color:var(--terra-text)}
@@ -2490,24 +2490,20 @@
     if (!valid) { sched.key = list[0].key; sched.days = []; }
     schedPresets.innerHTML = "";
     list.forEach(function (p) {
-      var label = document.createElement("label");
-      label.className = "chip" + (sched.key === p.key ? " is-on" : "");
-      var input = document.createElement("input");
-      input.type = "radio";
-      input.name = "sched";
-      input.value = p.key;
-      input.checked = sched.key === p.key;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip" + (sched.key === p.key ? " is-on" : "");
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", sched.key === p.key ? "true" : "false");
       var pl = document.createElement("span");
       pl.className = "pl";
       pl.textContent = p.label;
       var sub = document.createElement("span");
       sub.className = "pl-sub";
       sub.textContent = p.sub;
-      label.appendChild(input);
-      label.appendChild(pl);
-      label.appendChild(sub);
-      input.addEventListener("change", function () {
-        if (!input.checked) return;
+      btn.appendChild(pl);
+      btn.appendChild(sub);
+      btn.addEventListener("click", function () {
         sched.key = p.key;
         if (p.days.length) sched.days = [];
         saveSched();
@@ -2515,7 +2511,7 @@
         var err = document.getElementById("schedErr");
         if (err) err.hidden = true;
       });
-      schedPresets.appendChild(label);
+      schedPresets.appendChild(btn);
     });
     var custom = sched.key === "custom";
     dayPicker.hidden = !custom;
