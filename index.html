@@ -861,6 +861,9 @@
   }
   .price-unit{font-size:.86rem;color:var(--muted);letter-spacing:.02em}
   .plan--deep .price-unit{color:var(--on-deep-soft)}
+  .price-sub{margin:-8px 0 2px;font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.01em}
+  .plan--deep .price-sub{color:var(--sage);display:inline-flex;align-items:center;gap:6px}
+  .plan-feat-tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:rgba(214,225,213,.16);color:var(--sage);font-size:.7rem;font-weight:700;vertical-align:1px}
   .plan-features{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.92rem;color:var(--ink-soft)}
   .plan--deep .plan-features{color:var(--on-deep-soft)}
   .plan-features li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;line-height:1.55}
@@ -1153,6 +1156,22 @@
   .chips--plans .pl{font-size:.9rem;font-weight:600;color:var(--ink)}
   .chips--plans .pl-sub{font-size:.76rem;font-weight:500;color:var(--muted)}
   .chips--plans .chip:has(input:checked){background:var(--terra-soft);border-color:var(--terra)}
+
+  /* ── 통화 요일 선택 ── */
+  .sched-box{margin-top:12px;padding:14px;background:#FAF8F5;border:1px dashed var(--line-strong);border-radius:14px}
+  .sched-box[data-plan="daily"]{background:#F0F5F2;border-color:rgba(45,90,71,.22)}
+  .sched-title{font-size:.82rem;font-weight:600;color:var(--ink-soft);margin-bottom:10px}
+  .sched-box[data-plan="daily"] .sched-title{color:var(--sage)}
+  .chips--tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .chips--tri .chip{flex-direction:column;gap:1px;padding:10px 8px;white-space:normal;line-height:1.3;text-align:center}
+  .chips--tri .pl{font-size:.86rem;font-weight:700}
+  .chips--tri .pl-sub{font-size:.72rem;margin-top:2px;color:var(--muted)}
+  .day-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .day-btn{padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:.86rem;font-weight:600;color:var(--ink-soft);text-align:center;cursor:pointer}
+  .day-btn.is-on{background:var(--terra);border-color:var(--terra);color:#fff}
+  .sched-box[data-plan="daily"] .day-btn.is-on{background:var(--sage);border-color:var(--sage)}
+  .sched-count{margin-top:8px;font-size:.76rem;color:var(--terra-text)}
+  .sched-box[data-plan="daily"] .sched-count{color:var(--sage)}
 
   .start-steps{list-style:none;margin:14px 0 2px;padding:0;display:grid;gap:12px}
   .start-steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;align-items:start}
@@ -1621,7 +1640,7 @@
           <div class="step-num" aria-hidden="true">3</div>
           <div>
             <h3 class="step-title">통화 직후, 5블록 상세 케어 리포트</h3>
-            <p>통화가 끝나면 자녀분께 식사·약·수면·기분·해결 필요까지 다섯 항목으로 자세히 정리해 보내드립니다. 말로 흘리신 불편은 <em>[해결 필요]</em>로 따로 강조해 챙겨드리고, <em>두 번 연속</em> 전화를 받지 않으시거나 위험 신호가 들리면 곧바로 알려드려요.</p>
+            <p>통화가 끝나면 자녀분께 식사·약·수면·기분·해결 필요까지 다섯 항목으로 자세히 정리해 보내드립니다. 말로 흘리신 불편은 <em>[해결 필요]</em>로 따로 강조해 챙겨드리고, 전화를 받지 않으시면 데일리는 당일 한 번 더 걸어 보고, 그 재연락까지 연결되지 않거나 위험 신호가 들리면 곧바로 알려드려요.</p>
           </div>
         </article>
       </div>
@@ -1828,7 +1847,7 @@
               <path d="M10 3.2a4.6 4.6 0 0 0-4.6 4.6v3.1L4 13.3v.9h12v-.9l-1.4-2.4V7.8A4.6 4.6 0 0 0 10 3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
               <path d="M8.2 16.2a1.9 1.9 0 0 0 3.6 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <p><b>두 번 연속 전화를 받지 않으시면</b> 그 통화가 끝난 뒤 10분 안팎으로 자녀분께 따로 알려드립니다. 위험 신호가 들릴 때도 마찬가지예요.</p>
+            <p><b>전화를 받지 않으시면</b> 데일리는 당일 1~2시간 뒤 한 번 더 걸어 드리고, 라이트는 다음 통화까지 두 번 연속 받지 않으실 때 알려드려요. 재연락까지 연결되지 않거나 두 번 연속 받지 않으시면 그 통화가 끝난 뒤 10분 안팎으로 자녀분께 따로 알려드립니다. 위험 신호가 들릴 때도 마찬가지예요.</p>
           </div>
         </div>
       </div>
@@ -1878,7 +1897,7 @@
           <article class="diff-card diff-card--wide">
             <span class="diff-tag">케어 페이지</span>
             <h3 class="diff-name">한눈에 보는 케어 페이지</h3>
-            <p>매일 오는 리포트 아래 버튼 하나로 <b>보호자 전용 케어 페이지</b>가 열립니다. 최근 7일과 4주의 식사·약·수면·기분을 한 판에 놓고 흐름을 보고, 지난 통화 목소리를 다시 들으며, 어르신이 말씀하신 <b>챙겨드릴 물품</b>까지 한 화면에서 확인하세요. 월말에는 한 달 변화 요약이 함께 정리됩니다. 링크는 보호자님께만 갑니다.</p>
+            <p>매일 오는 리포트 아래 버튼 하나로 <b>보호자 전용 케어 페이지</b>가 열립니다. 최근 7일과 4주의 식사·약·수면·기분을 한 판에 놓고 흐름을 보고, 지난 통화 목소리를 다시 들으며, 어르신이 말씀하신 <b>챙겨드릴 물품</b>까지 한 화면에서 확인하세요. 월말에는 한 달 변화 요약이 함께 정리됩니다(데일리 전용). 링크는 보호자님께만 갑니다.</p>
             <div class="diff-mock">
               <p class="dk-meta">
                 <span class="dk-left"><b>어머님</b> 12월 케어 페이지</span>
@@ -1967,11 +1986,11 @@
             <span class="plan-tag">주 3회</span>
           </div>
           <p class="price"><span class="price-num">19,900</span><span class="price-unit">원 / 월</span></p>
+          <p class="price-sub">회당 약 1,530원 (월 13회 기준)</p>
           <ul class="plan-features">
-            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>주 3회 안부 통화</span></li>
-            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>회당 4분</span></li>
-            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>보호자 리포트</span></li>
-            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>가입비 0원</span></li>
+            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>주 3회 안부 통화 · 회당 4분</span></li>
+            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>통화 당일 리포트 · 주간 요약</span></li>
+            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>가입비 0원 · 7일 이내 100% 환불</span></li>
           </ul>
           <button class="btn btn-ghost" type="button" data-plan="light">라이트로 신청하기</button>
         </article>
@@ -1985,13 +2004,15 @@
             </div>
           </div>
           <p class="price"><span class="price-num">29,900</span><span class="price-unit">원 / 월</span></p>
+          <p class="price-sub">하루 996원 · 라이트보다 회당 35% ↓</p>
           <ul class="plan-features">
-            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>매일 1회 안부 통화</span></li>
-            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>회당 4분</span></li>
-            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>보호자 리포트</span></li>
-            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>가입비 0원</span></li>
+            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>매일 1회 안부 통화 · 회당 4분</span></li>
+            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>통화 당일 · 주간 요약 + <b>월말 한 달 리포트</b><span class="plan-feat-tag">전용</span></span></li>
+            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>부재중 당일 1회 자동 재발신</b> (1~2시간 뒤)<span class="plan-feat-tag">전용</span></span></li>
+            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>병원·약 일정</b> 등록 시 당일 먼저 챙겨 묻기<span class="plan-feat-tag">전용</span></span></li>
+            <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>가입비 0원 · 7일 이내 100% 환불</span></li>
           </ul>
-          <p class="plan-note-line">매일 같은 시간에 걸려오는 전화가 가장 자연스러운 안부가 됩니다.</p>
+          <p class="plan-note-line">하루 천 원 미만으로 매일 안부는 물론, 못 받으신 날 재연락과 병원 일정까지 챙깁니다.</p>
           <button class="btn btn-primary" type="button" data-plan="daily">데일리로 신청하기</button>
         </article>
       </div>
@@ -2095,6 +2116,23 @@
               </div>
               <p class="chip-hint">두 요금제 모두 가입비 0원, 첫 달부터 7일 안에 마음이 바뀌면 전액 환불해 드립니다.</p>
               <p class="err" id="planErr" hidden>희망 요금제를 골라 주세요.</p>
+
+              <div class="sched-box" id="schedBox" data-plan="light" hidden>
+                <p class="sched-title" id="schedTitle">통화 요일 선택 (주 3회)</p>
+                <div class="chips chips--tri" role="radiogroup" aria-label="통화 요일 빠른 선택" id="schedPresets"></div>
+                <div class="day-picker" id="dayPicker" role="group" aria-label="통화 요일 직접 선택" hidden>
+                  <button class="day-btn" type="button" data-day="1">월</button>
+                  <button class="day-btn" type="button" data-day="2">화</button>
+                  <button class="day-btn" type="button" data-day="3">수</button>
+                  <button class="day-btn" type="button" data-day="4">목</button>
+                  <button class="day-btn" type="button" data-day="5">금</button>
+                  <button class="day-btn" type="button" data-day="6">토</button>
+                  <button class="day-btn" type="button" data-day="7">일</button>
+                </div>
+                <p class="sched-count" id="schedCount" hidden></p>
+                <p class="chip-hint" id="schedHint"></p>
+                <p class="err" id="schedErr" hidden>통화 요일을 다시 확인해 주세요.</p>
+              </div>
             </div>
           </fieldset>
 
@@ -2249,7 +2287,8 @@
     time: "entry.661979733",
     timeEtc: "entry.2045192299",
     notes: "entry.1922044019",
-    consent: "entry.758073960"
+    consent: "entry.758073960",
+    days: ""
   };
   var TITLE_CHOICES = ["어머님", "아버님", "할머니", "할아버지"];
   var PLAN_LABEL = {
@@ -2289,6 +2328,7 @@
     plan: "orae.plan",
     time: "orae.time",
     timeEtc: "orae.timeEtc",
+    sched: "orae.sched",
     c1: "orae.consentPrivacy",
     c2: "orae.consentVoice",
     c3: "orae.consentEmergency"
@@ -2373,6 +2413,138 @@
   }
   wireRadio("plan", KEY.plan);
   wireRadio("time", KEY.time);
+
+  /* ── 통화 요일 선택 ── */
+  var DAY_NAMES = ["월", "화", "수", "목", "금", "토", "일"];
+  var SCHED_PRESETS = {
+    light: [
+      { key: "mwf", label: "월 · 수 · 금", sub: "기본 추천", days: [1, 3, 5] },
+      { key: "tts", label: "화 · 목 · 토", sub: "주말 전 안부", days: [2, 4, 6] },
+      { key: "custom", label: "직접 선택", sub: "원하는 3일 지정", days: [] }
+    ],
+    daily: [
+      { key: "all", label: "매일 (월~일)", sub: "매일 안심 케어", days: [1, 2, 3, 4, 5, 6, 7] },
+      { key: "weekday", label: "평일만 (월~금)", sub: "주말엔 가족 직접", days: [1, 2, 3, 4, 5] },
+      { key: "custom", label: "직접 선택", sub: "원하는 요일 지정", days: [] }
+    ]
+  };
+  var SCHED_MIN = { light: 3, daily: 4 };
+  var schedBox = $("#schedBox");
+  var schedTitle = $("#schedTitle");
+  var schedPresets = $("#schedPresets");
+  var dayPicker = $("#dayPicker");
+  var schedCount = $("#schedCount");
+  var schedHint = $("#schedHint");
+  var sched = { key: "", days: [] };
+
+  function schedPlan() { return checkedValue("plan") === "daily" ? "daily" : "light"; }
+  function schedPresetList() { return SCHED_PRESETS[schedPlan()]; }
+  function schedPreset(key) {
+    var list = schedPresetList();
+    for (var i = 0; i < list.length; i++) { if (list[i].key === key) return list[i]; }
+    return null;
+  }
+  function schedDays() {
+    var p = schedPreset(sched.key);
+    if (p && p.days.length) return p.days.slice();
+    return sched.days.slice().sort(function (a, b) { return a - b; });
+  }
+  function schedValue() {
+    var p = schedPreset(sched.key);
+    if (p && p.key === "all") return "매일";
+    if (p && p.key === "weekday") return "평일만";
+    return schedDays().map(function (d) { return DAY_NAMES[d - 1]; }).join(",");
+  }
+  function schedLabel() {
+    var p = schedPreset(sched.key);
+    if (p && p.key === "all") return "매일 (월~일)";
+    if (p && p.key === "weekday") return "평일만 (월~금)";
+    var days = schedDays();
+    return "주 " + days.length + "회 · " + days.map(function (d) { return DAY_NAMES[d - 1]; }).join("·");
+  }
+  function saveSched() { write(KEY.sched, JSON.stringify({ key: sched.key, days: sched.days })); }
+  function restoreSched() {
+    try {
+      var raw = read(KEY.sched);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.key) { sched.key = String(o.key); sched.days = Array.isArray(o.days) ? o.days : []; }
+      }
+    } catch (e) { /* 임시저장값이 깨졌으면 기본값 사용 */ }
+  }
+  function renderSched() {
+    if (!schedBox) return;
+    var plan = schedPlan();
+    schedBox.hidden = false;
+    schedBox.setAttribute("data-plan", plan);
+    schedTitle.textContent = plan === "daily" ? "통화 주기 선택 (매일 / 주 4회 이상)" : "통화 요일 선택 (주 3회)";
+    var list = schedPresetList();
+    var valid = false;
+    for (var i = 0; i < list.length; i++) { if (list[i].key === sched.key) valid = true; }
+    if (!valid) { sched.key = list[0].key; sched.days = []; }
+    schedPresets.innerHTML = "";
+    list.forEach(function (p) {
+      var label = document.createElement("label");
+      label.className = "chip" + (sched.key === p.key ? " is-on" : "");
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = "sched";
+      input.value = p.key;
+      input.checked = sched.key === p.key;
+      var pl = document.createElement("span");
+      pl.className = "pl";
+      pl.textContent = p.label;
+      var sub = document.createElement("span");
+      sub.className = "pl-sub";
+      sub.textContent = p.sub;
+      label.appendChild(input);
+      label.appendChild(pl);
+      label.appendChild(sub);
+      input.addEventListener("change", function () {
+        if (!input.checked) return;
+        sched.key = p.key;
+        if (p.days.length) sched.days = [];
+        saveSched();
+        renderSched();
+        var err = document.getElementById("schedErr");
+        if (err) err.hidden = true;
+      });
+      schedPresets.appendChild(label);
+    });
+    var custom = sched.key === "custom";
+    dayPicker.hidden = !custom;
+    $$(".day-btn", dayPicker).forEach(function (btn) {
+      btn.classList.toggle("is-on", sched.days.indexOf(Number(btn.getAttribute("data-day"))) >= 0);
+    });
+    schedCount.hidden = !custom;
+    schedCount.textContent = "선택 " + schedDays().length + "일 · " + (plan === "daily" ? "주 4회 이상" : "3일") + " 골라 주세요";
+    schedHint.textContent = plan === "daily"
+      ? "주 4회 이상 원하시는 요일을 눌러 주세요. (예: 월~목 주 4회)"
+      : "원하시는 요일 3개를 눌러 주세요. (예: 월·목·일)";
+  }
+  $$(".day-btn", dayPicker).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (sched.key !== "custom") return;
+      var d = Number(btn.getAttribute("data-day"));
+      var i = sched.days.indexOf(d);
+      if (i >= 0) {
+        sched.days.splice(i, 1);
+      } else {
+        if (schedPlan() === "light" && sched.days.length >= 3) sched.days.shift();
+        sched.days.push(d);
+      }
+      sched.days.sort(function (a, b) { return a - b; });
+      saveSched();
+      renderSched();
+      var err = document.getElementById("schedErr");
+      if (err) err.hidden = true;
+    });
+  });
+  $$('input[name="plan"]').forEach(function (r) {
+    r.addEventListener("change", function () { if (r.checked) renderSched(); });
+  });
+  restoreSched();
+  renderSched();
 
   /* ── 시간대(기타 직접 입력) ── */
   var timeEtc = $("#timeEtc");
@@ -2470,6 +2642,7 @@
       ["통화 시간", (TIME_LABEL[data.time] || "직접 입력") + (data.timeEtc ? " · " + data.timeEtc : "")]
     ];
     if (data.relation) rows.splice(2, 0, ["관계", data.relation]);
+    if (data.schedLabelText) rows.splice(rows.length - 1, 0, ["통화 요일", data.schedLabelText]);
     doneRows.innerHTML = "";
     rows.forEach(function (row) {
       var li = document.createElement("li");
@@ -2583,6 +2756,7 @@
         radio.checked = true;
         write(KEY.plan, value);
         syncChips("plan");
+        renderSched();
       }
       showForm();
       var apply = document.getElementById("apply");
@@ -2642,6 +2816,16 @@
       first = first || document.querySelector('input[name="time"]');
     }
 
+    var pickedDays = schedDays().length;
+    var needDays = SCHED_MIN[schedPlan()] || 3;
+    var schedOkNow = schedPlan() === "light" ? pickedDays === 3 : pickedDays >= needDays;
+    if (!schedOkNow) {
+      var schedErr = document.getElementById("schedErr");
+      if (schedErr) schedErr.hidden = false;
+      ok = false;
+      first = first || document.querySelector('input[name="sched"]') || $("#schedBox");
+    }
+
     var timeEtcInput = $("#timeEtc");
     if (timePick === "etc" && timeEtcInput && !timeEtcInput.value.trim()) {
       showErr("timeEtc", "timeEtcErr");
@@ -2680,6 +2864,8 @@
       plan: checkedValue("plan"),
       time: timePick,
       timeEtc: timeEtcValue,
+      daysValue: schedValue(),
+      schedLabelText: schedLabel(),
       notes: notes
     };
   }
@@ -2696,6 +2882,7 @@
     fd.append(ENTRY.plan, PLAN_LABEL[d.plan] || PLAN_LABEL.light);
     fd.append(ENTRY.time, TIME_LABEL[d.time] || TIME_LABEL.etc);
     if (d.timeEtc) fd.append(ENTRY.timeEtc, d.timeEtc);
+    if (ENTRY.days && d.daysValue) fd.append(ENTRY.days, d.daysValue);
     if (d.notes) fd.append(ENTRY.notes, d.notes);
     CONSENT_LABELS.forEach(function (label) { fd.append(ENTRY.consent, label); });
     return fd;
@@ -2714,6 +2901,7 @@
       [ENTRY.time, TIME_LABEL[d.time] || TIME_LABEL.etc]
     ]);
     if (d.timeEtc) pairs.push([ENTRY.timeEtc, d.timeEtc]);
+    if (ENTRY.days && d.daysValue) pairs.push([ENTRY.days, d.daysValue]);
     if (d.notes) pairs.push([ENTRY.notes, d.notes]);
     CONSENT_LABELS.forEach(function (label) { pairs.push([ENTRY.consent, label]); });
     var query = pairs.map(function (p) {
@@ -3426,7 +3614,7 @@
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div class="orae-faq__a" id="oraeFaq2">
-            <p>두 번 연속 전화를 받지 않으시면(데일리 기준 이틀째), 그 통화가 끝난 뒤 10분 안팎으로 보호자님께 따로 알려드립니다.</p>
+            <p>데일리는 전화를 받지 않으시면 당일 1~2시간 뒤 한 번 더 걸어 드리고, 그 재연락까지 연결되지 않으면 바로 알려드립니다. 라이트는 다음 통화까지 두 번 연속 받지 않으실 때 알려드려요. 알림은 그 통화가 끝난 뒤 10분 안팎으로 보호자님께 따로 갑니다.</p>
           </div>
         </div>
         <div class="orae-faq" data-orae-faq>
@@ -3435,7 +3623,7 @@
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div class="orae-faq__a" id="oraeFaq3">
-            <p>라이트(주 3회 <b class="nowrap">19,900원</b>) · 데일리(매일 <b class="nowrap">29,900원</b>), 가입비 0원, 7일 이내 100% 환불.</p>
+            <p>라이트(주 3회 <b class="nowrap">19,900원</b>) · 데일리(매일 <b class="nowrap">29,900원</b>), 가입비 0원, 7일 이내 100% 환불. 라이트는 월·수·금, 화·목·토 중 고르시거나 원하는 3일을, 데일리는 매일·평일만·원하는 요일(주 4회 이상)로 정하실 수 있습니다.</p>
           </div>
         </div>
         <div class="orae-faq" data-orae-faq>
