@@ -789,9 +789,11 @@
   .letter p.letter-open{font-family:Hahmlet,"Nanum Myeongjo",AppleMyungjo,serif;font-size:clamp(1.1rem,2.9vw,1.22rem);line-height:1.82;letter-spacing:-.01em;color:var(--ink);margin-top:0}
   .story-people{margin-top:clamp(22px,4vw,30px);padding-top:clamp(18px,3.6vw,26px);border-top:1px dashed var(--line)}
   .story-people-label{font-size:.75rem;font-weight:600;letter-spacing:.12em;color:var(--terra-text)}
-  .story-chips{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:8px}
-  .story-chip{display:flex;align-items:flex-start;gap:9px;background:var(--sage-soft);border-radius:14px;padding:11px 14px;font-size:.9rem;line-height:1.55;color:var(--ink-soft);min-width:0}
-  .story-chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--terra);flex:none;margin-top:.58em}
+  .story-chips{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .story-chip{display:flex;flex-direction:column;gap:5px;background:var(--sage-soft);border:1px solid rgba(45,90,71,.08);border-radius:15px;padding:14px 16px;min-width:0}
+  .story-chip-head{display:flex;align-items:center;gap:8px;font-size:.94rem;font-weight:700;line-height:1.4;color:var(--ink)}
+  .story-chip-head::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--terra);flex:none}
+  .story-chip-desc{margin:0;padding-left:14px;font-size:.845rem;line-height:1.62;color:var(--ink-soft);word-break:keep-all}
   .story-close{margin-top:clamp(22px,4vw,30px);padding-top:clamp(18px,3.6vw,26px);border-top:1px dashed var(--line)}
   .story-close p{font-family:Hahmlet,"Nanum Myeongjo",AppleMyungjo,serif;font-size:clamp(1rem,2.7vw,1.14rem);line-height:1.86;letter-spacing:-.01em;color:var(--ink);margin-top:.55em}
   .story-close p:first-child{margin-top:0}
@@ -1920,10 +1922,22 @@
           <div class="story-people">
             <p class="story-people-label">이런 분들을 위해 만들었습니다</p>
             <ul class="story-chips">
-              <li class="story-chip">할머니·할아버지 손에 자란 손주</li>
-              <li class="story-chip">부모님과 떨어져 지내는 자녀</li>
-              <li class="story-chip">해외에 있어 소식이 뜸한 자녀</li>
-              <li class="story-chip">독립해 저마다의 하루를 사는 자녀</li>
+              <li class="story-chip">
+                <span class="story-chip-head">할머니·할아버지 손에 자란 손주</span>
+                <span class="story-chip-desc">혼자 계신 걸 알면서도 바쁘다는 핑계로 전화 한 통 미루다 밤에야 미안함이 밀려오는 분</span>
+              </li>
+              <li class="story-chip">
+                <span class="story-chip-head">타지·지방에 떨어져 지내는 자녀</span>
+                <span class="story-chip-desc">“밥 먹었어, 아무 일 없어”라며 서둘러 끊으시는 부모님의 진짜 컨디션과 복약이 늘 궁금한 분</span>
+              </li>
+              <li class="story-chip">
+                <span class="story-chip-head">해외에 있어 시차·거리가 먼 가족</span>
+                <span class="story-chip-desc">시차 때문에 전화 시간 맞추기조차 빠듯해, 먼 타지에서 오늘도 무탈하신지 매일 마음 졸이는 분</span>
+              </li>
+              <li class="story-chip">
+                <span class="story-chip-head">직장·육아로 하루가 바쁜 자녀</span>
+                <span class="story-chip-desc">출퇴근과 육아에 치여 며칠째 안부를 못 여쭌 날, 비 소식이나 뉴스 한 줄에도 가슴이 철렁하는 분</span>
+              </li>
             </ul>
           </div>
 
