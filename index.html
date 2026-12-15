@@ -1169,6 +1169,12 @@
   .day-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
   .day-btn{padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:.86rem;font-weight:600;color:var(--ink-soft);text-align:center;cursor:pointer}
   .day-btn.is-on{background:var(--terra);border-color:var(--terra);color:#fff}
+  .chips--tri .chip:has(input:checked){background:var(--terra);border-color:var(--terra)}
+  .chips--tri .chip:has(input:checked) .pl{color:#fff}
+  .chips--tri .chip:has(input:checked) .pl-sub{color:rgba(255,255,255,.88)}
+  .sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked){background:var(--sage);border-color:var(--sage)}
+  .sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked) .pl,
+  .sched-box[data-plan="daily"] .chips--tri .chip:has(input:checked) .pl-sub{color:#fff}
   .sched-box[data-plan="daily"] .day-btn.is-on{background:var(--sage);border-color:var(--sage)}
   .sched-count{margin-top:8px;font-size:.76rem;color:var(--terra-text)}
   .sched-box[data-plan="daily"] .sched-count{color:var(--sage)}
