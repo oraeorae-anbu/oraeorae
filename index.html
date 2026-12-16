@@ -1030,7 +1030,6 @@
   }
   .consent b{color:var(--ink);font-weight:600}
   .consent .req{white-space:nowrap}
-  .consent .req::before{content:"\00a0"}   /* '필수' 배지가 혼자 다음 줄로 떨어지지 않게 */
   .consents.is-error .consent{border-color:var(--terra)}
   .consents.is-error .consent:has(input:checked){border-color:var(--line)}
 
@@ -2295,15 +2294,15 @@
             <div class="consents" id="consents">
               <label class="consent">
                 <input type="checkbox" id="chk1" data-key="orae.consentPrivacy">
-                <span><b>개인정보·민감정보(건강) 수집</b>에 동의하며, 부모님 본인에게도 동의를 받았습니다.<span class="req">필수</span></span>
+                <span><b>개인정보·민감정보(건강) 수집</b>에 동의하며, 부모님 본인에게도 <span class="nowrap">동의를 받았습니다.<span class="req">필수</span></span></span>
               </label>
               <label class="consent">
                 <input type="checkbox" id="chk2" data-key="orae.consentVoice">
-                <span><b>통화 녹음과 AI 음성</b>으로 진행된다는 점을 부모님께 안내하고 동의를 받았습니다.<span class="req">필수</span></span>
+                <span><b>통화 녹음과 AI 음성</b>으로 진행된다는 점을 부모님께 안내하고 <span class="nowrap">동의를 받았습니다.<span class="req">필수</span></span></span>
               </label>
               <label class="consent">
                 <input type="checkbox" id="chk3" data-key="orae.consentEmergency">
-                <span>이 서비스는 안부를 확인하는 서비스로, <b>119 응급 신고나 의료 진단을 대신하지 않습니다.</b><span class="req">필수</span></span>
+                <span>이 서비스는 안부를 확인하는 서비스로, <b>119 응급 신고나 의료 진단을 대신하지 않습니다.</b><span class="nowrap"><span class="req">필수</span></span></span>
               </label>
             </div>
             <p class="consent-doc-links">
