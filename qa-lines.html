@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA · 줄바꿈 점검 (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#e9e4dc}
+  #f{border:0;width:390px;height:844px;display:block;background:#fff}
+</style>
+</head>
+<body>
+<iframe id="f" src="./index.html"></iframe>
+<script>
+  // 같은 출처 하네스: iframe(390px) 안 문서를 읽어 줄바꿈 이상(orphan)을 찾는다.
+  window.__qa = {
+    doc(){ return document.getElementById('f').contentDocument; },
+    scrollTo(y){ const w = this.doc().defaultView; w.scrollTo(0, y); return w.scrollY; },
+    height(){ return this.doc().documentElement.scrollHeight; },
+    width(){ const d=this.doc(); return d.documentElement.clientWidth; },
+    lines(){
+      const d = this.doc();
+      d.querySelectorAll('img').forEach(i=>{ i.loading='eager'; });
+      const out = [];
+      const blocks = d.querySelectorAll('h1,h2,h3,h4,p,li,b,em,span,div,a,button,figcaption,legend,label');
+      for (const el of blocks){
+        if (el.children.length && !Array.from(el.childNodes).some(n=>n.nodeType===3 && n.textContent.trim())) continue;
+        const cs = d.defaultView.getComputedStyle(el);
+        if (cs.display === 'inline' && el.tagName !== 'SPAN' && el.tagName !== 'B' && el.tagName !== 'EM') continue;
+        const rects = [];
+        const walker = d.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let tn; let text='';
+        while ((tn = walker.nextNode())){
+          text += tn.textContent;
+          const r = d.createRange(); r.selectNodeContents(tn);
+          for (const rc of r.getClientRects()) if (rc.width>0.5) rects.push(rc);
+        }
+        text = text.replace(/\s+/g,' ').trim();
+        if (!text) continue;
+        // 줄 묶기
+        const lines = [];
+        for (const rc of rects.sort((a,b)=> a.top-b.top || a.left-b.left)){
+          const l = lines.find(x=> Math.abs(x.top-rc.top)<6);
+          if (l){ l.right = Math.max(l.right, rc.right); l.left = Math.min(l.left, rc.left); }
+          else lines.push({top:rc.top, left:rc.left, right:rc.right});
+        }
+        if (lines.length < 2) continue;
+        const box = el.getBoundingClientRect();
+        const last = lines[lines.length-1];
+        const lastW = last.right - last.left;
+        const isOrphan = lastW < 72 && lines.length > 1;
+        if (isOrphan) out.push({tag: el.tagName, cls: el.className && el.className.baseVal===undefined ? el.className : '', text: text.slice(0,90), lines: lines.length, lastW: Math.round(lastW)});
+      }
+      return out;
+    },
+    numbers(){
+      const d = this.doc();
+      const bad = [];
+      for (const el of d.querySelectorAll('body *')){
+        if (!Array.from(el.childNodes).some(n=>n.nodeType===3 && /070|19,900|29,900/.test(n.textContent))) continue;
+        const r = d.createRange(); r.selectNodeContents(el);
+        const rects = [...r.getClientRects()].filter(x=>x.width>0.5);
+        const tops = [...new Set(rects.map(x=>Math.round(x.top/6)*6))];
+        if (tops.length > 1) bad.push({tag: el.tagName, cls: String(el.className), text: el.textContent.replace(/\s+/g,' ').trim().slice(0,80)});
+      }
+      return bad;
+    }
+  };
+</script>
+</body>
+</html>
