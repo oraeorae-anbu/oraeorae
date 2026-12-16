@@ -1029,6 +1029,8 @@
     cursor:pointer;
   }
   .consent b{color:var(--ink);font-weight:600}
+  .consent .req{white-space:nowrap}
+  .consent .req::before{content:"\00a0"}   /* '필수' 배지가 혼자 다음 줄로 떨어지지 않게 */
   .consents.is-error .consent{border-color:var(--terra)}
   .consents.is-error .consent:has(input:checked){border-color:var(--line)}
 
