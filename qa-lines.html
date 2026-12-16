@@ -6,64 +6,117 @@
 <title>QA · 줄바꿈 점검 (임시)</title>
 <style>
   html,body{margin:0;padding:0;background:#e9e4dc}
-  #f{border:0;width:390px;height:844px;display:block;background:#fff}
+  #f{border:0;width:390px;height:845px;display:block;background:#fff}
 </style>
 </head>
 <body>
 <iframe id="f" src="./index.html"></iframe>
 <script>
-  // 같은 출처 하네스: iframe(390px) 안 문서를 읽어 줄바꿈 이상(orphan)을 찾는다.
+  const F = document.getElementById('f');
+  F.addEventListener('load', () => {
+    const d = F.contentDocument;
+    d.documentElement.style.scrollbarWidth = 'none';   // 실제 모바일과 같은 390px 레이아웃
+    d.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
+  });
+
+  const KEY = /070-5276-7613|19,900|29,900|1,530|996/;
+
+  function lineChars(el, d){
+    // 텍스트 노드를 글자 단위로 재서 (줄 top → 글자수/폭) 지도 생성
+    const map = new Map();
+    const walker = d.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let tn;
+    while ((tn = walker.nextNode())){
+      const t = tn.textContent;
+      if (!t.trim()) continue;
+      const r = d.createRange();
+      for (let i = 0; i < t.length; i++){
+        const ch = t[i];
+        r.setStart(tn, i); r.setEnd(tn, i+1);
+        const rc = r.getClientRects()[0];
+        if (!rc || rc.width < 0.4) continue;
+        const key = Math.round(rc.top / 4) * 4;
+        const cur = map.get(key) || {n:0, left:1e9, right:-1e9, first:'', last:''};
+        cur.n++;
+        cur.left = Math.min(cur.left, rc.left);
+        cur.right = Math.max(cur.right, rc.right);
+        if (!cur.first) cur.first = ch;
+        if (ch.trim()) cur.last = ch;
+        map.set(key, cur);
+      }
+    }
+    return [...map.entries()].sort((a,b)=>a[0]-b[0]).map(([top,v])=>({top, ...v, w: v.right-v.left}));
+  }
+
+  function path(el, d){
+    const parts = [];
+    let e = el;
+    while (e && e !== d.body && e.tagName !== 'HTML'){
+      let p = e.tagName.toLowerCase();
+      if (e.id) { p += '#' + e.id; parts.unshift(p); break; }
+      if (e.className && typeof e.className === 'string' && e.className.trim()){
+        p += '.' + e.className.trim().split(/\s+/).join('.');
+      }
+      const par = e.parentElement;
+      if (par){
+        const sibs = [...par.children].filter(x=>x.tagName===e.tagName);
+        if (sibs.length > 1) p += ':nth-of-type(' + (sibs.indexOf(e)+1) + ')';
+      }
+      parts.unshift(p);
+      e = e.parentElement;
+    }
+    return parts.join(' > ');
+  }
+
   window.__qa = {
-    doc(){ return document.getElementById('f').contentDocument; },
-    scrollTo(y){ const w = this.doc().defaultView; w.scrollTo(0, y); return w.scrollY; },
-    height(){ return this.doc().documentElement.scrollHeight; },
-    width(){ const d=this.doc(); return d.documentElement.clientWidth; },
-    lines(){
+    doc(){ return F.contentDocument; },
+    scrollTo(y){ const w = F.contentWindow; w.scrollTo(0, y); return w.scrollY; },
+    height(){ const d = this.doc(); return d.documentElement.scrollHeight; },
+    width(){ const d = this.doc(); return d.documentElement.clientWidth; },
+    scan(){
       const d = this.doc();
-      d.querySelectorAll('img').forEach(i=>{ i.loading='eager'; });
-      const out = [];
-      const blocks = d.querySelectorAll('h1,h2,h3,h4,p,li,b,em,span,div,a,button,figcaption,legend,label');
+      const orphans = [], splits = [];
+      const blocks = d.querySelectorAll('h1,h2,h3,h4,p,li,figcaption,legend,label,.pl,.pl-sub,.chip,.btn,.cp-n,.badge,a');
       for (const el of blocks){
-        if (el.children.length && !Array.from(el.childNodes).some(n=>n.nodeType===3 && n.textContent.trim())) continue;
         const cs = d.defaultView.getComputedStyle(el);
-        if (cs.display === 'inline' && el.tagName !== 'SPAN' && el.tagName !== 'B' && el.tagName !== 'EM') continue;
-        const rects = [];
-        const walker = d.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        let tn; let text='';
-        while ((tn = walker.nextNode())){
-          text += tn.textContent;
-          const r = d.createRange(); r.selectNodeContents(tn);
-          for (const rc of r.getClientRects()) if (rc.width>0.5) rects.push(rc);
+        if (cs.display === 'inline') continue;
+        const lines = lineChars(el, d);
+        if (!lines.length) continue;
+        const text = el.textContent.replace(/\s+/g,' ').trim();
+        if (lines.length > 1){
+          const last = lines[lines.length-1];
+          // 마지막 줄에 실린 글자 수(공백 제외)가 1~3자면 orphan으로 본다
+          if (last.n <= 3 && text.length > 12 && last.w < 90){
+            orphans.push({sel: path(el, d), tag: el.tagName, lines: lines.length, lastChars: last.n, lastW: Math.round(last.w), lastEnd: last.last, text: text.slice(0,70)});
+          }
+          // 줄 끝이 구분자(·, —, ,, /)로 끝나거나 다음 줄이 구분자로 시작하면 어색
+          for (let i=0;i<lines.length-1;i++){
+            if (/[·—,\/]$/.test(lines[i].last) || /^[·—,\.]/.test(lines[i+1].first)){
+              splits.push({sel: path(el, d), kind: 'sep', at: i+1, text: text.slice(0,70)});
+              break;
+            }
+          }
         }
-        text = text.replace(/\s+/g,' ').trim();
-        if (!text) continue;
-        // 줄 묶기
-        const lines = [];
-        for (const rc of rects.sort((a,b)=> a.top-b.top || a.left-b.left)){
-          const l = lines.find(x=> Math.abs(x.top-rc.top)<6);
-          if (l){ l.right = Math.max(l.right, rc.right); l.left = Math.min(l.left, rc.left); }
-          else lines.push({top:rc.top, left:rc.left, right:rc.right});
+      }
+      // 숫자(전화번호·금액)가 줄에서 쪼개졌는지
+      const numSplits = [];
+      const walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
+      let tn;
+      while ((tn = walker.nextNode())){
+        const t = tn.textContent;
+        const m = t.match(KEY);
+        if (!m) continue;
+        const start = m.index, len = m[0].length;
+        const tops = new Set();
+        const r = d.createRange();
+        for (let i=start;i<start+len;i++){
+          r.setStart(tn,i); r.setEnd(tn,i+1);
+          const rc = r.getClientRects()[0];
+          if (rc && rc.width>0.4) tops.add(Math.round(rc.top/4)*4);
         }
-        if (lines.length < 2) continue;
-        const box = el.getBoundingClientRect();
-        const last = lines[lines.length-1];
-        const lastW = last.right - last.left;
-        const isOrphan = lastW < 72 && lines.length > 1;
-        if (isOrphan) out.push({tag: el.tagName, cls: el.className && el.className.baseVal===undefined ? el.className : '', text: text.slice(0,90), lines: lines.length, lastW: Math.round(lastW)});
+        if (tops.size > 1) numSplits.push({token: m[0], around: t.replace(/\s+/g,' ').trim().slice(0,80), sel: path(tn.parentElement, d)});
       }
-      return out;
-    },
-    numbers(){
-      const d = this.doc();
-      const bad = [];
-      for (const el of d.querySelectorAll('body *')){
-        if (!Array.from(el.childNodes).some(n=>n.nodeType===3 && /070|19,900|29,900/.test(n.textContent))) continue;
-        const r = d.createRange(); r.selectNodeContents(el);
-        const rects = [...r.getClientRects()].filter(x=>x.width>0.5);
-        const tops = [...new Set(rects.map(x=>Math.round(x.top/6)*6))];
-        if (tops.length > 1) bad.push({tag: el.tagName, cls: String(el.className), text: el.textContent.replace(/\s+/g,' ').trim().slice(0,80)});
-      }
-      return bad;
+      return {w: this.width(), h: this.height(), orphans, seps: splits, numSplits};
     }
   };
 </script>
