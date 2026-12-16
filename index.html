@@ -161,6 +161,9 @@
   img{max-width:100%}
   ::selection{background:var(--terra-soft);color:var(--ink)}
   .nowrap{white-space:nowrap}
+  /* 줄바꿈 다듬기: 제목은 균형 있게, 본문은 마지막 줄에 한두 글자만 남지 않게 */
+  h1,h2,h3,h4,figcaption,.bubble-title,.pl,.pl-sub,.btn,.kind,.eyebrow{text-wrap:balance}
+  p,li,label,td,th{text-wrap:pretty}
   .mbr{display:none}
   @media (max-width:599px){ .mbr{display:inline} }
 
