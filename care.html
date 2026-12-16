@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
 <title>오래오래 보호자 케어 | 한눈에 보는 케어 페이지</title>
-<meta name="description" content="오래오래 보호자 전용 케어 페이지. 매일 리포트를 한눈에 보고, 최근 7일·4주 컨디션과 수면 흐름, 통화 다시 듣기, 어르신께 챙겨드릴 물품까지 한 화면에서 확인하세요.">
+<meta name="description" content="오래오래 보호자 전용 케어 페이지. 매일 리포트를 한눈에 보고, 최근 7일·4주 컨디션과 수면 흐름, 통화 다시 듣기, 부모님께 챙겨드릴 물품까지 한 화면에서 확인하세요.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
@@ -1563,7 +1563,7 @@
     } else if (kind === "empty"){
       html = ART
         + "<h1>아직 담긴 안부 통화가<br>없어요</h1>"
-        + "<p>어르신께서 첫 안부 통화를 받으시면<br>이 화면에 통화 리포트가 쌓입니다.</p>"
+        + "<p>부모님께서 첫 안부 통화를 받으시면<br>이 화면에 통화 리포트가 쌓입니다.</p>"
         + '<div class="state-k"><b>첫 통화를 기다리고 있어요.</b><br>통화가 끝나면 리포트를 확인하실 수 있습니다.</div>'
         + '<p class="state-foot">오래오래는 의료 진단을 대체하지 않는 일상 안부 케어입니다.</p>';
     } else {
@@ -2240,7 +2240,7 @@
     var remote = S.notes && S.notes.length ? S.notes : null;
     if (!DEMO && S.notesEnabled === false && !remote){ card.hidden = true; return; }
     card.hidden = false;
-    var hon = (S.elderName.match(/(\S*님)\s*$/) || [])[1] || "어르신";
+    var hon = (S.elderName.match(/(\S*님)\s*$/) || [])[1] || "부모님";
     $("#noteQ").textContent = hon + "께 전할 말을 남겨 두면, 다음 안부 통화 때 AI가 그대로 전해드려요.";
     $("#noteFine").textContent = DEMO
       ? "예시 화면이라 실제로 전달되지는 않아요. 남긴 내용은 이 화면에만 저장됩니다."
