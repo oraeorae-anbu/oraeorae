@@ -161,6 +161,8 @@
   img{max-width:100%}
   ::selection{background:var(--terra-soft);color:var(--ink)}
   .nowrap{white-space:nowrap}
+  .mbr{display:none}
+  @media (max-width:599px){ .mbr{display:inline} }
 
   .wrap{
     width:100%;
@@ -1736,7 +1738,7 @@
 
         <div class="caller-copy">
           <p class="eyebrow">부모님 폰에 표시되는 화면</p>
-          <h2>전화가 올 때,<br>부모님 폰에는 <span class="nowrap"><em>070-5276-7613</em>.</span></h2>
+          <h2>전화가 올 때,<br>부모님 폰에는 <br class="mbr"><span class="nowrap"><em>070-5276-7613</em>.</span></h2>
           <p class="caller-lede">안부전화는 <b>070-5276-7613</b> 번호로 걸려갑니다. 부모님 폰에 이 번호를 <b>‘오래오래 안부전화’</b>로 미리 저장해 주세요. 저장해 두시면 모르는 번호로 보이지 않아 안심하고 받으실 수 있어요.</p>
 
           <ul class="caller-points">
