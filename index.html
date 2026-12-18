@@ -3482,8 +3482,12 @@
       window.PortOne.requestIssueBillingKey(payload).then(function (res) {
         restore();
         if (res && res.code) {
+          if (res.code === "CANCEL") {
+            showResult("info", "카드 등록을 취소하셨습니다.", "다시 하시려면 위의 정기결제 신청하기 버튼을 눌러 주세요.");
+            return;
+          }
           var msg = res.message || "결제창을 닫으셨거나 카드 등록이 취소되었습니다.";
-          if (res.pgMessage && res.pgMessage !== msg) msg += " (" + res.pgMessage + ")";
+          if (res.pgMessage && msg.indexOf(res.pgMessage) === -1) msg += " (" + res.pgMessage + ")";
           showResult("err", "카드 등록이 완료되지 않았습니다.", msg + " 다시 시도해 주세요.");
           return;
         }
@@ -3516,6 +3520,8 @@
 
     if (billingKey && !code) {
       showResult("ok", "테스트모드 카드 등록이 정상적으로 끝났습니다.", "실제 결제(청구)는 이루어지지 않았어요. 정식 카드 정기결제는 심사가 끝난 뒤 열립니다. 지금 실제로 가입하시려면 위의 계좌이체 신청을 이용해 주세요.");
+    } else if (code === "CANCEL") {
+      showResult("info", "카드 등록을 취소하셨습니다.", "다시 하시려면 정기결제 신청하기 버튼을 눌러 주세요.");
     } else {
       showResult("err", "카드 등록이 완료되지 않았습니다.", message || "다시 시도해 주세요.");
     }
