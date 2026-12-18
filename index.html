@@ -1604,6 +1604,121 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
+
+  /* ── 신용카드 정기결제 (심사 중 테스트모드) ── */
+  .plan-pay-link{
+    display:block;
+    text-align:center;
+    font-size:.8rem;
+    font-weight:600;
+    line-height:1.5;
+    color:var(--terra-text);
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:3px;
+  }
+  .plan--deep .plan-pay-link{color:var(--on-deep-soft)}
+  .plan-pay-link:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+
+  .cardpay .lede a{color:var(--terra-text);font-weight:700;text-underline-offset:2px}
+  .pay-card{
+    margin-top:clamp(22px,4.4vw,34px);
+    max-width:720px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:clamp(18px,4.4vw,34px);
+    box-shadow:var(--shadow);
+    min-width:0;
+  }
+  .pay-testbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px 10px;
+    margin-bottom:18px;
+    padding:11px 13px;
+    border:1px solid var(--terra);
+    border-radius:14px;
+    background:var(--terra-soft);
+    font-size:.84rem;
+    line-height:1.55;
+    color:var(--ink);
+  }
+  .pay-testbar-tag{
+    flex:none;
+    padding:2px 9px;
+    border-radius:999px;
+    background:var(--terra);
+    color:var(--badge-fg,#FFF6ED);
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.04em;
+  }
+  .pay-testbar p{margin:0;flex:1 1 14em;min-width:0;color:var(--ink-soft)}
+  .pay-title{font-family:Hahmlet,serif;font-size:1.2rem;font-weight:600;line-height:1.4;margin:0 0 18px}
+  .pay-fields{grid-template-columns:minmax(0,1fr);gap:14px}
+  .pay-field-wide{grid-column:1/-1}
+  .pay-card input[type="email"]{
+    display:block;
+    width:100%;
+    font:inherit;
+    font-size:1rem;
+    color:var(--ink);
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:13px 14px;
+    line-height:1.5;
+    transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .pay-card input[type="email"]:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px var(--focus)}
+  .pay-card input[type="email"].is-invalid{border-color:var(--terra) !important;background:var(--terra-soft) !important}
+  .pay-summary{
+    margin:0 0 24px;
+    padding:14px 16px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:var(--paper-2);
+  }
+  .pay-rows{margin:0;display:grid;gap:8px}
+  .pay-rows > div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:.9rem;line-height:1.55}
+  .pay-rows dt{flex:none;min-width:5.2em;color:var(--muted)}
+  .pay-rows dd{margin:0;min-width:0;text-align:right;color:var(--ink);font-weight:500}
+  .pay-rows .pay-total{padding-top:9px;border-top:1px dashed var(--line-strong)}
+  .pay-rows .pay-total dt{color:var(--ink);font-weight:600}
+  .pay-rows .pay-total dd{font-family:Hahmlet,serif;font-size:1.3rem;font-weight:600;color:var(--terra-text)}
+  .pay-note{
+    margin:0 0 16px;
+    padding:13px 15px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:var(--paper-2);
+    font-size:.85rem;
+    line-height:1.65;
+    color:var(--ink-soft);
+  }
+  .pay-note b{display:block;margin-bottom:2px;color:var(--ink);font-weight:600}
+  .pay-agree{margin:0 0 18px;font-size:.8rem;line-height:1.6;color:var(--muted)}
+  .pay-agree .doc-link{font-size:.8rem}
+  .pay-result{
+    margin-top:16px;
+    padding:14px 16px;
+    border:1px solid var(--line-strong);
+    border-radius:14px;
+    background:var(--paper-2);
+    font-size:.88rem;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .pay-result.is-ok{border-color:var(--sage);background:var(--sage-soft)}
+  .pay-result.is-err{border-color:var(--terra);background:var(--terra-soft)}
+  .pay-result b{display:block;font-family:Hahmlet,serif;font-size:1rem;font-weight:600;margin-bottom:3px}
+  @media (min-width:560px){
+    .pay-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
 </style>
 </head>
 <body id="top">
@@ -2122,6 +2237,7 @@
             <li><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>가입비 0원 · 7일 이내 100% 환불</span></li>
           </ul>
           <button class="btn btn-ghost" type="button" data-plan="light">라이트로 신청하기</button>
+          <a class="plan-pay-link" href="#card-pay" data-pay-plan="light">신용카드 정기결제 (심사 중 테스트모드) →</a>
         </article>
 
         <article class="plan plan--deep">
@@ -2143,6 +2259,7 @@
           </ul>
           <p class="plan-note-line">하루 천 원 미만으로 매일 안부는 물론, 못 받으신 날 재연락과 병원 일정까지 챙깁니다.</p>
           <button class="btn btn-primary" type="button" data-plan="daily">데일리로 신청하기</button>
+          <a class="plan-pay-link" href="#card-pay" data-pay-plan="daily">신용카드 정기결제 (심사 중 테스트모드) →</a>
         </article>
       </div>
 
@@ -2365,6 +2482,76 @@
           </div>
         </form>
       </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="section cardpay" id="card-pay">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span class="sec-no">05</span>신용카드 정기결제</p>
+        <h2>매달 같은 날, 카드로 자동 결제.</h2>
+        <p class="lede">요금제를 고르고 카드를 한 번 등록해 두시면 매월 같은 날 자동으로 결제됩니다. 지금은 PG사·카드사 입점 심사 중이라 <b>테스트모드</b>로 동작하며, 실제로 카드에 청구되지는 않습니다. 실제 가입은 위의 <a href="#apply">계좌이체 신청</a>을 이용해 주세요.</p>
+      </div>
+
+      <form class="pay-card" id="cardPayForm" novalidate aria-labelledby="cardPayTitle">
+        <div class="pay-testbar" role="note">
+          <span class="pay-testbar-tag">테스트모드</span>
+          <p>포트원(PortOne) 테스트 결제창으로 진행됩니다. 실제 결제(청구)가 이루어지지 않습니다.</p>
+        </div>
+
+        <h3 class="pay-title" id="cardPayTitle">오래오래 정기결제 주문서</h3>
+
+        <fieldset class="fset">
+          <legend>1. 요금제 선택</legend>
+          <div class="chips chips--plans pay-plans" role="radiogroup" aria-label="결제할 요금제">
+            <label class="chip"><input type="radio" name="payPlan" value="light" checked><span class="pl">라이트</span><span class="pl-sub">주 3회 · 월 19,900원</span></label>
+            <label class="chip"><input type="radio" name="payPlan" value="daily"><span class="pl">데일리</span><span class="pl-sub">매일 1회 · 월 29,900원</span></label>
+          </div>
+        </fieldset>
+
+        <div class="pay-summary" aria-live="polite">
+          <dl class="pay-rows">
+            <div><dt>상품</dt><dd id="payProductName">오래오래 라이트 월 구독</dd></div>
+            <div><dt>제공 기간</dt><dd>1개월 (매월 자동 갱신)</dd></div>
+            <div><dt>결제 주기</dt><dd>매월 1회 정기결제</dd></div>
+            <div><dt>결제 수단</dt><dd>신용·체크카드</dd></div>
+            <div class="pay-total"><dt>결제 금액</dt><dd id="payAmount">19,900원</dd></div>
+          </dl>
+        </div>
+
+        <fieldset class="fset">
+          <legend>2. 주문자 정보</legend>
+          <div class="fields pay-fields">
+            <div class="field">
+              <label for="payName">주문자 성함</label>
+              <input id="payName" type="text" autocomplete="name" value="홍길동" placeholder="예: 김서연">
+            </div>
+            <div class="field">
+              <label for="payPhone">휴대폰 번호</label>
+              <input id="payPhone" type="tel" inputmode="tel" autocomplete="tel" value="010-0000-0000" placeholder="010-0000-0000">
+            </div>
+            <div class="field pay-field-wide">
+              <label for="payEmail">이메일</label>
+              <input id="payEmail" type="email" autocomplete="email" value="test@example.com" placeholder="example@email.com">
+            </div>
+          </div>
+          <p class="chip-hint">테스트모드라 예시 값을 미리 채워 두었어요. 그대로 두고 결제하셔도 실제 청구는 되지 않습니다.</p>
+        </fieldset>
+
+        <div class="pay-note">
+          <p><b>정기결제 안내</b>카드를 한 번 등록하시면 매월 같은 날짜에 등록하신 카드로 자동 결제됩니다. 결제일·금액 변경과 해지는 카카오톡 채널 ‘오래오래 안부전화’에서 도와드리고, 7일 안에 마음이 바뀌면 결제 금액 전액을 돌려드립니다.</p>
+        </div>
+
+        <p class="pay-agree">‘정기결제 신청하기’를 누르면 <button class="doc-link" type="button" data-legal="terms">이용약관</button>과 <button class="doc-link" type="button" data-legal="privacy">개인정보처리방침</button>, 위 정기결제 안내에 동의한 것으로 봅니다.</p>
+
+        <div class="submit-row">
+          <button class="btn btn-primary" id="cardPayBtn" type="submit">19,900원 카드 등록하고 정기결제 신청하기</button>
+          <p class="submit-note" id="cardPayNote">포트원 테스트모드 · 실제 결제(청구)가 이루어지지 않습니다.</p>
+        </div>
+
+        <div class="pay-result" id="cardPayResult" hidden role="status" aria-live="polite"></div>
+      </form>
     </div>
   </section>
 
@@ -3118,6 +3305,223 @@
       if (apply) apply.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     });
   }
+})();
+</script>
+
+<!-- ── 포트원(PortOne) V2 결제모듈 · 신용카드 정기결제 (심사 중 테스트모드) ── -->
+<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* 포트원 관리자콘솔 > 결제 연동 > 연동 정보 > 채널 관리
+     테스트 채널: KG이니시스 신용카드 정기결제 (V2, MID INIBillTst) */
+  var STORE_ID = "store-97f074a9-d301-45ba-8459-502036055293";
+  var CHANNEL_KEY = "channel-key-2cfb0119-c1a1-46fb-a8ab-8fef63d238ba";
+
+  var PLANS = {
+    light: { product: "오래오래 라이트 월 구독", amount: 19900 },
+    daily: { product: "오래오래 데일리 월 구독", amount: 29900 }
+  };
+
+  var form = document.getElementById("cardPayForm");
+  if (!form) return;
+
+  var btn = document.getElementById("cardPayBtn");
+  var note = document.getElementById("cardPayNote");
+  var result = document.getElementById("cardPayResult");
+  var productEl = document.getElementById("payProductName");
+  var amountEl = document.getElementById("payAmount");
+  var nameEl = document.getElementById("payName");
+  var phoneEl = document.getElementById("payPhone");
+  var emailEl = document.getElementById("payEmail");
+  var NOTE_DEFAULT = note ? note.textContent : "";
+  var busy = false;
+
+  function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원"; }
+  function planKey() {
+    var r = form.querySelector('input[name="payPlan"]:checked');
+    return r && PLANS[r.value] ? r.value : "light";
+  }
+  function syncChips() {
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="payPlan"]'), function (r) {
+      var chip = r.closest(".chip");
+      if (chip) chip.classList.toggle("is-on", r.checked);
+    });
+  }
+  function refresh() {
+    var plan = PLANS[planKey()];
+    syncChips();
+    if (productEl) productEl.textContent = plan.product;
+    if (amountEl) amountEl.textContent = won(plan.amount);
+    if (btn && !busy) btn.textContent = won(plan.amount) + " 카드 등록하고 정기결제 신청하기";
+  }
+
+  function hideResult() {
+    if (!result) return;
+    result.hidden = true;
+    result.textContent = "";
+    result.classList.remove("is-ok", "is-err");
+  }
+
+  function showResult(kind, title, body) {
+    if (!result) return;
+    result.hidden = false;
+    result.classList.toggle("is-ok", kind === "ok");
+    result.classList.toggle("is-err", kind === "err");
+    result.textContent = "";
+    var t = document.createElement("b");
+    t.textContent = title;
+    result.appendChild(t);
+    if (body) {
+      var p = document.createElement("p");
+      p.style.margin = "0";
+      p.textContent = body;
+      result.appendChild(p);
+    }
+    if (result.scrollIntoView) {
+      try { result.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { /* 무시 */ }
+    }
+  }
+
+  function digits(s) { return String(s || "").replace(/\D/g, ""); }
+  function validPhone(s) { var d = digits(s); return d.length >= 9 && d.length <= 11 && d.charAt(0) === "0"; }
+  function validEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+
+  function makeIssueId(plan) {
+    var rand = "";
+    try {
+      var buf = new Uint8Array(4);
+      window.crypto.getRandomValues(buf);
+      for (var i = 0; i < buf.length; i++) rand += ("0" + buf[i].toString(16)).slice(-2);
+    } catch (e) {
+      rand = Math.random().toString(16).slice(2, 10);
+    }
+    return "orae-" + plan + "-" + Date.now().toString(36) + "-" + rand;
+  }
+
+  form.addEventListener("change", function (e) {
+    if (e.target && e.target.name === "payPlan") { hideResult(); refresh(); }
+  });
+  [nameEl, phoneEl, emailEl].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener("input", function () {
+      el.classList.remove("is-invalid");
+      hideResult();
+    });
+  });
+
+  /* 요금제 카드의 ‘신용카드 정기결제’ 링크로 들어오면 그 요금제를 미리 골라 둡니다 */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pay-plan]"), function (link) {
+    link.addEventListener("click", function () {
+      var v = link.getAttribute("data-pay-plan");
+      var radio = form.querySelector('input[name="payPlan"][value="' + v + '"]');
+      if (radio) radio.checked = true;
+      hideResult();
+      refresh();
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (busy) return;
+
+    var plan = PLANS[planKey()];
+    var fullName = nameEl ? nameEl.value.trim() : "";
+    var phone = phoneEl ? phoneEl.value.trim() : "";
+    var email = emailEl ? emailEl.value.trim() : "";
+    var firstBad = null;
+
+    [nameEl, phoneEl, emailEl].forEach(function (el) { if (el) el.classList.remove("is-invalid"); });
+    if (!fullName) { firstBad = firstBad || nameEl; if (nameEl) nameEl.classList.add("is-invalid"); }
+    if (!validPhone(phone)) { firstBad = firstBad || phoneEl; if (phoneEl) phoneEl.classList.add("is-invalid"); }
+    if (!validEmail(email)) { firstBad = firstBad || emailEl; if (emailEl) emailEl.classList.add("is-invalid"); }
+
+    if (firstBad) {
+      showResult("err", "주문자 정보를 확인해 주세요.", "성함·휴대폰 번호·이메일을 올바르게 적어 주시면 결제창이 열립니다.");
+      try { firstBad.focus({ preventScroll: true }); } catch (err1) { firstBad.focus(); }
+      return;
+    }
+
+    if (typeof window.PortOne === "undefined" || typeof window.PortOne.requestIssueBillingKey !== "function") {
+      showResult("err", "결제모듈을 불러오지 못했습니다.", "인터넷 연결을 확인한 뒤 페이지를 새로 고침해서 다시 시도해 주세요.");
+      return;
+    }
+
+    busy = true;
+    hideResult();
+    var label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "결제창을 여는 중…"; }
+    if (note) note.textContent = "포트원 테스트모드 결제창을 불러오고 있습니다.";
+
+    var payload = {
+      storeId: STORE_ID,
+      channelKey: CHANNEL_KEY,
+      billingKeyMethod: "CARD",
+      issueId: makeIssueId(planKey()),
+      issueName: plan.product,
+      displayAmount: plan.amount,
+      currency: "KRW",
+      offerPeriod: { interval: "1m" },
+      productType: "DIGITAL",
+      redirectUrl: window.location.origin + window.location.pathname,
+      customer: {
+        fullName: fullName,
+        phoneNumber: phone,
+        email: email
+      }
+    };
+
+    function restore() {
+      busy = false;
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+      if (note) note.textContent = NOTE_DEFAULT;
+    }
+
+    try {
+      window.PortOne.requestIssueBillingKey(payload).then(function (res) {
+        restore();
+        if (res && res.code) {
+          var msg = res.message || "결제창을 닫으셨거나 카드 등록이 취소되었습니다.";
+          if (res.pgMessage && res.pgMessage !== msg) msg += " (" + res.pgMessage + ")";
+          showResult("err", "카드 등록이 완료되지 않았습니다.", msg + " 다시 시도해 주세요.");
+          return;
+        }
+        showResult("ok", "테스트모드 카드 등록이 정상적으로 끝났습니다.", "실제 결제(청구)는 이루어지지 않았어요. 정식 카드 정기결제는 심사가 끝난 뒤 열립니다. 지금 실제로 가입하시려면 위의 계좌이체 신청을 이용해 주세요.");
+      }).catch(function (err) {
+        restore();
+        var msg2 = (err && err.message) ? err.message : "결제창을 닫으셨거나 연결이 끊겼습니다.";
+        showResult("err", "카드 등록이 완료되지 않았습니다.", msg2 + " 다시 시도해 주세요.");
+      });
+    } catch (err2) {
+      restore();
+      showResult("err", "카드 등록이 완료되지 않았습니다.", ((err2 && err2.message) || "결제창을 열지 못했습니다.") + " 다시 시도해 주세요.");
+    }
+  });
+
+  /* 모바일 리디렉션으로 돌아온 경우 결과를 읽어 표시하고 주소를 정리합니다 */
+  (function handleRedirectBack() {
+    var q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+    var billingKey = q.get("billingKey");
+    var code = q.get("code");
+    if (!billingKey && !code) return;
+    var message = q.get("message") || q.get("pgMessage") || "";
+
+    try {
+      ["billingKey", "code", "message", "pgCode", "pgMessage", "transactionType", "issueId"].forEach(function (k) { q.delete(k); });
+      var qs = q.toString();
+      window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + "#card-pay");
+    } catch (e) { /* 주소 정리가 막혀도 결과 표시는 진행 */ }
+
+    if (billingKey && !code) {
+      showResult("ok", "테스트모드 카드 등록이 정상적으로 끝났습니다.", "실제 결제(청구)는 이루어지지 않았어요. 정식 카드 정기결제는 심사가 끝난 뒤 열립니다. 지금 실제로 가입하시려면 위의 계좌이체 신청을 이용해 주세요.");
+    } else {
+      showResult("err", "카드 등록이 완료되지 않았습니다.", message || "다시 시도해 주세요.");
+    }
+  })();
+
+  refresh();
 })();
 </script>
 <!-- ── 카톡 상담 · 자주 묻는 질문 위젯 ── -->
