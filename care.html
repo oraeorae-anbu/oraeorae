@@ -1942,17 +1942,24 @@
     list = (list || []).slice();
     if (!list.length) return list;
     var used = [];
-    return FIVE_BLOCKS.map(function(def){
+    var out = [];
+    FIVE_BLOCKS.forEach(function(def){
+      var hit = false;
       for (var i = 0; i < list.length; i++){
         if (used.indexOf(i) >= 0) continue;
         var b = list[i] || {};
-        if (def.test.test(String(b.icon || "") + " " + String(b.title || ""))) { used.push(i); return b; }
+        /* 한 항목에 걸리는 블록이 여럿이면(예: 💊 약·병원 + 😴 수면·컨디션) 버리지 않고 모두 보여 준다 (2026-12-24) */
+        if (def.test.test(String(b.icon || "") + " " + String(b.title || ""))) { used.push(i); out.push(b); hit = true; }
       }
+      if (hit) return;
       var fill = { icon: def.icon, title: def.title };
       if (def.items) fill.items = def.items.slice(); else fill.text = def.text;
       if (def.check) fill.check = true;
-      return fill;
+      out.push(fill);
     });
+    /* 어느 항목에도 걸리지 않은 블록도 버리지 않고 뒤에 붙인다 (2026-12-24) */
+    for (var j = 0; j < list.length; j++) if (used.indexOf(j) < 0) out.push(list[j]);
+    return out;
   }
 
   function suppliesHTML(list){
