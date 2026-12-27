@@ -1668,7 +1668,8 @@
     return { text: MOOD_CHIP[lv], tone: TONE3[lv], full: "기분 " + wordOf(v, MOOD_WORDS) };
   }
   function condMed(v, isRate){
-    if (v == null) return { text: "–", tone: "none", full: "기록 없음" };
+    /* v53: 약은 빈 '-'(기록 없음) 대신 '미언급'으로 표시해 통화에서 약 이야기가 없었음을 분명히 한다. */
+    if (v == null) return { text: "미언급", tone: "none", full: "약 미언급" };
     if (isRate){
       var p = Math.round(v * 100);
       return { text: p + "%", tone: p >= 90 ? "good" : (p >= 70 ? "mid" : "low"), full: "복용 " + p + "%" };
@@ -1746,7 +1747,7 @@
         month: true, cols: cols, rows: rows, todayIdx: w.length - 1,
         tiles: [
           { icon: "🍚", k: "식사", v: !rows.length ? "–" : (goodW ? "충분 " + goodW + "주" : condMeal(avg(w.map(function(x){ return x.meal; }))).text + " " + rows.length + "주") },
-          { icon: "💊", k: "약", v: mr == null ? "–" : Math.round(mr * 100) + "% 복용" },
+          { icon: "💊", k: "약", v: mr == null ? "미언급" : Math.round(mr * 100) + "% 복용" },
           { icon: "😴", k: "수면", v: sl == null ? "–" : hhmm(sl) + " 평균" },
           { icon: "😊", k: "기분", v: !rows.length ? "–" : (moodW ? "좋음 " + moodW + "주" : condMood(avg(w.map(function(x){ return x.mood; }))).text + " " + rows.length + "주") }
         ],
@@ -1778,7 +1779,7 @@
       todayIdx: (l.ymd && isToday(l.ymd)) ? d.length - 1 : (d.length - 1),
       tiles: [
         { icon: "🍚", k: "식사", v: "충분 " + goodD + "일" },
-        { icon: "💊", k: "약", v: medDays.length ? medTaken + "/" + medDays.length + " 복용" : "–" },
+        { icon: "💊", k: "약", v: medDays.length ? medTaken + "/" + medDays.length + " 복용" : "미언급" },
         { icon: "😴", k: "수면", v: sleepAvg == null ? "–" : hhmm(sleepAvg) + " 평균" },
         { icon: "😊", k: "기분", v: moodD ? "좋음 " + moodD + "일" : "–" }
       ],
