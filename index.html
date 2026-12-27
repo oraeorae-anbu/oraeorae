@@ -2605,7 +2605,8 @@
     timeEtc: "entry.2045192299",
     notes: "entry.1922044019",
     consent: "entry.758073960",
-    days: "entry.1686114152"
+    days: "entry.1686114152",
+    src: "entry.889269203"
   };
   var TITLE_CHOICES = ["어머님", "아버님", "할머니", "할아버지"];
   var PLAN_LABEL = {
@@ -2667,6 +2668,40 @@
   }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* ── 유입 출처 자동 기록 (?src= / ?utm_source=) — 화면에는 아무것도 표시하지 않음 ── */
+  var SRC_KEY = "orae.src";
+  var SRC_AT_KEY = "orae.srcAt";
+  var SRC_TTL_MS = 30 * 24 * 60 * 60 * 1000; /* 꼬리표 링크로 들어온 뒤 30일까지 기억 */
+  var SRC_MEM = "";
+  function normalizeSrc(v) {
+    var s = String(v == null ? "" : v).trim().toLowerCase();
+    s = s.replace(/[^a-z0-9_.-]+/g, "_").replace(/^[_.-]+|[_.-]+$/g, "");
+    return s.slice(0, 40);
+  }
+  function readStoredSrc() {
+    var v = normalizeSrc(read(SRC_KEY));
+    if (!v) return "";
+    var at = parseInt(read(SRC_AT_KEY) || "0", 10) || 0;
+    if (at && (Date.now() - at) > SRC_TTL_MS) { write(SRC_KEY, ""); write(SRC_AT_KEY, ""); return ""; }
+    return v;
+  }
+  function captureSrc() {
+    var fromUrl = "";
+    try {
+      var q = new URLSearchParams(window.location.search);
+      fromUrl = normalizeSrc(q.get("src") || q.get("utm_source") || "");
+    } catch (e) { fromUrl = ""; }
+    if (fromUrl) {
+      SRC_MEM = fromUrl;
+      write(SRC_KEY, fromUrl);
+      write(SRC_AT_KEY, String(Date.now()));
+    }
+  }
+  function currentSrc() {
+    return readStoredSrc() || SRC_MEM || "direct";
+  }
+  captureSrc();
 
   var form = $("#applyForm");
   var done = $("#done");
@@ -3198,7 +3233,8 @@
       timeEtc: timeEtcValue,
       daysValue: schedValue(),
       schedLabelText: schedLabel(),
-      notes: notes
+      notes: notes,
+      src: currentSrc()
     };
   }
 
@@ -3216,6 +3252,7 @@
     if (d.timeEtc) fd.append(ENTRY.timeEtc, d.timeEtc);
     if (ENTRY.days && d.daysValue) fd.append(ENTRY.days, d.daysValue);
     if (d.notes) fd.append(ENTRY.notes, d.notes);
+    if (ENTRY.src && d.src) fd.append(ENTRY.src, d.src);
     CONSENT_LABELS.forEach(function (label) { fd.append(ENTRY.consent, label); });
     return fd;
   }
@@ -3235,6 +3272,7 @@
     if (d.timeEtc) pairs.push([ENTRY.timeEtc, d.timeEtc]);
     if (ENTRY.days && d.daysValue) pairs.push([ENTRY.days, d.daysValue]);
     if (d.notes) pairs.push([ENTRY.notes, d.notes]);
+    if (ENTRY.src && d.src) pairs.push([ENTRY.src, d.src]);
     CONSENT_LABELS.forEach(function (label) { pairs.push([ENTRY.consent, label]); });
     var query = pairs.map(function (p) {
       return encodeURIComponent(p[0]) + "=" + encodeURIComponent(p[1]);
