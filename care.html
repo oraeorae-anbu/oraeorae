@@ -1166,19 +1166,21 @@
   .state-act .btn-ghost{display:block;text-decoration:none}
   .state-foot{margin-top:22px;font-size:.7rem;line-height:1.6;color:var(--muted)}
 
-  /* 챙겨드릴 물품 */
+  /* 챙겨드릴 물품 — 종이 메모처럼 밝은 크림 배경을 유지하므로 다크모드에서도 글자는 어두운 색으로 고정 */
   .blk--supply{
     margin:8px 0 2px;
     padding:12px 13px 11px;
     border-top:0;
     border-radius:13px;
-    background:var(--cream);
-    border:1px solid var(--line-2);
+    background:#FFF6EC;
+    border:1px solid #E1CBB6;
+    color:#5C463A;
   }
-  .blk--supply .blk-h{color:var(--terra-ink)}
-  .blk--supply .blk-list li{color:var(--ink-soft)}
-  .blk--supply .blk-list li::before{background:var(--terra-hi)}
-  .blk--supply .blk-list b{color:var(--ink);font-weight:600}
+  .blk--supply .blk-h{color:#A04524}
+  .blk--supply .blk-h .cnt{background:#B84A27;color:#FFF6EC}
+  .blk--supply .blk-list li{color:#5C463A}
+  .blk--supply .blk-list li::before{background:#C85A32}
+  .blk--supply .blk-list b{color:#352620;font-weight:600}
   .todo-list .dm--cart{
     width:auto;height:auto;
     background:none;
