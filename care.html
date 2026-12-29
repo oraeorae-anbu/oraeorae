@@ -1073,7 +1073,7 @@
     left:50%;
     bottom:calc(22px + env(safe-area-inset-bottom));
     transform:translate(-50%,14px);
-    z-index:50;
+    z-index:70;
     max-width:calc(100% - 40px);
     padding:10px 15px;
     border-radius:12px;
@@ -1088,6 +1088,82 @@
     text-align:center;
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 문의 시트 (시간 바꾸기 · 요금제 문의) ── */
+  body.ask-open{overflow:hidden}
+  .ask-sheet{
+    position:fixed;inset:0;z-index:60;
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .ask-bg{position:absolute;inset:0;background:rgba(24,14,9,.58)}
+  .ask-panel{
+    position:relative;
+    width:100%;max-width:468px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-bottom:0;
+    border-radius:22px 22px 0 0;
+    box-shadow:var(--shadow-lg);
+    padding:20px 18px calc(18px + env(safe-area-inset-bottom));
+    animation:askUp .2s ease;
+  }
+  @keyframes askUp{from{transform:translateY(16px);opacity:.6}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.ask-panel{animation:none}}
+  .ask-x{
+    position:absolute;top:14px;right:14px;
+    width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);border-radius:50%;
+    background:var(--paper);color:var(--ink-soft);
+    font-family:inherit;font-size:15px;line-height:1;cursor:pointer;
+  }
+  .ask-x:active{background:var(--terra-soft)}
+  .ask-k{
+    font-size:.7rem;font-weight:600;letter-spacing:.09em;
+    color:var(--terra-ink);
+  }
+  .ask-t{
+    font-family:Hahmlet,serif;
+    font-size:1.26rem;font-weight:600;letter-spacing:-.015em;
+    line-height:1.35;margin-top:5px;padding-right:40px;
+  }
+  .ask-d{
+    margin-top:6px;
+    font-size:.84rem;line-height:1.6;color:var(--ink-soft);
+  }
+  .ask-msg{
+    margin-top:12px;
+    padding:12px 13px;
+    background:var(--card-2);
+    border:1px solid var(--line);
+    border-radius:13px;
+    font-size:.9rem;line-height:1.55;
+    color:var(--ink);
+  }
+  .ask-go{
+    display:block;width:100%;margin-top:12px;
+    padding:13px 14px;border:0;border-radius:13px;
+    background:linear-gradient(158deg,var(--hero-a),var(--hero-b));
+    color:var(--cream);
+    font-size:.92rem;font-weight:600;text-align:center;text-decoration:none;
+    box-shadow:0 10px 22px -14px rgba(150,60,28,.7);
+  }
+  .ask-go:active{filter:brightness(.96)}
+  .ask-copy{
+    display:block;width:100%;margin-top:8px;
+    padding:11px 14px;
+    border:1px solid var(--line-2);border-radius:13px;
+    background:var(--card);color:var(--ink);
+    font-family:inherit;font-size:.86rem;font-weight:600;
+    text-align:center;cursor:pointer;
+  }
+  .ask-copy:active{background:var(--paper)}
+  .ask-copy.done{border-color:var(--terra-hi);color:var(--terra-ink);background:var(--terra-soft)}
+  .ask-fine{
+    margin-top:10px;
+    font-size:.72rem;line-height:1.55;color:var(--muted);
+    text-align:center;
+  }
 
   footer.foot{
     margin-top:26px;
@@ -1332,8 +1408,8 @@
       <p class="next-when" id="nextWhen"></p>
       <ul class="next-meta" id="nextMeta"></ul>
       <div class="next-act">
-        <a class="btn-ghost" id="askTime" href="#">시간 바꾸기</a>
-        <a class="btn-ghost" id="askPlan" href="#">요금제 문의</a>
+        <a class="btn-ghost" id="askTime" href="https://pf.kakao.com/_tyuxmX/chat">시간 바꾸기</a>
+        <a class="btn-ghost" id="askPlan" href="https://pf.kakao.com/_tyuxmX/chat">요금제 문의</a>
       </div>
     </section>
 
@@ -1366,6 +1442,21 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 문의 시트: 시간 바꾸기 · 요금제 문의 -->
+<div class="ask-sheet" id="askSheet" hidden>
+  <div class="ask-bg" data-ask-close="1"></div>
+  <div class="ask-panel" role="dialog" aria-modal="true" aria-labelledby="askSheetTitle">
+    <button class="ask-x" type="button" id="askSheetClose" aria-label="닫기" data-ask-close="1">✕</button>
+    <p class="ask-k">카카오톡 채널 · 오래오래 안부전화</p>
+    <h2 class="ask-t" id="askSheetTitle">시간 바꾸기</h2>
+    <p class="ask-d" id="askSheetDesc">카카오톡 채널 1:1 채팅으로 보내면 됩니다. 아래 문구를 복사해 붙여넣어 주세요.</p>
+    <p class="ask-msg" id="askSheetMsg"></p>
+    <a class="ask-go" id="askSheetGo" href="https://pf.kakao.com/_tyuxmX/chat">카카오톡 채널 채팅 열기</a>
+    <button class="ask-copy" type="button" id="askSheetCopy">문의 문구 복사</button>
+    <p class="ask-fine">카카오톡 채널 ‘오래오래 안부전화’ 1:1 채팅으로 연결됩니다.</p>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1373,6 +1464,7 @@
   /* ─────────────── 설정 ─────────────── */
   var API = "https://script.google.com/macros/s/AKfycbzARLf837ITdr7PXiCI1R2b_gNf2mPB3wAdVibbrYTdLB-kbr6qm1JYpKli7nIaqDI4cw/exec";
   var KAKAO = "https://pf.kakao.com/_tyuxmX";
+  var KAKAO_CHAT = KAKAO + "/chat";
   var params = new URLSearchParams(location.search);
   var DEMO = params.get("demo") === "1";
   var TOKEN = (params.get("t") || "").trim();
@@ -2336,6 +2428,104 @@
     };
   }
 
+  /* ─────────────── 문의 시트 (시간 바꾸기 · 요금제 문의) ───────────────
+     window.open 이 막히거나 알 수 없는 스킴(prompt: 등)으로 아무 반응이 없던 문제를 고쳐,
+     앱 안 브라우저에서도 바로 보이는 페이지 안 시트로 안내한다. */
+  var ASK = {
+    time: {
+      title: "시간 바꾸기",
+      msg: "안녕하세요, 오래오래 안부전화 시간을 바꾸고 싶어요."
+    },
+    plan: {
+      title: "요금제 문의",
+      msg: "안녕하세요, 오래오래 요금제를 바꾸고 싶어요."
+    }
+  };
+  var askLast = null;
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+    }
+    return new Promise(function(resolve, reject){
+      try { legacyCopy(text); resolve(); } catch (e) { reject(e); }
+    });
+  }
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (!ok) throw new Error("copy failed");
+  }
+
+  function openAsk(kind){
+    var a = ASK[kind];
+    if (!a) return;
+    askLast = document.activeElement;
+    $("#askSheetTitle").textContent = a.title;
+    $("#askSheetMsg").textContent = a.msg;
+    var go = $("#askSheetGo");
+    go.href = KAKAO_CHAT;
+    var cp = $("#askSheetCopy");
+    cp.textContent = "문의 문구 복사";
+    cp.classList.remove("done");
+    $("#askSheet").hidden = false;
+    document.body.classList.add("ask-open");
+    try { $("#askSheetClose").focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function closeAsk(){
+    var s = $("#askSheet");
+    if (!s || s.hidden) return;
+    s.hidden = true;
+    document.body.classList.remove("ask-open");
+    if (askLast && askLast.focus){
+      try { askLast.focus({ preventScroll: true }); } catch (e) {}
+    }
+    askLast = null;
+  }
+
+  function bindAsk(){
+    var t = $("#askTime"), p = $("#askPlan");
+    if (t) t.onclick = function(e){ e.preventDefault(); openAsk("time"); };
+    if (p) p.onclick = function(e){ e.preventDefault(); openAsk("plan"); };
+
+    var sheet = $("#askSheet");
+    if (!sheet) return;
+    sheet.onclick = function(e){
+      if (e.target.closest("[data-ask-close]")){ closeAsk(); return; }
+      if (e.target.closest("#askSheetCopy")){
+        var msg = $("#askSheetMsg").textContent;
+        var btn = $("#askSheetCopy");
+        copyText(msg).then(function(){
+          btn.textContent = "복사됨 ✓";
+          btn.classList.add("done");
+          toast("문의 문구를 복사했어요 · 채팅창에 붙여넣어 주세요");
+        }).catch(function(){
+          toast("복사가 안 되면 문구를 길게 눌러 복사해 주세요");
+        });
+        return;
+      }
+      if (e.target.closest("#askSheetGo")){ closeAsk(); }
+    };
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" || e.key === "Esc") closeAsk();
+    });
+  }
+  bindAsk();
+
   /* ─────────────── 그리기 ─────────────── */
   function paint(){
     if (!S.calls.length && !S.days.length){ showState("empty"); return; }
@@ -2357,9 +2547,6 @@
     $("#footNote").textContent = DEMO
       ? "이 화면은 예시 데이터로 만든 미리보기입니다."
       : "이 주소는 보호자님 한 분께만 전달되는 개인 링크입니다. 다른 곳에 공유하지 마세요.";
-
-    $("#askTime").href = "prompt:오래오래 안부전화 시간을 바꾸고 싶어";
-    $("#askPlan").href = "prompt:오래오래 요금제를 바꾸고 싶어";
 
     document.querySelectorAll(".seg button").forEach(function(b){
       b.onclick = function(){
