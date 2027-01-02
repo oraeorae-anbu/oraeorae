@@ -1564,6 +1564,7 @@
         med: numOrNull(w.medRate != null ? w.medRate : w.med),
         sleep: numOrNull(w.sleepAvg != null ? w.sleepAvg : w.sleep),
         sleepNote: String(w.sleepNote || w.sleep_note || ""),
+        sleepState: String(w.sleepState || w.sleep_state || ""),
         mood: numOrNull(w.moodAvg != null ? w.moodAvg : w.mood)
       };
     });
@@ -1600,7 +1601,13 @@
       attention: attention,
       attentionNote: noticeNote,
       days: days, weeks: weeks, calls: calls,
-      monthCallCount: d.monthCallCount != null ? d.monthCallCount : calls.length,
+      monthCallCount: d.monthCallCount != null ? d.monthCallCount : (function(){
+        /* API에 monthCallCount가 없을 때: 전체 통화가 아니라 마지막 통화와 같은 연·월의 통화만 센다. */
+        var lc = d.lastCall || calls[0];
+        var lk = lc && lc.at ? kst(lc.at) : null;
+        if (!lk) return calls.length;
+        return calls.filter(function(c){ var k = kst(c.at); return k && k.y === lk.y && k.m === lk.m; }).length;
+      })(),
       notes: d.notes || null,
       notesEnabled: d.notesEnabled !== false
     };
@@ -1770,7 +1777,7 @@
       ? { text: "복용", tone: "good", full: "복용함" }
       : { text: "미복용", tone: "low", full: "복용 안 함" };
   }
-  function condSleep(min, note){
+  function condSleep(min, note, state){
     if (min != null){
       return {
         text: hhmm(min),
@@ -1782,6 +1789,10 @@
       var poor = note.indexOf("불편") >= 0;
       return { text: String(note).split(" ")[0], tone: poor ? "low" : "mid", full: "수면 " + note };
     }
+    /* 방어 폴백: 잠든 시간·메모가 없어도 API의 sleepState가 있으면 그대로 표시한다. */
+    var st = String(state || "").toLowerCase();
+    if (st === "poor") return { text: "불편", tone: "low", full: "수면 불편" };
+    if (st === "good") return { text: "양호", tone: "mid", full: "수면 양호" };
     return { text: "–", tone: "none", full: "수면 기록 없음" };
   }
   function wordOf(v, words){
@@ -1828,7 +1839,7 @@
       var rows = w.map(function(x){
         return {
           key: shortWeek(x.short), full: (x.label || x.short) + " 주",
-          cells: [condMeal(x.meal), condMed(x.med, true), condSleep(x.sleep, x.sleepNote), condMood(x.mood)]
+          cells: [condMeal(x.meal), condMed(x.med, true), condSleep(x.sleep, x.sleepNote, x.sleepState), condMood(x.mood)]
         };
       });
       var goodW = rows.filter(function(r){ return r.cells[0].tone === "good"; }).length;
@@ -1859,7 +1870,7 @@
     var rowsW = d.map(function(x){
       return {
         key: x.wd, full: x.short + " " + x.wd,
-        cells: [condMeal(x.meal), condMed(x.med, false), condSleep(x.sleep, x.sleepNote), condMood(x.mood)]
+        cells: [condMeal(x.meal), condMed(x.med, false), condSleep(x.sleep, x.sleepNote, x.sleepState), condMood(x.mood)]
       };
     });
     var goodD = rowsW.filter(function(r){ return r.cells[0].tone === "good"; }).length;
